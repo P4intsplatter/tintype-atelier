@@ -4,6 +4,8 @@ Turns a period engraving into an antique photograph. The worked example is Lucas
 
 **Why in pieces:** one pass over the whole print gives smooth, plastic faces, and small things get lost or grow. Cut into enlarged pieces, the same engraving gives real skin, wool and beards, because every face gets more room. `prints.py` then fits each piece back onto the print and joins them at double size.
 
+**When not to use pieces:** if the print shows one large figure, keep the best whole picture and leave `pieces` and `join` empty. The figure already gets enough room, and pieces laid over it make the photograph look drawn.
+
 ## Try the example
 In this folder, after setting up the models (see the main README):
 ```
@@ -27,6 +29,12 @@ The top of `prints.py` explains every field.
 - Go round people closely with `area`. The background of an enlarged piece is often invented, such as pale sky where the print has a wall.
 - If a head comes out smaller than in the print, take it separately with `grow`.
 - Old prints are casual about undressed children. Dress them in the drawing before the model sees it: copy `plate.png`, paint clothes over it, and name the copy as `drawing` for that piece. `retouched.png` in the example shows how rough that can be.
-- Finely shaded engravings and etchings should suit this best. Plain woodcuts and crowds of tiny figures will be harder. Only this one print has been tried so far.
+- Finely shaded engravings and etchings should suit this best. Plain woodcuts and crowds of tiny figures will be harder.
+
+## Learned from a print with one large figure
+A 19th-century engraving of a single seated man, tried both ways:
+- Joined from pieces, he looked like an illustration. Each piece brings its own light, and an enlarged piece is sharper than the picture round it (his was made at 2.4 times the scale of the base). One pass gave even light, grain and glow.
+- Put clothing details in `scene` instead of in pieces, and try several seeds. Most details came through (braid, buckled shoes), but not all: the coat kept its lapels.
+- A grey ring round a piece that lies against the sky comes from matching its tones to the base. `"match": 0` on that entry of `join` takes most of it away.
 
 **Say that it is computer-made when you share one.** There are no photographs from 1525, but a good result can still fool people, and later centuries are easier to mistake.
