@@ -1,5 +1,6 @@
 """inkcrop.py OUT TOWN x0 y0 x1 y1 [TOWN x0 y0 x1 y1 ...] : the same spot (1536-wide units) from both finished inks, side by side, big"""
 import sys,os
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); import setup_python; setup_python.enter()      # into the project's own Python (.venv), before numpy and Pillow load
 from PIL import Image,ImageDraw
 R=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'towns'); a=sys.argv[2:]; rows=[]
 for i in range(0,len(a),5):

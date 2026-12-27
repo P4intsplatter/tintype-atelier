@@ -18,6 +18,7 @@ picks.json: {"base": "v13", "parts": [["v11", [x0, y0, x1, y1]], ["v12", [[x, y]
             "ink_water": level engraved strokes on a bleached river or wet flat after the re-inking; see water.py. "ink_slope": [[[x, y], ...]] puts loose grass strokes there instead, for ruled sky lines that landed on a hill.
 Nothing here writes to the game, and approved pictures are never written to (approved.json)."""
 import base64, glob, hashlib, io, json, os, subprocess, sys, time, urllib.request
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); import setup_python; setup_python.enter()      # into the project's own Python (.venv), before numpy and Pillow load
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -262,9 +263,14 @@ def finish(t):
     S.crop((0, 0, W, y + 236)).save(t.p('review.png')); t.took('finish', t0); print(f"  {t.id}: {sum(ok for ok, _ in out)} of {len(out)} checks passed; look at {t.p('review.png')}"); [print('     LOOK', x) for ok, x in out if not ok]
 
 
+def approved():
+    """fingerprints of the approved pictures; the second file is only there on a computer with towns that are not published"""
+    return {f: h for n in ('approved.json', 'approved_unpublished.json') if os.path.exists(os.path.join(KIT, n)) for f, h in rj(os.path.join(KIT, n)).items()}
+
+
 def approved_safe():
     """the approved pictures must stay exactly as they were"""
-    for f, h in rj(os.path.join(KIT, 'approved.json')).items():
+    for f, h in approved().items():
         p = os.path.join(HOME, f)
         if not os.path.exists(p) or hashlib.sha256(open(p, 'rb').read()).hexdigest() != h: print('WARNING: an approved picture has changed:', p)
 
@@ -281,7 +287,7 @@ if __name__ == '__main__':
     if not a or a[0] not in ('layout', 'draw', 'close', 'finish', 'all', 'status'): sys.exit(__doc__)
     cmd, ids = a[0], a[1:] or [os.path.basename(f)[:-5] for f in sorted(glob.glob(root + '/*.json')) if not os.path.basename(f).startswith('_')]
     if not a[1:] and cmd != 'status': sys.exit('name the towns to draw: ' + ' '.join(ids))
-    locked = {f.split('/')[1] for f in rj(os.path.join(KIT, 'approved.json')) if f.startswith('towns/')} if cmd != 'status' else set(); [print(f'  {i}: approved, so it is left alone') for i in ids if i in locked]; ids = [i for i in ids if i not in locked]
+    locked = {f.split('/')[1] for f in approved() if f.startswith('towns/')} if cmd != 'status' else set(); [print(f'  {i}: approved, so it is left alone') for i in ids if i in locked]; ids = [i for i in ids if i not in locked]
     towns = [Town(root, i) for i in ids]; t0 = time.time()
     if cmd == 'status':
         for t in towns: print(f"{t.id:24s}", next((w for f, w in ((t.id + '.png', 'finished, waiting for review'), ('close.png', 'close-ups drawn'), ('choose.png', 'waiting for picks'), ('layout.png', 'layout drawn')) if os.path.exists(t.p(f))), 'not started'))

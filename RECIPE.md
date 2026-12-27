@@ -17,10 +17,9 @@ Time per town on an RTX 2060 Super (8 GB) with 32 GB RAM: about 7 minutes for th
 | Z-Image Turbo | `leejet/Z-Image-Turbo-GGUF` : `z_image_turbo-Q6_K.gguf`; VAE `Comfy-Org/z_image_turbo` : `ae.safetensors` |
 | FLUX.2 klein 4B | `leejet/FLUX.2-klein-4B-GGUF` : `flux-2-klein-4b-Q8_0.gguf`; VAE `Comfy-Org/flux2-klein-4B` : `flux2-vae.safetensors` |
 | Text encoder for both | `unsloth/Qwen3-4B-GGUF` : `Qwen3-4B-Q6_K.gguf` (it only reads the prompts; it is not the LLM that runs this recipe) |
-| Python for the kit | 3.11 (up to 3.14 should work) with numpy, scipy, Pillow |
-| Python for the photo step | any recent one with Pillow |
+| Python for every step | 3.11 (up to 3.14 should work), 64-bit, with the numpy, scipy and Pillow named in `requirements.txt` |
 
-`fetch.py` downloads all of it (about 13.5 GB) and checks it. The graphics card holds one job at a time: `kit/gpu.lock`.
+`setup_python.py` puts that Python and its packages in `.venv`; the scripts go there by themselves, whichever `python` starts them. `fetch.py` downloads all the rest (about 13.5 GB) and checks it. The graphics card holds one job at a time: `kit/gpu.lock`.
 
 ## 2. Steps
 
@@ -28,7 +27,7 @@ Run from `engraved-by-code/kit` (1 to 6) and `antique-photo` (7 to 8).
 
 **1. Brief** (`briefs/_TEMPLATE.md`). Year, viewpoint, 4 to 6 landmarks left to right with size and material, at most 3 people in front with one action each, what must not appear.
 
-**2. Settings file** `towns/<id>.json`: `scene` type, `options`, its own `seed`, `mirror`, `foreground` (pose, place, words), `background`, and `text` describing the finished picture left to right. 43 finished examples are in `towns/`.
+**2. Settings file** `towns/<id>.json`: `scene` type, `options`, its own `seed`, `mirror`, `foreground` (pose, place, words), `background`, and `text` describing the finished picture left to right. Three finished examples are in `towns/`, and `kit/examples` has more test scenes.
 
 **3. Layout:** `run.py layout <id>`. Pure code, no AI, 5 to 12 s. Every object stands in metres in one 3D space seen by one camera, so sizes and perspective are right by construction. 1536 x 576: x = CX + 1200·X/Z, usually horizon at y 235, camera 3.4 m up, vanishing point at x 930. Front people stand 17 to 18 m away. **Fix the composition here;** what the layout draws badly, the models draw badly.
 

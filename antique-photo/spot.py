@@ -4,6 +4,7 @@
 Job: {"name": "yankton_stacks", "from": "...png", "out": "...png", "box": [x0, y0, x1, y1], "seeds": [1, 2], "text": "what to change", "area": [[[x, y], ...], ...], "keep": [[[x, y], ...]], "refs": []}
 File names are counted from the top folder. Everything is in 2048 x 768 pixels. "area": what may change; "keep": holes in it (a person). "refs": more pictures for the model to look at, already 2048 x 768. "onto": the picture to paste into, when it is not "from"."""
 import json, os, subprocess, sys
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import setup_python; setup_python.enter()      # into the project's own Python (.venv), before numpy and Pillow load
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 import photo as A
 H = A.H; j = json.load(open(sys.argv[2], encoding='utf-8')); n = j['name']; S = os.path.join(H, 'spots'); os.makedirs(S, exist_ok=True); box = j['box']; at = lambda p: os.path.join(os.path.dirname(H), p); src = Image.open(at(j['from'])).convert('L'); assert src.size == (2048, 768), src.size

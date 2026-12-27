@@ -1,5 +1,6 @@
 """crops the same box from several versions into one sheet: crops.py TOWN x0 y0 x1 y1 names..."""
 import sys, os
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); import setup_python; setup_python.enter()      # into the project's own Python (.venv), before numpy and Pillow load
 from PIL import Image, ImageDraw
 R=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'towns')
 t=sys.argv[1]; b=tuple(map(int,sys.argv[2:6])); n=sys.argv[6:]

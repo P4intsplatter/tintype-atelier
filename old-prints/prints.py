@@ -15,6 +15,7 @@ job.json:
   "join" [{"use": "tower_s2"}, ...]    laid on in this order. "area": outlines [[[x, y], ...], ...] of what to take, as on grid.png (without it: the whole piece). "soft": width of the edge, 10 if not given.
                                        "grow" [1.1, x, y]: that part 1.1 times larger, measured from the point x, y"""
 import json, math, os, subprocess, sys
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import setup_python; setup_python.enter()      # into the project's own Python (.venv), before numpy and Pillow load
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps

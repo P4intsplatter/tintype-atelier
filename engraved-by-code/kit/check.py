@@ -1,6 +1,7 @@
 """check.py PICTURE PLAN.json [SHEET.png]: measures a town picture against RULES.md. Same measurements as the artcheck.py used for the approved towns, usable from other scripts.
 The figure count and focal point come from the plan: someone must still count the people."""
-import itertools, json, sys
+import itertools, json, os, sys
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); import setup_python; setup_python.enter()      # into the project's own Python (.venv), before numpy and Pillow load
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage as ndi

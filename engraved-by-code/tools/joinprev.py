@@ -1,5 +1,6 @@
 """joins the picked parts of towns without the graphics card and shows them large: joinprev.py TOWN ... -> towns/_joined.png"""
 import sys, os
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); import setup_python; setup_python.enter()      # into the project's own Python (.venv), before numpy and Pillow load
 K=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'kit'); sys.path.insert(0,K); os.chdir(K)
 import run
 from PIL import Image

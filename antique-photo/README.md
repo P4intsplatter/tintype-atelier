@@ -1,6 +1,6 @@
 # Antique photographs from the finished engravings
 
-Any recent Python with Pillow runs these. The engravings are only read, never changed.
+Run `python setup_python.py` in the top folder once; after that any Python starts these. The engravings are only read, never changed.
 
 1. `photo.py render TOWN ...` redraws each engraving as a photograph into `raw/`, about 37 s each. `--seed N` makes another try. It waits its turn for the graphics card with the engraving kit.
 2. `photo.py tone TOWN ...` gives it the shared brown: `toned/` (full size) and `game/` (800 x 300 WebP under 60 KB).

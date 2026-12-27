@@ -1,6 +1,7 @@
 """layout.py TOWN.json OUTDIR: draw a town's layout from its scene type, and write the plan the art check uses (people boxes, focal point, lead lines).
 Writes OUTDIR/layout.png and OUTDIR/plan.json. No image model."""
 import json, os, sys, time
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); import setup_python; setup_python.enter()      # into the project's own Python (.venv), before numpy and Pillow load
 import engrave as G
 T = json.load(open(sys.argv[1], encoding='utf-8-sig')); out = sys.argv[2]; os.makedirs(out, exist_ok=True); t0 = time.time()
 CAMERA = {}; src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scenes.py'), encoding='utf-8').read(); exec(next(l for l in src.splitlines() if l.startswith('CAMERA')))

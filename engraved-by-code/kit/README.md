@@ -78,4 +78,4 @@ Buildings for `right` and `left`: saloon, store, cabin, hotel, gable, livery, br
 - in `picks.json`, `ink_water` cuts level strokes into a river or wet flat that the inking bleached, and `ink_slope` replaces stray sky lines on a hill with grass strokes; both are in `water.py`
 - `coachwheel.py` cuts a wooden coach or wagon wheel into the inked picture; use it for big wheels seen from the side, which the inking makes compass-round with tyres like rubber
 - `check.py` art check; `tone.py` toning before and after the re-ink; `ink.txt` wording for the re-ink, `ink_wharf.txt` for wharves (a file named `ink_<scene>.txt` is used for that scene type); `run.py` the batch runner
-- `approved.json`: fingerprints of the approved pictures. The runner warns if one ever changes. Approved towns are skipped by every command except `status`.
+- `approved.json`: fingerprints of the approved pictures. The runner warns if one ever changes. Approved towns are skipped by every command except `status`. `approved_unpublished.json` does the same for finished towns that you keep out of git.

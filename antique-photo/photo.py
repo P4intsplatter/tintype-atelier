@@ -4,6 +4,7 @@
   python photo.py sheet NAME TOWN [TOWN ...]          review/<NAME>.png: engraving on the left, toned photo on the right
 picks.json says which raw picture is used for each town."""
 import hashlib, io, json, os, subprocess, sys, time
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import setup_python; setup_python.enter()      # into the project's own Python (.venv), before numpy and Pillow load
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 H = os.path.dirname(os.path.abspath(__file__)); E = os.path.join(os.path.dirname(H), 'engraved-by-code'); P = os.path.join(H, 'picks.json')
 TOWNS = ['albuquerque', 'boise', 'carson_city', 'cheyenne', 'deadwood', 'denver', 'dodge_city', 'el_paso', 'fargo', 'fort_benton', 'fort_laramie', 'fort_worth', 'galveston', 'helena',
@@ -15,9 +16,12 @@ DEEPER = {'fort_benton': 1.55}  # pictures that came out pale: over 1 is darker
 for d in ('raw', 'toned', 'game', 'review'): os.makedirs(os.path.join(H, d), exist_ok=True)
 
 
+def engraving(t): return f'{t}-v2/{t}.png' if t in ('deadwood', 'galveston') else f'towns/{t}/{t}.png'
+
+
 def source(t):
-    rel = f'{t}-v2/{t}.png' if t in ('deadwood', 'galveston') else f'towns/{t}/{t}.png'; p = os.path.join(E, *rel.split('/'))
-    want = json.load(open(os.path.join(E, 'kit', 'approved.json'))).get(rel)
+    rel = engraving(t); p = os.path.join(E, *rel.split('/'))
+    lists = [os.path.join(E, 'kit', n) for n in ('approved.json', 'approved_unpublished.json')]; want = next((h for h in (json.load(open(q)).get(rel) for q in lists if os.path.exists(q)) if h), None)      # the second one: see run.py
     if want and hashlib.sha256(open(p, 'rb').read()).hexdigest() != want: sys.exit(f'{t}: engraving differs from the approved one')
     if not want: print(t, 'is not in approved.json', flush=True)
     return p
@@ -80,12 +84,13 @@ def sheet(name, towns, w=1000):
 
 def overview(w=660, cols=4):
     """review/all.png: every game picture, in the size the game loads scaled down a little"""
-    h, L = w * 3 // 8, 30; rows = -(-len(TOWNS) // cols); im = Image.new('RGB', ((w + 10) * cols, (h + L) * rows), 'white'); d = ImageDraw.Draw(im); f = ImageFont.truetype('arial.ttf', 20)
+    h, L = w * 3 // 8, 30; here = 0; rows = -(-len(TOWNS) // cols); im = Image.new('RGB', ((w + 10) * cols, (h + L) * rows), 'white'); d = ImageDraw.Draw(im); f = ImageFont.truetype('arial.ttf', 20)
     for i, t in enumerate(TOWNS):
+        if os.path.exists(os.path.join(E, engraving(t))): source(t); here += 1
         x, y = (i % cols) * (w + 10), (i // cols) * (h + L); g = Image.open(os.path.join(H, 'game', t + '.webp')); assert g.size == (800, 300), t
         assert os.path.getsize(os.path.join(H, 'game', t + '.webp')) < 60 * 1024, t
-        source(t); d.text((x + 5, y + 4), t.replace('_', ' ').title().replace(' Mt', ' MT').replace(' Nm', ' NM'), fill='black', font=f); im.paste(g.convert('RGB').resize((w, h), Image.LANCZOS), (x, y + L))
-    im.save(os.path.join(H, 'review', 'all.png')); print(len(TOWNS), 'pictures, all 800 x 300 and under 60 KB; engravings unchanged')
+        d.text((x + 5, y + 4), t.replace('_', ' ').title().replace(' Mt', ' MT').replace(' Nm', ' NM'), fill='black', font=f); im.paste(g.convert('RGB').resize((w, h), Image.LANCZOS), (x, y + L))
+    im.save(os.path.join(H, 'review', 'all.png')); print(len(TOWNS), 'pictures, all 800 x 300 and under 60 KB;', here, 'engravings here, unchanged')
 
 
 if __name__ == '__main__':

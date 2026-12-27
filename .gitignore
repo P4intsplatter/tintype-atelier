@@ -8,15 +8,24 @@
 !/LICENSE
 !/RECIPE.md
 !/requirements.txt
+!/setup_python.py
 !/fetch.py
 !/docs/*.jpg
 
+# Five towns are published as examples; the other forty stay on the maker's computer.
+
 # engraving kit: code, wording, briefs, settings
 !/engraved-by-code/*.md
-!/engraved-by-code/briefs/*.md
+!/engraved-by-code/briefs/_TEMPLATE.md
+!/engraved-by-code/briefs/cheyenne.md
+!/engraved-by-code/briefs/deadwood.md
+!/engraved-by-code/briefs/galveston.md
+!/engraved-by-code/briefs/santa_fe.md
+!/engraved-by-code/briefs/yankton.md
 !/engraved-by-code/kit/*.py
 !/engraved-by-code/kit/*.txt
 !/engraved-by-code/kit/*.json
+/engraved-by-code/kit/approved_unpublished.json
 !/engraved-by-code/kit/*.md
 !/engraved-by-code/kit/examples/*.json
 !/engraved-by-code/kit/examples/*.png
@@ -38,6 +47,15 @@
 /engraved-by-code/towns/*/review.png
 /engraved-by-code/towns/*/before_*.png
 /engraved-by-code/towns/*/*_with_thresher.png
+
+# of those, only these towns
+/engraved-by-code/towns/*
+!/engraved-by-code/towns/cheyenne.json
+!/engraved-by-code/towns/cheyenne/
+!/engraved-by-code/towns/santa_fe.json
+!/engraved-by-code/towns/santa_fe/
+!/engraved-by-code/towns/yankton.json
+!/engraved-by-code/towns/yankton/
 
 # the first two towns have their own scripts
 !/engraved-by-code/deadwood-v2/*.py
@@ -64,5 +82,9 @@
 /antique-photo/install.py
 !/antique-photo/*.md
 !/antique-photo/spots/yankton_stacks.json
-!/antique-photo/toned/*.png
+!/antique-photo/toned/cheyenne.png
+!/antique-photo/toned/deadwood.png
+!/antique-photo/toned/galveston.png
+!/antique-photo/toned/santa_fe.png
+!/antique-photo/toned/yankton.png
 !/antique-photo/game/*.webp
