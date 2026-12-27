@@ -1,31 +1,38 @@
 # Tintype Atelier
 
-Makes aged 1870s "photographs" of frontier towns, on an ordinary gaming computer, with no paid service. Code decides *where everything stands*; two image models make it *look real*. It was built for the 45 town pictures in the game Dust to Dollars.
+Makes aged "photographs" in the tintype style using basic hardware and no paid services. Available for local LLM use with Blender, Flux.X[klein], and Z-image (downloaded, used locally). Given a brief, the LLM uses Blender to block the image in 3-D first; and then the two image models work together in layers to make it look *real*. This was originally built for the 45 town pictures in a game, but has proven to be more versatile than I thought.
 
 ![Cheyenne in four steps: code layout, Z-Image, wood engraving, sepia photograph](docs/stages.jpg)
 
-**These are not historical photographs.** Every picture is computer-made. The briefs draw on period sources, but the people are invented and the views are composed, not surveyed. Please say so if you use them.
+## All forty-five
+![All forty-five town pictures](docs/all-towns.jpg)
 
-## It works on real old prints too
+**These are not historical photographs!** Each was computer-made, some more obviously than others, but passable. The briefs drew on period sources for descriptions, landmakrs and landscapes.
+
+##The Fun part: old-prints
+
+It works on real old art too!
 ![An engraving of 1525 by Lucas van Leyden, and the same scene as a computer-made sepia photograph](docs/old-print.jpg)
 
-The left picture is a real engraving: Lucas van Leyden's *The Poet Virgil in a Basket*, from 1525. The right one was made from it here, piece by piece. One child was given a longer gown, and the seated woman's face, which the engraving hides, is invented. [How it is done](old-prints/README.md).
+The left picture is a real engraving: Lucas van Leyden's *The Poet Virgil in a Basket*, from 1525. The right one was made from it here, piece by piece. One child was given a longer gown, and the seated woman's face, which the engraving hides, is invented. Even the woman's foot inside the slipper was replicated. [How this works](old-prints/README.md).
 
-## Two stress tests
+## Two fun stress tests I ran
 ![An engraving of Isaac Newton under an apple tree and a tarot card of the Emperor, each beside the computer-made sepia photograph](docs/stress-tests.jpg)
 
-Both photographs came from a single pass over the whole picture, with no pieces joined in.
+Both photographs from single passes over the input.
 
-- **Isaac Newton, a 19th-century engraving.** Joined from six pieces, he looked like an illustration; one pass gave even light, grain and glow. The price is in the details: the coat has lapels that the engraving does not.
-- **The Emperor, a tarot card.** Bold outlines, flat colour, lettering, and a scan only 333 pixels wide. The pose, throne and face held up, and the numeral at the top vanished cleanly. But the shading strokes on the cloak became knitwear, a belt appeared from nowhere, and the hand on the staff lost a finger. A second round with more exact wording fixed most of that, but looked too clean, so the rougher first one stayed.
+- **Isaac Newton, a 19th-century engraving.** Lesson learned: the less detail in the original, the harder the generators work and the higher the risk of "AI-like"  tells
+- **The Emperor, a tarot card.** A crappy input: Bold outlines, flat color, added lettering, and a scan only 333 pixels wide. The pose, throne and face held up. However, a belt appeared from nowhere and the hand on the staff did lose a finger. A second round with more exact wording fixed most of that, but looked too clean, I left this rougher version in the readme.
 
-**Do not use this to restore photographs of real people.** The models redraw every pixel, so the faces would come back invented.
+## What it can't do: 
+Do not try to use this to restore actual damaged photographs. The models tend to redraw every pixel, so damaged areas come back invented. All of my tests using it this way barely removed wrinkles, and basically blurred empty areas or generated completely new features.
 
-## Why not just prompt a model?
-Prompts alone gave crowds, giant people, broken perspective and a different style each time. Here a small drawing kit places every building, wagon and person in metres in one 3D space, so scale and perspective are right before any model runs. The models only change the surface.
+## Why not just prompt a 2D-model?
+Prompts alone gave crowds, giant people, broken perspective and a different style each time. Here a small drawing kit places every building, wagon and person within one 3D space, so scale and perspective are right before any 2-D model runs. 
 
-## What you need
-- Windows and an NVIDIA card with 8 GB (made on an RTX 2060 Super with 32 GB of RAM). The scripts use a few Windows-only commands.
+## My specs for the tool
+I'm running this on a pretty basic setup!
+- An NVIDIA an RTX 2060 Super did mnst of the work. That's 8 GB VRAM, and Windows had 32 GB of RAM available. The scripts use a few Windows-only commands.
 - Python 3.11 to 3.14 (the pinned packages have no ready-made Windows builds for 3.15), and about 14 GB of disk space for the models.
 
 ## Setting it up
@@ -34,7 +41,7 @@ Run these in this folder:
 2. `python fetch.py` downloads the models and the image runner, and checks them.
 3. Make a folder named `bin` and unpack both zips from `downloads` into it.
 
-## A first picture
+## A test picture for your LLM
 In `engraved-by-code/kit`:
 1. Copy `examples/test-gulch.json` into the `towns` folder beside `kit`.
 2. `python run.py layout test-gulch` draws the layout in seconds, without the graphics card.
@@ -61,6 +68,3 @@ If you take every suggestion without looking, expect faults: our own test run ca
 
 ## License
 Everything here is under the [MIT License](LICENSE): the code, settings, briefs and documents, and the finished pictures too, including the town pictures made for Dust to Dollars. Use them freely, and please say that they are computer-made. Pictures you make with the tool are not covered by this. The old pictures used as examples (the 1525 engraving, the Newton engraving and the 1909 Emperor drawing) are in the public domain.
-
-## All forty-five
-![All forty-five town pictures](docs/all-towns.jpg)
