@@ -1,0 +1,49 @@
+{
+ "id": "test-gulch",
+ "name": "Test: gulch camp",
+ "scene": "gulch",
+ "extras": [
+  [
+   "pay_dirt",
+   -8,
+   17.2
+  ],
+  [
+   "bucket",
+   -7.6,
+   20.5
+  ]
+ ],
+ "text": "A gold camp in a steep narrow gulch, 1870s. At the left a steep hillside in deep shadow, cut over, with tree stumps, bare dead tree trunks and a few dark pines. A shallow stony creek runs straight from the far town to the front. Across the creek under the slope a white canvas tent, a log cabin and small plank shacks. At the right a straight row of rough wooden buildings along the dirt street, each one different: a plain false-front plank building with a shingled porch on posts, a low log cabin, a tall two-storey false-front building, a small gabled store.",
+ "ground": "Stony ground beside a creek",
+ "foreground": [
+  {
+   "pose": "shovel",
+   "slot": "main",
+   "text": "A bearded miner in a pale slouch hat, work shirt and braces stands and shovels gravel into a long open wooden plank sluice box on low trestle legs"
+  },
+  {
+   "pose": "pan",
+   "slot": "main2",
+   "text": "A second bearded miner in a pale hat and dark waistcoat kneels at the edge of the creek and holds a round shallow gold pan with both hands"
+  },
+  {
+   "pose": "walk_pick",
+   "slot": "side",
+   "text": "A bearded prospector in a broad dark hat walks to the left on the empty dirt street with a pickaxe on his shoulder"
+  }
+ ],
+ "background": [
+  [
+   "pack_mule",
+   0.25,
+   39
+  ],
+  [
+   "gentleman",
+   3.6,
+   58
+  ]
+ ],
+ "far_text": "Far away up the street a man leads a pack mule. Low hills with pines close the end of the gulch, thin chimney smoke."
+}

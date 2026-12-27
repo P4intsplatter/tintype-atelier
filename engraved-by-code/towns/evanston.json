@@ -1,0 +1,125 @@
+{
+ "id": "evanston",
+ "name": "Evanston",
+ "scene": "coal_yard",
+ "seed": 281,
+ "mirror": false,
+ "options": {
+  "roundhouse": {
+   "X0": 27.0,
+   "Z0": 60.0,
+   "R_": 30.0,
+   "n": 13,
+   "a0": -76,
+   "a1": 44,
+   "h": 6.6
+  },
+  "stage": [
+   -8.8,
+   32,
+   36
+  ],
+  "track": -2.7,
+  "heaps": [
+   [
+    -9.6,
+    21.8,
+    6.4,
+    1.9,
+    1
+   ],
+   [
+    -12.6,
+    27,
+    5.4,
+    1.6,
+    4
+   ]
+  ],
+  "willows": [
+   [
+    -26,
+    66,
+    4.0
+   ],
+   [
+    -31,
+    70,
+    4.6
+   ],
+   [
+    -37,
+    72,
+    4.2
+   ],
+   [
+    -3,
+    96,
+    4.4
+   ],
+   [
+    -7,
+    98,
+    4.8
+   ],
+   [
+    -14,
+    98,
+    4.4
+   ],
+   [
+    1.5,
+    99,
+    4.2
+   ]
+  ]
+ },
+ "text": "The coal yard of the railroad at Evanston, Wyoming, autumn 1876. At the left a big black heap of lump coal and behind it a tall timber coaling trestle with plank chutes beside a straight railroad track. In the middle distance and at the right a very long curved low roundhouse built of pale cut stone with many tall round-arched wooden doors. No train and no engine anywhere, the track is empty. Low willow bushes and wide bare sagebrush hills behind. No trees, no snow.",
+ "ground": "Cinders, coal dust and bare earth beside the track",
+ "foreground": [
+  {
+   "pose": "coal_shoveler",
+   "slot": "main",
+   "at": [
+    -6.2,
+    17.6
+   ],
+   "face": 1,
+   "text": "A Chinese railroad laborer in a plain loose dark work jacket, dark trousers and a light broad brimmed hat tips a shovel full of coal into a wooden wheelbarrow"
+  },
+  {
+   "pose": "barrow_hand",
+   "slot": "side",
+   "at": [
+    -0.1,
+    18.2
+   ],
+   "face": 1,
+   "text": "A second rail hand in a soft cap, loose light shirt and dark trousers pushes one wooden wheelbarrow full of coal"
+  },
+  {
+   "pose": "scoop_man",
+   "slot": "side",
+   "at": [
+    4.6,
+    18.6
+   ],
+   "face": -1,
+   "text": "A bearded railroad mechanic in a heavy dark work coat and cap stands with a big coal scoop upright under his hand"
+  }
+ ],
+ "background": [
+  [
+   "stand",
+   9.5,
+   62
+  ],
+  [
+   "walk",
+   -1.2,
+   52
+  ]
+ ],
+ "far_text": "Far away one tiny worker stands near a roundhouse door.",
+ "ink_text": "Exactly three people: a man in a light broad hat and loose jacket shovelling coal into a wheelbarrow, a man in a cap pushing a second wheelbarrow full of coal, and a bearded man in a dark coat and cap with an upright scoop. Nobody else in front."
+}

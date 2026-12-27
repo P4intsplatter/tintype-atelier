@@ -1,0 +1,118 @@
+{
+ "id": "north_platte",
+ "name": "North Platte",
+ "scene": "rail_shops",
+ "seed": 293,
+ "mirror": true,
+ "options": {
+  "track": 2.6,
+  "siding": -2.6,
+  "cars": [
+   [
+    38,
+    0.44,
+    "door"
+   ]
+  ],
+  "depot": [
+   7.6,
+   26,
+   15
+  ],
+  "tank": [
+   -17.6,
+   38
+  ],
+  "roundhouse": {
+   "X0": -14.0,
+   "Z0": 96.0,
+   "R_": 24.0,
+   "n": 9,
+   "a0": -62,
+   "a1": 40,
+   "h": 6.0,
+   "tones": [
+    0.34,
+    0.46
+   ],
+   "door": [
+    0.2,
+    0.8,
+    4.4
+   ],
+   "arch": 0.3
+  },
+  "shop": [
+   -2,
+   118,
+   30,
+   12,
+   6,
+   2.6
+  ],
+  "chimney": [
+   -6,
+   122,
+   15,
+   1.1
+  ]
+ },
+ "text": "The railroad yard at North Platte, Nebraska, summer 1876, on wide flat open prairie. At the left a plain two-storey wooden railroad depot with a low freight wing and a wide plank platform along a straight railroad track. In the middle, some way off, a low curved brick roundhouse with wooden doors and a long low brick shop with one chimney. At the right a round wooden water tank high on timber legs. One closed wooden freight car stands alone on a siding. No train and no engine anywhere, the tracks are empty. A far low line of small trees. A huge open sky.",
+ "ground": "Short dry prairie grass and bare earth beside a railroad track",
+ "foreground": [
+  {
+   "pose": "trooper",
+   "slot": "main",
+   "at": [
+    -6.9,
+    17.8
+   ],
+   "face": 1,
+   "text": "A Union cavalry soldier in a dark blue wool sack coat, forage cap and light trousers rides one dark horse at a walk"
+  },
+  {
+   "pose": "trooper2",
+   "slot": "main2",
+   "at": [
+    -3.4,
+    19.6
+   ],
+   "face": 1,
+   "text": "A second cavalry soldier in the same plain uniform rides a second, darker horse close behind him and points ahead with one arm"
+  },
+  {
+   "pose": "oil_man",
+   "slot": "side",
+   "at": [
+    0.9,
+    18.8
+   ],
+   "face": -1,
+   "text": "A bearded rail hand in a soft cap and short work jacket holds a small long-spouted oil can"
+  }
+ ],
+ "background": [
+  [
+   "stand",
+   6.0,
+   46
+  ],
+  [
+   "steer",
+   -30,
+   74
+  ],
+  [
+   "steer",
+   -36,
+   80
+  ],
+  [
+   "rider",
+   -23,
+   78
+  ]
+ ],
+ "far_text": "Far away one tiny man stands on the depot platform, and one tiny rider watches a few cattle on the prairie.",
+ "ink_text": "Exactly three people: two soldiers in small forage caps and dark coats, each on his own dark horse, and one bearded man on foot in a cap with a small oil can. Nobody else in front."
+}

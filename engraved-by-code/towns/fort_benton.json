@@ -1,0 +1,88 @@
+{
+ "id": "fort_benton",
+ "name": "Fort Benton",
+ "scene": "wharf",
+ "seed": 64,
+ "options": {
+  "landing": true,
+  "bank": "earth",
+  "bluffs": 112,
+  "post": [
+   -26.5,
+   50
+  ],
+  "packet": false,
+  "barrels": [
+   [
+    -4.0,
+    20.2
+   ],
+   [
+    -3.25,
+    20.6
+   ],
+   [
+    -4.7,
+    20.9
+   ]
+  ],
+  "sacks": [
+   [
+    4.6,
+    24.5,
+    4,
+    3
+   ]
+  ],
+  "crates": [
+   [
+    -6.6,
+    21.6
+   ]
+  ]
+ },
+ "text": "A bare earth river levee at Fort Benton, Montana Territory, summer 1876. At the left the remains of an old adobe fort, one square two-storey earth-walled blockhouse with small loopholes and a low broken mud wall. In the middle a wide bare dirt levee with barrels, wooden crates and a stack of full sacks. At the right the wide smooth Missouri River, completely empty open water from bank to bank. Along the whole far bank high dry bare clay bluffs with gullies, no trees.",
+ "ground": "Bare dirt levee",
+ "foreground": [
+  {
+   "pose": "ledger",
+   "slot": "main",
+   "at": [
+    -1.55,
+    16.9
+   ],
+   "face": 1,
+   "text": "A freighter in a dark waistcoat, coat and worn broad hat stands and writes in an open tally book"
+  },
+  {
+   "pose": "barrel_roller",
+   "slot": "main2",
+   "at": [
+    0.15,
+    17.2
+   ],
+   "face": 1,
+   "text": "A porter in a work shirt, suspenders and cap bends down and rolls one wooden barrel along the ground with both hands"
+  },
+  {
+   "pose": "soldier",
+   "slot": "side",
+   "at": [
+    5.3,
+    18.4
+   ],
+   "face": -1,
+   "text": "A Union infantry soldier in a dark wool sack coat, forage cap and light trousers stands guard with his rifle at the shoulder"
+  }
+ ],
+ "background": [
+  [
+   "ox_wagon",
+   -2.5,
+   48
+  ]
+ ],
+ "far_text": "Far away a yoked ox pulls one covered wagon. The river is empty.",
+ "ink_seed": 45,
+ "ink_text": "The river is empty water, drawn with many firm dark ruled horizontal lines and a few white glints. Exactly three people stand in front, nobody else."
+}

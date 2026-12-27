@@ -1,0 +1,143 @@
+{
+ "id": "wichita",
+ "name": "Wichita",
+ "scene": "prairie_bridge",
+ "seed": 269,
+ "mirror": true,
+ "options": {
+  "bridge": [
+   [
+    -4.5,
+    36
+   ],
+   [
+    -104,
+    150
+   ]
+  ],
+  "bents": 20,
+  "bars": 0.8,
+  "right": [
+   "store",
+   "brick2",
+   "gable",
+   "saloon"
+  ],
+  "right_x": 10.2,
+  "right_from": 31,
+  "cattle": [
+   [
+    -3.0,
+    20.6,
+    -1,
+    0.5,
+    0
+   ],
+   [
+    -1.0,
+    24.5,
+    1,
+    0.22,
+    1
+   ],
+   [
+    -6.2,
+    26.5,
+    -1,
+    0.6,
+    0
+   ],
+   [
+    1.6,
+    29,
+    1,
+    0.34,
+    1
+   ]
+  ],
+  "wagons": [
+   {
+    "X": 6.5,
+    "Z": 22.4,
+    "k": -1,
+    "L": 3.3,
+    "h": 0.62,
+    "cover": 0,
+    "load": "sacks",
+    "wheels": [
+     0.5,
+     0.64
+    ],
+    "tongue": 1.9,
+    "seed": 3,
+    "team": [
+     [
+      2.0,
+      0.54,
+      "horse"
+     ]
+    ]
+   }
+  ],
+  "willows": [
+   [
+    -12.5,
+    30,
+    1.8
+   ],
+   [
+    -19,
+    24,
+    1.6
+   ]
+  ]
+ },
+ "text": "The Douglas Avenue bridge over the Arkansas River at Wichita, Kansas, early spring 1876. At one side a wide very shallow river with pale sand bars. A very long low plain wooden bridge on many short timber posts runs far away across the river. In front four lean Texas longhorn cattle with very wide horns walk toward the bridge. At the other side a farm wagon loaded with full wheat sacks, and behind it a few plain wooden and brick store fronts. Flat open prairie, no hills, a huge sky.",
+ "ground": "Bare trampled earth and thin dry prairie grass on a river bank",
+ "foreground": [
+  {
+   "pose": "cowboy",
+   "slot": "main",
+   "at": [
+    -6.6,
+    18.2
+   ],
+   "face": 1,
+   "text": "A drover in a worn wool shirt and a light broad felt hat sits on one dark horse, one arm stretched out toward the cattle"
+  },
+  {
+   "pose": "hip_man",
+   "slot": "side",
+   "at": [
+    -0.6,
+    18.4
+   ],
+   "face": -1,
+   "text": "A second drover on foot in a long work coat and brimmed hat stands with one hand on his hip"
+  },
+  {
+   "pose": "stand",
+   "slot": "side",
+   "at": [
+    2.5,
+    19.8
+   ],
+   "face": 1,
+   "text": "A farmer in a light shirt, dark vest and hat stands beside the wagon with the wheat sacks"
+  }
+ ],
+ "background": [
+  [
+   "cart",
+   -30,
+   66
+  ],
+  [
+   "walk",
+   7.0,
+   46
+  ]
+ ],
+ "far_text": "Far away one tiny cart is on the bridge.",
+ "ink_text": "Exactly three people: a man in a light broad hat on one dark horse with one arm out, a man in a long coat with a hand on his hip, and a farmer beside a wagon of sacks. Nobody else in front."
+}

@@ -1,0 +1,78 @@
+{
+ "id": "cheyenne",
+ "name": "Cheyenne",
+ "scene": "street",
+ "mirror": true,
+ "options": {
+  "right": [
+   "hotel",
+   "brick2",
+   "store",
+   "gable",
+   "brick2",
+   "store"
+  ],
+  "left": [],
+  "depot": [
+   -24,
+   92,
+   25
+  ],
+  "cars": [
+   -68,
+   112,
+   [
+    "box",
+    "box"
+   ]
+  ]
+ },
+ "text": "A wide graded dirt street in a cattle town, Cheyenne, Wyoming Territory, autumn 1876, on open dry plains. At the left a tall two-storey wooden false-front shop with a narrow porch on posts, next to it a two-storey brick commercial block with plain arched windows, then small wooden stores, each one different. At the right far away across the open ground a long low wooden railroad depot with a platform, and beside it two small wooden boxcars with sliding doors stand still on the track. Flat empty prairie with short sparse grass under a wide sky. Clear bare ground in front.",
+ "ground": "Bare dirt street",
+ "foreground": [
+  {
+   "pose": "ledger",
+   "slot": "main",
+   "at": [
+    -6.1,
+    17.5
+   ],
+   "face": 1,
+   "text": "A cattle buyer in a dark frock coat, waistcoat and broad felt hat stands and reads an open ledger held on his palm"
+  },
+  {
+   "pose": "leaner",
+   "slot": "main2",
+   "at": [
+    -3.9,
+    17.9
+   ],
+   "face": -1,
+   "text": "A rancher in a canvas coat and pale broad hat leans with both arms on a wooden hitch rail"
+  },
+  {
+   "pose": "horse_hand",
+   "slot": "side",
+   "at": [
+    0.4,
+    18.2
+   ],
+   "face": -1,
+   "text": "A stable hand in a work shirt, suspenders and cap holds the reins of one saddled horse"
+  }
+ ],
+ "background": [
+  [
+   "walk",
+   3.4,
+   55
+  ],
+  [
+   "gentleman",
+   -14,
+   84
+  ]
+ ],
+ "far_text": "Far away one tiny person on the boardwalk and one tiny rail worker at the depot.",
+ "seed": 33
+}

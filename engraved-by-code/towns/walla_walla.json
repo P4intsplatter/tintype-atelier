@@ -1,0 +1,129 @@
+{
+ "id": "walla_walla",
+ "name": "Walla Walla",
+ "scene": "threshing",
+ "seed": 313,
+ "mirror": false,
+ "options": {
+  "ridge": [
+   [
+    -40,
+    70
+   ],
+   [
+    140,
+    86
+   ],
+   [
+    330,
+    92
+   ],
+   [
+    520,
+    84
+   ],
+   [
+    760,
+    96
+   ],
+   [
+    980,
+    88
+   ],
+   [
+    1200,
+    94
+   ],
+   [
+    1400,
+    80
+   ],
+   [
+    1580,
+    86
+   ]
+  ],
+  "left_slope": [
+   46,
+   0.03
+  ],
+  "shocks": [],
+  "sweep": false,
+  "machine": [
+   0.6,
+   21,
+   1,
+   1.25
+  ],
+  "straw": [
+   8.0,
+   23.5,
+   8.0,
+   3.3
+  ],
+  "sacks": [
+   [
+    -13.6,
+    21.5,
+    5,
+    4
+   ],
+   [
+    -9.6,
+    24.5,
+    3,
+    3
+   ]
+  ],
+  "right": [
+   "farm",
+   "gable"
+  ],
+  "right_x": 27,
+  "right_from": 66,
+  "right_side": -1
+ },
+ "text": "The wheat harvest near Walla Walla, Washington Territory, late summer 1876. In the middle stands one big old wooden threshing machine: a long tall closed wooden box body of upright boards on four iron-rimmed wagon wheels, round pulley wheels and flat leather belts on its side, and at its right end a long sloping wooden straw chute rising up over one big loose heap of straw. At the left long neat stacks of full grain sacks on the ground. Far away at the left a tiny plain farmhouse on bare rolling harvested hills, behind it a very long low even mountain ridge. No horses, no smoke, no engine, no fences.",
+ "ground": "Short cut wheat stubble",
+ "foreground": [
+  {
+   "pose": "sack_sewer",
+   "slot": "main",
+   "at": [
+    -6.6,
+    17.6
+   ],
+   "face": 1,
+   "text": "A harvest hand in a straw hat, rolled sleeves and suspenders sits on a full grain sack and sews the top of a second sack closed"
+  },
+  {
+   "pose": "sack_holder2",
+   "slot": "main2",
+   "at": [
+    -4.4,
+    18.0
+   ],
+   "face": 1,
+   "text": "A second harvest hand in a soft cap and work shirt stands and holds one open grain sack upright with both hands"
+  },
+  {
+   "pose": "hip_man",
+   "slot": "side",
+   "at": [
+    8.2,
+    18.4
+   ],
+   "face": -1,
+   "text": "A farmer in a broad felt hat and a plain long dark work coat stands alone with one hand on his hip and watches the work"
+  }
+ ],
+ "background": [
+  [
+   "walk",
+   10.6,
+   44
+  ]
+ ],
+ "far_text": "Far away one tiny person walks near the farmhouse.",
+ "ink_text": "Exactly three people in front: a man in a dark hat sitting on a grain sack and sewing another, a man in a pale hat standing and holding one plain blank sack, and a man in a broad hat and long dark coat standing alone at the right. The big machine is a closed wooden box on four wheels. No writing on the sacks. Nobody else in front."
+}

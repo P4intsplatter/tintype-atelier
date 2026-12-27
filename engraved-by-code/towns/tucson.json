@@ -1,0 +1,155 @@
+{
+ "id": "tucson",
+ "name": "Tucson",
+ "scene": "plaza",
+ "seed": 85,
+ "mirror": true,
+ "options": {
+  "church": false,
+  "far": "flat",
+  "right": [
+   "adobe",
+   "adobe_long",
+   "adobe",
+   "adobe",
+   "adobe_long",
+   "adobe"
+  ],
+  "left": [],
+  "old_wall": [
+   -21,
+   -9.5,
+   36
+  ],
+  "ramada": [
+   -4.6,
+   56
+  ],
+  "ridge": [
+   [
+    0,
+    46
+   ],
+   [
+    140,
+    70
+   ],
+   [
+    300,
+    60
+   ],
+   [
+    430,
+    104
+   ],
+   [
+    540,
+    88
+   ],
+   [
+    660,
+    124
+   ],
+   [
+    760,
+    96
+   ],
+   [
+    880,
+    112
+   ],
+   [
+    990,
+    74
+   ],
+   [
+    1150,
+    60
+   ],
+   [
+    1300,
+    40
+   ],
+   [
+    1560,
+    30
+   ]
+  ],
+  "saguaros": [
+   [
+    -34,
+    70,
+    7.5
+   ],
+   [
+    -23,
+    92,
+    8.5
+   ],
+   [
+    -51,
+    84,
+    8
+   ],
+   [
+    -14,
+    118,
+    8
+   ],
+   [
+    -74,
+    130,
+    9
+   ]
+  ],
+  "palo_verdes": [
+   [
+    -27,
+    62,
+    3.4
+   ],
+   [
+    -19,
+    84,
+    3.6
+   ],
+   [
+    -40,
+    60,
+    3.8
+   ]
+  ]
+ },
+ "text": "A narrow bare earth street in the old adobe town of Tucson, Arizona Territory, late summer 1876, in strong sun. At the left a continuous row of joined one-storey adobe houses with flat roofs, smooth mud walls, deep dark doorways with plain wooden lintels and roof beam ends, in sharp shadow. At the right a low broken weathered piece of an old adobe town wall with a crumbled top. Behind it dry desert with a few tall saguaro cactus and low thin palo verde trees. A rough pole shade with a brush roof. Far away bare rocky dry mountain ridges.",
+ "ground": "Dusty bare earth street",
+ "foreground": [
+  {
+   "pose": "water_seller",
+   "slot": "main",
+   "at": [
+    -6.4,
+    17.5
+   ],
+   "face": -1,
+   "text": "A water seller in a plain pale cotton shirt, pale trousers and broad hat walks in profile and leads one small burro that carries a wooden water keg roped to its side"
+  },
+  {
+   "pose": "shawl_woman",
+   "slot": "side",
+   "at": [
+    4.0,
+    18.6
+   ],
+   "face": 1,
+   "text": "A woman, seen from behind, in a long skirt and dark shawl stands at the doorway of an adobe house with a basket on her arm"
+  }
+ ],
+ "background": [
+  [
+   "walk",
+   0.5,
+   46
+  ]
+ ],
+ "far_text": "Far away one tiny person crosses the street."
+}

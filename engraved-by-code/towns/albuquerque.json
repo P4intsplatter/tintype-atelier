@@ -1,0 +1,229 @@
+{
+ "id": "albuquerque",
+ "name": "Albuquerque",
+ "scene": "acequia",
+ "seed": 211,
+ "mirror": false,
+ "options": {
+  "ridge": [
+   [
+    -60,
+    58
+   ],
+   [
+    60,
+    84
+   ],
+   [
+    170,
+    104
+   ],
+   [
+    300,
+    122
+   ],
+   [
+    420,
+    134
+   ],
+   [
+    540,
+    138
+   ],
+   [
+    650,
+    130
+   ],
+   [
+    760,
+    136
+   ],
+   [
+    880,
+    126
+   ],
+   [
+    1000,
+    112
+   ],
+   [
+    1120,
+    92
+   ],
+   [
+    1250,
+    70
+   ],
+   [
+    1380,
+    48
+   ],
+   [
+    1600,
+    30
+   ]
+  ],
+  "church": [
+   25,
+   112
+  ],
+  "ditch": [
+   0.4,
+   11.5,
+   110,
+   1.3
+  ],
+  "farm": [
+   13,
+   43,
+   9.5
+  ],
+  "corn": [
+   -10.5,
+   -1.6,
+   50,
+   66
+  ],
+  "wall": [
+   3.4,
+   40,
+   41,
+   1.5
+  ],
+  "houses": [
+   [
+    6.5,
+    15.5,
+    108,
+    3.8,
+    9
+   ],
+   [
+    36,
+    50,
+    118,
+    4.0,
+    9
+   ],
+   [
+    -46,
+    -34,
+    96,
+    3.6,
+    8
+   ]
+  ],
+  "trees": [
+   [
+    -1.8,
+    92,
+    8
+   ],
+   [
+    3.6,
+    104,
+    9
+   ],
+   [
+    -22,
+    110,
+    8.5
+   ],
+   [
+    -27,
+    118,
+    9.5
+   ],
+   [
+    12.5,
+    126,
+    8
+   ]
+  ],
+  "flock": [
+   [
+    -1.9,
+    16.6,
+    1
+   ],
+   [
+    -3.6,
+    19.4,
+    1
+   ],
+   [
+    -1.4,
+    20.6,
+    -1
+   ],
+   [
+    -8.4,
+    18.2,
+    -1
+   ],
+   [
+    -9.6,
+    21.5,
+    -1
+   ],
+   [
+    -4.9,
+    23.2,
+    -1
+   ],
+   [
+    -7.4,
+    24.6,
+    -1
+   ],
+   [
+    -2.6,
+    25.5,
+    -1
+   ],
+   [
+    -11.4,
+    25.2,
+    -1
+   ]
+  ]
+ },
+ "text": "A farm lane at the edge of Old Town Albuquerque, New Mexico Territory, late summer 1876. At the left a small flock of sheep on dry ground and behind it a low flat-roofed adobe farmhouse. In the middle a plot of tall corn, and an open earth irrigation ditch full of water running straight away from us with a few cottonwood trees far along it. At the right rows of low chile plants, a low adobe wall, and beyond it one plain adobe church with two square towers, each with a small wooden belfry and a steep pointed cap. Behind everything one long high steep bare mountain wall. No cactus, no poles.",
+ "ground": "Dry trodden earth with thin grass",
+ "foreground": [
+  {
+   "pose": "shepherd_boy",
+   "slot": "main",
+   "at": [
+    -6.3,
+    17.4
+   ],
+   "face": 1,
+   "text": "A shepherd boy in a brimmed hat, loose white cotton shirt and trousers walks with a tall crooked wooden staff behind his sheep"
+  },
+  {
+   "pose": "chile_woman",
+   "slot": "side",
+   "at": [
+    6.5,
+    18.4
+   ],
+   "face": -1,
+   "text": "A farm woman in a long skirt and light blouse with a dark shawl over her head hoes between the rows of low chile plants"
+  }
+ ],
+ "background": [
+  [
+   "walk",
+   15.5,
+   92
+  ],
+  [
+   "stand",
+   -11.0,
+   49
+  ]
+ ],
+ "far_text": "Far away one tiny person walks near the church.",
+ "ink_text": "Exactly two people in front: a boy in a brimmed hat with a tall staff among sheep, and a woman with a dark shawl over her hair in a row of chile plants. Nobody else in front."
+}

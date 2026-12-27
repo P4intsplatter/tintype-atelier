@@ -1,0 +1,153 @@
+{
+ "id": "redding",
+ "name": "Redding",
+ "scene": "depot",
+ "seed": 201,
+ "mirror": true,
+ "options": {
+  "coach_stop": true,
+  "ridge": [
+   [
+    -40,
+    60
+   ],
+   [
+    120,
+    84
+   ],
+   [
+    260,
+    66
+   ],
+   [
+    400,
+    96
+   ],
+   [
+    540,
+    78
+   ],
+   [
+    680,
+    58
+   ],
+   [
+    820,
+    70
+   ],
+   [
+    960,
+    46
+   ],
+   [
+    1100,
+    54
+   ],
+   [
+    1260,
+    34
+   ],
+   [
+    1420,
+    40
+   ],
+   [
+    1580,
+    26
+   ]
+  ],
+  "coach": [
+   -5.0,
+   19.6,
+   1
+  ],
+  "oaks": [
+   [
+    -26,
+    58,
+    8
+   ],
+   [
+    -34,
+    74,
+    9
+   ],
+   [
+    -19,
+    78,
+    8
+   ],
+   [
+    -44,
+    92,
+    10
+   ],
+   [
+    -11.5,
+    96,
+    9
+   ],
+   [
+    -26,
+    110,
+    9
+   ],
+   [
+    -3,
+    130,
+    10
+   ],
+   [
+    -52,
+    120,
+    10
+   ]
+  ],
+  "cars": 2,
+  "cars_from": 52
+ },
+ "text": "The end of the railroad at Redding, northern California, autumn 1876. At the left a long low wooden depot with a plank platform; two rails run up beside it and stop at a heavy timber bumper; two wooden boxcars stand far down the track. In the middle and at the right one Concord stagecoach seen from the side with four harnessed horses standing still, big spoked wheels, trunks on its roof, nobody inside it and nobody on the driver seat. Behind it dry open country with round spreading oak trees and a low line of far mountains.",
+ "ground": "Dry dusty ground with short grass",
+ "foreground": [
+  {
+   "pose": "trunk_lifter",
+   "slot": "main",
+   "at": [
+    -7.8,
+    18.9
+   ],
+   "face": 1,
+   "text": "The bearded stage driver in a heavy wool coat and broad felt hat lifts one leather trunk with both arms behind the stagecoach"
+  },
+  {
+   "pose": "prospector",
+   "slot": "main2",
+   "at": [
+    -9.6,
+    18.2
+   ],
+   "face": 1,
+   "text": "A bearded prospector in a brimmed hat waits with a rolled blanket on his back and a pick in his hand"
+  },
+  {
+   "pose": "bag_porter",
+   "slot": "side",
+   "at": [
+    4.6,
+    18.6
+   ],
+   "face": -1,
+   "text": "A depot porter in a cap, shirt and suspenders walks and carries one small carpet bag"
+  }
+ ],
+ "background": [
+  [
+   "stand",
+   7.4,
+   38
+  ]
+ ],
+ "far_text": "One tiny man stands on the far platform.",
+ "focus": "main",
+ "ink_text": "Exactly three people in front: the porter in a cap with a bag at the left, the stage driver in a hat who lifts a trunk, and a prospector in a hat with a pick. Four horses. Nobody on the coach."
+}

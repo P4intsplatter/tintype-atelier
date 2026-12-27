@@ -1,0 +1,106 @@
+{
+ "id": "san_francisco",
+ "name": "San Francisco",
+ "scene": "fish_wharf",
+ "seed": 229,
+ "mirror": false,
+ "options": {
+  "boats": [
+   {
+    "X": 16.2,
+    "Z": 31,
+    "yaw": 38,
+    "sail": "furled",
+    "seed": 1
+   },
+   {
+    "X": 30,
+    "Z": 50,
+    "yaw": 152,
+    "sail": "set",
+    "seed": 2
+   }
+  ],
+  "nets": [
+   [
+    -9.4,
+    23.5,
+    5.4,
+    1.75
+   ]
+  ],
+  "baskets": [
+   [
+    4.4,
+    21.0
+   ],
+   [
+    5.2,
+    21.7
+   ]
+  ],
+  "barrels": [
+   [
+    -3.0,
+    24.6
+   ],
+   [
+    6.9,
+    27.5
+   ]
+  ],
+  "ship": [
+   84,
+   330
+  ],
+  "left": [
+   "store",
+   "gable",
+   "gap",
+   "store",
+   "livery"
+  ],
+  "left_at": [
+   17,
+   50
+  ]
+ },
+ "text": "The old Union Street fishing wharf in San Francisco, autumn 1876. At the left a steep rocky hill crowded with very small plain wooden houses and a zigzag of wooden stairs, a few low board sheds at its foot. In the middle a wide wharf of level planks with brown fishing nets hung to dry in loops over a wooden rail. At the right open calm bay water with two small open wooden fishing boats, pointed at both ends, each with one short mast and one long slanting yard. Far off in pale fog one tall three-masted sailing ship. No tower on the hill, no bridge.",
+ "ground": "A wharf of level wooden planks",
+ "foreground": [
+  {
+   "pose": "net_mender",
+   "slot": "main",
+   "at": [
+    -1.3,
+    17.0
+   ],
+   "face": 1,
+   "text": "A bearded Italian fisherman in a knitted wool cap, striped wool shirt and dark trousers sits on a low wooden box and mends a fishing net that lies across his knees"
+  },
+  {
+   "pose": "net_coiler",
+   "slot": "main2",
+   "at": [
+    2.5,
+    17.6
+   ],
+   "face": -1,
+   "text": "A second fisherman in a soft cap and dark work jacket stands and gathers a net in loops over his arm, the rest of the net lies at his feet"
+  }
+ ],
+ "background": [
+  [
+   "walk",
+   -6.2,
+   46
+  ],
+  [
+   "stand",
+   7.2,
+   40
+  ]
+ ],
+ "far_text": "Far away two tiny people stand on the wharf.",
+ "ink_text": "Exactly two people in front: a bearded man in a knitted cap sitting on a low box, and a standing man in a light cap. They hold one fine fishing net between them. Nobody else in front."
+}

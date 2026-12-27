@@ -1,0 +1,35 @@
+{
+ "id": "demo-street",
+ "name": "street",
+ "scene": "street",
+ "foreground": [
+  {
+   "pose": "roper",
+   "slot": "main"
+  },
+  {
+   "pose": "woman",
+   "slot": "main2"
+  },
+  {
+   "pose": "rider",
+   "slot": "side",
+   "at": [
+    1.9,
+    19
+   ]
+  }
+ ],
+ "background": [
+  [
+   "wagon",
+   -1.5,
+   44
+  ],
+  [
+   "gentleman",
+   3.2,
+   58
+  ]
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "id": "omaha",
+ "name": "Omaha",
+ "scene": "bridge_landing",
+ "seed": 251,
+ "mirror": false,
+ "focus": "main",
+ "options": {
+  "bridge": [
+   [
+    34,
+    84
+   ],
+   [
+    -172,
+    330
+   ]
+  ],
+  "deck": 14.0,
+  "truss": 7.5,
+  "spans": 11,
+  "right_row": [
+   "brick2",
+   "store",
+   "livery"
+  ],
+  "right_x": 11,
+  "right_from": 33,
+  "platform": [
+   -15.5,
+   -8.6,
+   20.0,
+   33
+  ],
+  "goods": [
+   [
+    "barrel",
+    -9.4,
+    20.6
+   ],
+   [
+    "barrel",
+    -10.2,
+    21.0
+   ],
+   [
+    "crates",
+    -12.2,
+    21.2
+   ],
+   [
+    "barrel",
+    -9.6,
+    24.5
+   ],
+   [
+    "crates",
+    -11.2,
+    26.5
+   ]
+  ]
+ },
+ "text": "The freight landing on the Missouri River at Omaha, Nebraska, summer 1876. A very long high iron railroad bridge of many equal truss spans on tall paired round iron piers crosses the wide river, running away from the right into the distance at the left, with a timber trestle at its near end. No train is on the bridge. At the left a low plank freight platform with barrels and wooden crates. At the right a plain two-storey brick warehouse and wooden sheds under a grassy bluff. Low hills on the far bank.",
+ "ground": "Bare earth of a river landing with wagon tracks",
+ "foreground": [
+  {
+   "pose": "crate_truck",
+   "slot": "main",
+   "at": [
+    -5.4,
+    17.5
+   ],
+   "face": 1,
+   "text": "A freight porter in a soft cap, light shirt and suspenders tips back a two-wheeled wooden hand truck with one wooden crate on it"
+  },
+  {
+   "pose": "barrel_brace",
+   "slot": "main2",
+   "at": [
+    -1.7,
+    18.0
+   ],
+   "face": 1,
+   "text": "A clerk in a dark waistcoat, white shirt and brimmed hat steadies one upright barrel with both hands"
+  },
+  {
+   "pose": "signal_man",
+   "slot": "side",
+   "at": [
+    3.2,
+    18.8
+   ],
+   "face": 1,
+   "text": "A railroad worker in a cap and dark work jacket holds one arm up high"
+  }
+ ],
+ "background": [
+  [
+   "walk",
+   7.6,
+   44
+  ],
+  [
+   "stand",
+   -7.0,
+   46
+  ]
+ ],
+ "far_text": "Far away one tiny worker stands on the shore.",
+ "ink_text": "Exactly three people: a porter in a cap with a crate on a hand truck, a man in a brimmed hat and dark waistcoat with one barrel, and a man in a cap with one arm raised. Nobody else in front."
+}

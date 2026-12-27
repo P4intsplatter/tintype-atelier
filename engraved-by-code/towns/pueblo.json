@@ -1,0 +1,248 @@
+{
+ "id": "pueblo",
+ "name": "Pueblo",
+ "scene": "cattle_pens",
+ "seed": 271,
+ "mirror": false,
+ "options": {
+  "mesas": [
+   [
+    -40,
+    26
+   ],
+   [
+    90,
+    30
+   ],
+   [
+    130,
+    46
+   ],
+   [
+    360,
+    48
+   ],
+   [
+    410,
+    28
+   ],
+   [
+    560,
+    30
+   ],
+   [
+    620,
+    54
+   ],
+   [
+    900,
+    56
+   ],
+   [
+    960,
+    34
+   ],
+   [
+    1130,
+    36
+   ],
+   [
+    1180,
+    48
+   ],
+   [
+    1400,
+    46
+   ],
+   [
+    1580,
+    30
+   ]
+  ],
+  "trees": [
+   [
+    -19.5,
+    40,
+    9.5
+   ],
+   [
+    -26,
+    45,
+    11.5
+   ],
+   [
+    -24,
+    57,
+    10.5
+   ],
+   [
+    -35,
+    56,
+    12
+   ],
+   [
+    -41,
+    74,
+    12
+   ]
+  ],
+  "bars": 0.75,
+  "right_bank": [
+   [
+    12,
+    17.5,
+    24,
+    40,
+    80,
+    200
+   ],
+   [
+    -9.4,
+    -11.5,
+    -15.5,
+    -28,
+    -64,
+    -180
+   ]
+  ],
+  "left_bank": [
+   [
+    12,
+    24,
+    40,
+    80,
+    200
+   ],
+   [
+    -60,
+    -80,
+    -120,
+    -220,
+    -500
+   ]
+  ],
+  "pen": [
+   -6.6,
+   3.0,
+   27,
+   41
+  ],
+  "gate_at": [
+   -2.0,
+   1.0
+  ],
+  "cattle": [
+   [
+    -4.4,
+    20.2,
+    -1,
+    0.5,
+    0
+   ],
+   [
+    -4.2,
+    31,
+    1,
+    0.24,
+    1
+   ],
+   [
+    0.8,
+    34,
+    -1,
+    0.58,
+    0
+   ],
+   [
+    -1.6,
+    37,
+    1,
+    0.34,
+    0
+   ]
+  ],
+  "trough": [
+   -2.6,
+   21.2,
+   3.4,
+   0.55
+  ],
+  "track": 9.4,
+  "cars": [
+   [
+    42,
+    0.42,
+    "door"
+   ],
+   [
+    52,
+    0.28,
+    "win"
+   ]
+  ],
+  "shed": [
+   27,
+   56,
+   22,
+   8,
+   3.8,
+   2.4
+  ],
+  "houses": [
+   [
+    2,
+    12,
+    88,
+    3.4,
+    8.0
+   ]
+  ],
+  "town": [
+   "gable",
+   "store",
+   "saloon"
+  ],
+  "town_at": [
+   -30,
+   104
+  ]
+ },
+ "text": "Cattle pens beside the railroad at Pueblo, Colorado, autumn 1876. At the left a wide shallow river with pale sand and gravel bars and big round cottonwood trees along its bank. In the middle a cattle pen of plain wooden plank rails with a few cattle in it, and one long wooden water trough in front. At the right a straight railroad track with two wooden freight cars standing on it and a long low wooden freight shed. A few small plain houses. Low flat-topped dry hills far behind. No smokestacks.",
+ "ground": "Dry bare trampled earth with a little grass",
+ "foreground": [
+  {
+   "pose": "stockman",
+   "slot": "main",
+   "at": [
+    -7.0,
+    18.0
+   ],
+   "face": 1,
+   "text": "A stockman with a beard, a dark wool jacket and a light broad felt hat sits on one pale horse behind one dark longhorn steer"
+  },
+  {
+   "pose": "gate_opener",
+   "slot": "side",
+   "at": [
+    1.0,
+    18.8
+   ],
+   "face": 1,
+   "text": "A yard hand in a soft cap, light shirt and suspenders swings open one plain wooden plank gate with both hands"
+  }
+ ],
+ "background": [
+  [
+   "walk",
+   6.6,
+   46
+  ],
+  [
+   "rider",
+   -13,
+   74
+  ]
+ ],
+ "far_text": "Far away one tiny man stands beside the track.",
+ "ink_text": "Exactly two people in front: a bearded man in a dark jacket and light broad hat on one pale horse, and a man in a soft cap opening a plank gate. Nobody else in front."
+}

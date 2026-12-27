@@ -1,0 +1,108 @@
+{
+ "id": "bismarck",
+ "name": "Bismarck",
+ "scene": "railhead",
+ "seed": 247,
+ "mirror": true,
+ "options": {
+  "cars": [
+   [
+    25,
+    0.42,
+    "door"
+   ]
+  ],
+  "platform": [
+   -8.4,
+   -5.2,
+   23.5,
+   34
+  ],
+  "track_end": 50,
+  "wagon": {
+   "X": 3.0,
+   "Z": 20.6,
+   "k": -1,
+   "L": 3.5,
+   "h": 0.72,
+   "cover": 1.75,
+   "wheels": [
+    0.55,
+    0.7
+   ],
+   "tongue": 2.0,
+   "seed": 2
+  },
+  "team": [
+   [
+    2.15,
+    0.56,
+    "mule"
+   ],
+   [
+    1.85,
+    0.3,
+    "mule",
+    0.9
+   ]
+  ],
+  "crates": [
+   [
+    -3.9,
+    20.6
+   ]
+  ],
+  "left": [
+   "gable"
+  ],
+  "left_from": 60
+ },
+ "text": "The end of the railroad on the bank of the broad Missouri River at Bismarck, Dakota Territory, summer 1876. At the left the very wide flat shining river, open water with small ripples from the near earth bank all the way to the far shore, no boats and no bridge. On the far shore low rounded bare grass hills without any trees. In the middle one army supply wagon with a white canvas cover, two mules in front of it, on bare trampled earth. At the right one wooden freight car stands alone on a short track beside a low plank loading platform with a few barrels and boxes. A big open sky.",
+ "ground": "Bare trampled earth of a sloping river bank",
+ "foreground": [
+  {
+   "pose": "box_lifter",
+   "slot": "main",
+   "at": [
+    -1.55,
+    18.6
+   ],
+   "face": 1,
+   "text": "A bearded teamster in a broad felt hat, light work shirt and suspenders lifts one wooden box up to the tail of the covered wagon"
+  },
+  {
+   "pose": "corporal",
+   "slot": "side",
+   "at": [
+    -5.4,
+    18.2
+   ],
+   "face": 1,
+   "text": "An army supply soldier in a dark blue wool sack coat, forage cap and light trousers stands and watches the loading"
+  },
+  {
+   "pose": "lead_man",
+   "slot": "side",
+   "at": [
+    7.4,
+    19.0
+   ],
+   "face": -1,
+   "text": "A mule driver in a long work coat and slouch hat stands at the heads of the mules and holds the reins"
+  }
+ ],
+ "background": [
+  [
+   "walk",
+   -8.9,
+   44
+  ],
+  [
+   "stand",
+   6.6,
+   40
+  ]
+ ],
+ "far_text": "Far away one tiny man walks beside the track.",
+ "ink_text": "Exactly three people: a soldier in a small forage cap and dark coat, a bearded man in a broad hat lifting one wooden box, and a man in a long coat holding the reins of two mules with long ears. Nobody else in front."
+}

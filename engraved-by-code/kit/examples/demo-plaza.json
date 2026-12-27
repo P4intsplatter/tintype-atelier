@@ -1,0 +1,31 @@
+{
+ "id": "demo-plaza",
+ "name": "plaza",
+ "scene": "plaza",
+ "foreground": [
+  {
+   "pose": "merchant",
+   "slot": "main"
+  },
+  {
+   "pose": "woman",
+   "slot": "main2"
+  },
+  {
+   "pose": "sack",
+   "slot": "side"
+  }
+ ],
+ "background": [
+  [
+   "pack_mule",
+   -2.2,
+   42
+  ],
+  [
+   "woman",
+   2.5,
+   55
+  ]
+ ]
+}

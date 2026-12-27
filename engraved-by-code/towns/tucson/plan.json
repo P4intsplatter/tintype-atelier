@@ -1,0 +1,45 @@
+{
+ "swell": 0.5,
+ "focus": [
+  962,
+  398
+ ],
+ "group": [
+  847,
+  334,
+  1076,
+  462
+ ],
+ "figures": {
+  "water seller": [
+   847,
+   334,
+   229,
+   128
+  ],
+  "shawl woman (side)": [
+   314,
+   346,
+   62,
+   112
+  ]
+ },
+ "vanish": [
+  606,
+  235
+ ],
+ "leads": {
+  "beam ends of the near house": [
+   196,
+   239,
+   297,
+   238
+  ],
+  "foot of the near house": [
+   171,
+   454,
+   293,
+   392
+  ]
+ }
+}

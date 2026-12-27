@@ -1,0 +1,33 @@
+{
+ "id": "test-wharf",
+ "name": "Test: cotton wharf",
+ "scene": "wharf",
+ "mirror": true,
+ "text": "A cotton wharf on a wide calm bay, 1870s. A long plank wharf with a straight edge and railroad tracks. At the right a big weathered plank warehouse and behind it a row of tall brick commercial buildings, each one different, and a wooden boxcar on the track. At the left a two-masted wooden schooner lies alongside, and far out a side-wheel steamer and one small sail. A neat pile of three cotton bales near the edge.",
+ "ground": "Bare wharf planks",
+ "foreground": [
+  {
+   "pose": "hand_truck",
+   "slot": "main",
+   "text": "Two dock workers in work shirts and braces move one big cotton bale on a low two-wheeled hand truck, one pushes and one pulls the handles"
+  },
+  {
+   "pose": "merchant",
+   "slot": "side",
+   "text": "A cotton merchant in a dark frock coat and broad hat stands with a cane"
+  }
+ ],
+ "background": [
+  [
+   "cart",
+   4.0,
+   48
+  ],
+  [
+   "stand",
+   -3.1,
+   55
+  ]
+ ],
+ "far_text": "Far down the wharf a horse cart and one tiny figure."
+}

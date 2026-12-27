@@ -1,0 +1,43 @@
+{
+ "id": "demo-gulch",
+ "name": "gulch",
+ "scene": "gulch",
+ "foreground": [
+  {
+   "pose": "shovel",
+   "slot": "main"
+  },
+  {
+   "pose": "pan",
+   "slot": "main2"
+  },
+  {
+   "pose": "walk_pick",
+   "slot": "side"
+  }
+ ],
+ "background": [
+  [
+   "pack_mule",
+   0.25,
+   39
+  ],
+  [
+   "gentleman",
+   3.6,
+   58
+  ]
+ ],
+ "extras": [
+  [
+   "pay_dirt",
+   -8,
+   17.2
+  ],
+  [
+   "bucket",
+   -7.6,
+   20.5
+  ]
+ ]
+}

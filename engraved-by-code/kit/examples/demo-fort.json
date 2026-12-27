@@ -1,0 +1,42 @@
+{
+ "id": "demo-fort",
+ "name": "fort",
+ "scene": "fort",
+ "foreground": [
+  {
+   "pose": "soldier",
+   "slot": "main"
+  },
+  {
+   "pose": "sack",
+   "slot": "main2",
+   "at": [
+    -3.9,
+    17.9
+   ]
+  },
+  {
+   "pose": "rider",
+   "slot": "side",
+   "at": [
+    2.0,
+    19
+   ]
+  }
+ ],
+ "background": [
+  [
+   "open_wagon",
+   -2,
+   46
+  ],
+  [
+   "soldier",
+   3,
+   60
+  ]
+ ],
+ "options": {
+  "blockhouse": true
+ }
+}

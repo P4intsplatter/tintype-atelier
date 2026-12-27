@@ -1,0 +1,60 @@
+# Everything is ignored unless it is listed here: this folder also holds models, programs, old attempts and working files.
+*
+!*/
+
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSE
+!/RECIPE.md
+!/requirements.txt
+!/fetch.py
+!/docs/*.jpg
+
+# engraving kit: code, wording, briefs, settings
+!/engraved-by-code/*.md
+!/engraved-by-code/briefs/*.md
+!/engraved-by-code/kit/*.py
+!/engraved-by-code/kit/*.txt
+!/engraved-by-code/kit/*.json
+!/engraved-by-code/kit/*.md
+!/engraved-by-code/kit/examples/*.json
+!/engraved-by-code/kit/examples/*.png
+!/engraved-by-code/tools/*.py
+!/engraved-by-code/towns/*.json
+!/engraved-by-code/towns/*/picks.json
+!/engraved-by-code/towns/*/plan.json
+
+# finished engravings, without the working pictures beside them
+!/engraved-by-code/towns/*/*.png
+!/engraved-by-code/towns/*/*.webp
+/engraved-by-code/towns/*/base.png
+/engraved-by-code/towns/*/check.png
+/engraved-by-code/towns/*/choose.png
+/engraved-by-code/towns/*/close.png
+/engraved-by-code/towns/*/joined.png
+/engraved-by-code/towns/*/layout.png
+/engraved-by-code/towns/*/layout_check.png
+/engraved-by-code/towns/*/review.png
+/engraved-by-code/towns/*/before_*.png
+/engraved-by-code/towns/*/*_with_thresher.png
+
+# the first two towns have their own scripts
+!/engraved-by-code/deadwood-v2/*.py
+!/engraved-by-code/deadwood-v2/*.txt
+!/engraved-by-code/deadwood-v2/plan.json
+!/engraved-by-code/deadwood-v2/deadwood.*
+!/engraved-by-code/galveston-v2/*.py
+!/engraved-by-code/galveston-v2/*.txt
+!/engraved-by-code/galveston-v2/plan.json
+!/engraved-by-code/galveston-v2/galveston.*
+
+# photographs: code, wording, picks, spot fixes, full-size and game pictures
+!/antique-photo/*.py
+!/antique-photo/*.json
+!/antique-photo/*.txt
+/antique-photo/install.py
+!/antique-photo/*.md
+!/antique-photo/spots/yankton_stacks.json
+!/antique-photo/toned/*.png
+!/antique-photo/game/*.webp

@@ -1,0 +1,27 @@
+{
+ "id": "demo-depot",
+ "name": "depot",
+ "scene": "depot",
+ "foreground": [
+  {
+   "pose": "maul",
+   "slot": "main"
+  },
+  {
+   "pose": "stand",
+   "slot": "main2",
+   "face": -1
+  },
+  {
+   "pose": "gentleman",
+   "slot": "side"
+  }
+ ],
+ "background": [
+  [
+   "walk",
+   3,
+   50
+  ]
+ ]
+}

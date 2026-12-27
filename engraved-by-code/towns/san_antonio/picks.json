@@ -1,0 +1,17 @@
+{
+ "base": "w2",
+ "parts": [],
+ "main": false,
+ "side": false,
+ "ink": "i44",
+ "ink_clone": [
+  [
+   690,
+   28,
+   745,
+   54,
+   -85,
+   0
+  ]
+ ]
+}

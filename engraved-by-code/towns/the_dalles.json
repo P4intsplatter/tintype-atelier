@@ -1,0 +1,115 @@
+{
+ "id": "the_dalles",
+ "name": "The Dalles",
+ "scene": "wharfboat",
+ "seed": 311,
+ "mirror": false,
+ "side_left": false,
+ "focus": "main",
+ "options": {
+  "boat": {
+   "X": 15.5,
+   "Z": 66,
+   "yaw": 80,
+   "L": 34,
+   "B": 9.0,
+   "stack_h": 12.5,
+   "stack_at": 0.8,
+   "pilot": [
+    0.6,
+    0.72
+   ],
+   "wheel_r": 2.6
+  },
+  "wharfboat": [
+   17.0,
+   35,
+   17
+  ],
+  "wool": [
+   [
+    -5.4,
+    25,
+    3
+   ],
+   [
+    3.4,
+    22.6,
+    9
+   ]
+  ],
+  "barrels": [
+   [
+    -1.6,
+    25.6,
+    0.9
+   ]
+  ],
+  "depot": [
+   -10.5,
+   42,
+   14,
+   7,
+   3.0,
+   1.8
+  ],
+  "bench": [
+   [
+    -34,
+    1.5,
+    0,
+    4.6
+   ],
+   [
+    -34,
+    -6.5,
+    5.2,
+    9.0
+   ],
+   [
+    -34,
+    -15.5,
+    9.7,
+    14.2
+   ]
+  ]
+ },
+ "text": "The river landing at The Dalles, Oregon, on the broad Columbia River, autumn 1876. At the left dark layered basalt rock benches, low broken cliffs of rough upright stone columns, and in front of them a long low plain wooden depot shed. In the middle a wooden river steamboat seen from behind, going away, with one big wooden paddle wheel at its stern and two black smokestacks. At the right a floating wooden wharf boat with a plain shed on it and a railed plank ramp from the bank. Very big stuffed round wool sacks lie on the bank. Behind the river long bare dry grass hills. No trees.",
+ "ground": "A bare trampled earth river bank",
+ "foreground": [
+  {
+   "pose": "wool_roller",
+   "slot": "main",
+   "at": [
+    -0.4,
+    17.8
+   ],
+   "face": 1,
+   "text": "A freight laborer in a brimmed hat, light work shirt and suspenders bends low and rolls one very big stuffed wool sack along the ground with both hands"
+  },
+  {
+   "pose": "bale_steadier",
+   "slot": "side",
+   "at": [
+    5.6,
+    18.6
+   ],
+   "face": 1,
+   "text": "A porter in a dark work coat and cap holds one very big standing wool sack upright with both hands"
+  }
+ ],
+ "background": [
+  [
+   "stand",
+   -6.2,
+   38
+  ],
+  [
+   "walk",
+   5.6,
+   42
+  ]
+ ],
+ "far_text": "Far away one tiny man stands beside the depot shed.",
+ "ink_text": "Exactly two people: a man in a brimmed hat and suspenders bending low and rolling one very big round wool sack, and a man in a dark coat and cap holding a tall standing wool sack. Nobody else in front."
+}

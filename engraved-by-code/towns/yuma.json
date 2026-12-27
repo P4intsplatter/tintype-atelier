@@ -1,0 +1,135 @@
+{
+ "id": "yuma",
+ "name": "Yuma",
+ "scene": "rope_ferry",
+ "seed": 347,
+ "mirror": false,
+ "options": {
+  "ridge": [
+   [
+    -40,
+    24
+   ],
+   [
+    90,
+    40
+   ],
+   [
+    170,
+    30
+   ],
+   [
+    300,
+    52
+   ],
+   [
+    380,
+    38
+   ],
+   [
+    520,
+    46
+   ],
+   [
+    610,
+    26
+   ],
+   [
+    800,
+    34
+   ],
+   [
+    980,
+    50
+   ],
+   [
+    1090,
+    40
+   ],
+   [
+    1240,
+    60
+   ],
+   [
+    1380,
+    44
+   ],
+   [
+    1580,
+    54
+   ]
+  ],
+  "scow": [
+   -2.4,
+   32
+  ],
+  "ramada": [
+   9.2,
+   20.4,
+   4.6,
+   3.2,
+   2.5
+  ],
+  "willows": [
+   [
+    -13.6,
+    20.6,
+    2.2
+   ],
+   [
+    13.4,
+    25,
+    2.6
+   ]
+  ],
+  "tow": [
+   [
+    -5.6,
+    1.45,
+    17.8
+   ],
+   [
+    -4.4,
+    0.9,
+    29.4
+   ]
+  ]
+ },
+ "text": "The rope ferry on the wide Colorado River at Yuma, Arizona Territory, summer 1876. In the middle one flat square-ended wooden ferry scow with post-and-rail sides floats on the river, and on it stands one covered wagon with a white canvas top and two mules. One long thick rope runs above the river from bank to bank. Across the river on a low bare rocky bluff three long low adobe army buildings with deep shaded verandas. At the left a pale sand bar. At the right on the near bank one rough open shade made of poles and brush. Low bare desert mountains far behind. No bridge, no steamboat, no cactus.",
+ "ground": "A bare pale sandy river bank",
+ "foreground": [
+  {
+   "pose": "line_man",
+   "slot": "main",
+   "at": [
+    -7.1,
+    17.8
+   ],
+   "face": 1,
+   "text": "A Quechan river worker in a brimmed hat, plain loose white cotton shirt and trousers leans back and pulls on the ferry rope with both hands"
+  },
+  {
+   "pose": "bundle_man",
+   "slot": "main2",
+   "at": [
+    -2.3,
+    18.0
+   ],
+   "face": 1,
+   "text": "A second Quechan man with dark shoulder-length hair, a plain light shirt and trousers stands with a small tied cloth bundle under one arm"
+  },
+  {
+   "pose": "mule_hand",
+   "slot": "side",
+   "at": [
+    2.6,
+    18.6
+   ],
+   "face": -1,
+   "text": "A bearded teamster in a slouch hat and work coat holds the reins of one harnessed mule that stands behind him"
+  }
+ ],
+ "background": [],
+ "far_text": "",
+ "ink_text": "Exactly three people: a man in a hat and loose white shirt pulling a rope, a dark-haired man with a small bundle under his arm, and a bearded man in a slouch hat holding one mule with long ears. Nobody else in front."
+}

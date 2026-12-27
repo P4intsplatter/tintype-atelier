@@ -1,0 +1,111 @@
+{
+ "id": "silver_city_nm",
+ "name": "Silver City",
+ "scene": "ore_road",
+ "seed": 307,
+ "mirror": false,
+ "focus": "main",
+ "options": {
+  "mill": [
+   -20,
+   52
+  ],
+  "wagons": [
+   {
+    "X": -6.1,
+    "Z": 21.6,
+    "k": -1,
+    "L": 3.6,
+    "h": 1.15,
+    "cover": 0,
+    "load": "ore",
+    "wheels": [
+     0.6,
+     0.8
+    ],
+    "tongue": 2.2,
+    "seed": 6,
+    "team": [
+     [
+      2.2,
+      0.56,
+      "mule"
+     ],
+     [
+      1.95,
+      0.28,
+      "mule",
+      0.9
+     ],
+     [
+      4.7,
+      0.4,
+      "mule"
+     ],
+     [
+      4.45,
+      0.62,
+      "mule",
+      0.9
+     ]
+    ]
+   }
+  ],
+  "right": [
+   "adobe",
+   "brick2",
+   "stone2",
+   "adobe2"
+  ],
+  "right_x": 8.8,
+  "right_from": 25
+ },
+ "text": "A mining town road at Silver City, New Mexico Territory, autumn 1876. At the left on a low rise a small plain wooden ore mill in two steps with one thin iron smokestack and a heap of pale waste rock. In the middle on a rocky dirt road one heavy high-sided wooden ore wagon loaded with broken rock, four mules with long ears harnessed in front of it. At the right a row of low flat-roofed adobe houses, one brick store and one stone store. Behind low rounded dry hills dotted with small dark round juniper bushes. No cactus, no railroad.",
+ "ground": "A dusty road with many loose stones and a little dry brush",
+ "foreground": [
+  {
+   "pose": "seat_driver",
+   "slot": "main",
+   "at": [
+    -6.1,
+    21.5
+   ],
+   "face": 1,
+   "text": "A bearded ore wagon driver in a broad felt hat, wool shirt and dark vest sits high on the front seat of the wagon and holds the reins in both hands"
+  },
+  {
+   "pose": "wheel_checker",
+   "slot": "main2",
+   "at": [
+    -9.9,
+    20.4
+   ],
+   "face": 1,
+   "text": "A teamster in a slouch hat and suspenders kneels on one knee beside the rear wagon wheel with a hand on its hub"
+  },
+  {
+   "pose": "ore_carrier",
+   "slot": "side",
+   "at": [
+    2.0,
+    18.4
+   ],
+   "face": -1,
+   "text": "A Mexican ore worker in a wide straw hat, loose white cotton shirt and trousers walks with one small full sack on his shoulder"
+  }
+ ],
+ "background": [
+  [
+   "walk",
+   -14.5,
+   48
+  ],
+  [
+   "stand",
+   6.6,
+   46
+  ]
+ ],
+ "far_text": "Far away one tiny man walks near the mill and one tiny shopkeeper stands at a door.",
+ "ink_text": "Exactly three people: a bearded man in a broad felt hat sitting high on the wagon seat with reins, a man in a slouch hat kneeling beside the rear wheel, and a man in a wide straw hat with a small sack on his shoulder. Nobody else in front."
+}

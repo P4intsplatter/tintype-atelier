@@ -1,0 +1,43 @@
+{
+ "id": "demo-levee",
+ "name": "levee",
+ "scene": "wharf",
+ "mirror": true,
+ "options": {
+  "near_boat": "sternwheeler",
+  "far_boat": null,
+  "sail": false,
+  "shore": "bluffs",
+  "shed": false,
+  "track": false,
+  "left": [
+   "saloon",
+   "brick2",
+   "store",
+   "hotel"
+  ],
+  "load": "barrels"
+ },
+ "foreground": [
+  {
+   "pose": "sack",
+   "slot": "main"
+  },
+  {
+   "pose": "stand",
+   "slot": "main2",
+   "face": -1
+  },
+  {
+   "pose": "merchant",
+   "slot": "side"
+  }
+ ],
+ "background": [
+  [
+   "wagon",
+   3.4,
+   46
+  ]
+ ]
+}

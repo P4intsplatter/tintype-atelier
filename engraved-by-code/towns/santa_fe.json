@@ -1,0 +1,85 @@
+{
+ "id": "santa_fe",
+ "name": "Santa Fe",
+ "scene": "plaza",
+ "options": {
+  "palace": true,
+  "church": false,
+  "left": [],
+  "right": [
+   "adobe_long",
+   "adobe",
+   "adobe"
+  ],
+  "shade_trees": [
+   [
+    -17.5,
+    31,
+    7.5
+   ],
+   [
+    -21.5,
+    40,
+    9
+   ],
+   [
+    -15.5,
+    47,
+    6.5
+   ],
+   [
+    -26,
+    34,
+    8
+   ]
+  ],
+  "far": "flat"
+ },
+ "text": "The dusty open plaza of Santa Fe, New Mexico Territory, autumn 1876. Across the whole middle of the picture one very long low one-storey adobe palace with a flat roof and a deep shaded portal on many plain wooden posts. At the left a few leafy shade trees on bare earth. At the right a row of plain adobe shops with flat roofs, small rectangular doors and a wooden portal. Low mountains behind the roofs.",
+ "ground": "Dusty bare earth of a plaza",
+ "foreground": [
+  {
+   "pose": "firewood",
+   "slot": "main",
+   "at": [
+    -6.6,
+    17.5
+   ],
+   "face": -1,
+   "text": "A firewood seller in a striped serape and broad hat walks to the left and leads one small burro loaded with split logs"
+  },
+  {
+   "pose": "jar_woman",
+   "slot": "main2",
+   "at": [
+    -2.5,
+    18.0
+   ],
+   "face": -1,
+   "text": "A woman in a long skirt, blouse and dark shawl carries a round clay water jar on her shoulder"
+  },
+  {
+   "pose": "shawl_woman",
+   "slot": "side",
+   "at": [
+    1.5,
+    18.2
+   ],
+   "face": 1,
+   "text": "A second woman, seen from behind, in a long pale skirt and dark shawl walks with a basket on her arm"
+  }
+ ],
+ "background": [
+  [
+   "stand",
+   -13,
+   57
+  ],
+  [
+   "walk",
+   2.5,
+   50
+  ]
+ ],
+ "far_text": "Far away one tiny figure under the portal and one tiny person walking."
+}

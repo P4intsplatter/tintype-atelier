@@ -1,0 +1,91 @@
+{
+ "id": "fargo",
+ "name": "Fargo",
+ "scene": "harvest",
+ "seed": 178,
+ "mirror": false,
+ "options": {
+  "clouds": [
+   [
+    300,
+    176,
+    440,
+    120
+   ],
+   [
+    830,
+    118,
+    330,
+    62
+   ],
+   [
+    1210,
+    186,
+    420,
+    96
+   ]
+  ],
+  "rows": [
+   [
+    -11.4,
+    19.5
+   ],
+   [
+    -8.4,
+    29.5
+   ],
+   [
+    -1.6,
+    20.4,
+    22
+   ],
+   [
+    2.9,
+    24.5,
+    26
+   ]
+  ],
+  "car": 48,
+  "shed": [
+   -34,
+   112,
+   15,
+   8,
+   3.4,
+   2.4
+  ]
+ },
+ "text": "A dead level wheat field at harvest beside the railroad near Fargo, Dakota Territory, late summer 1876, under an enormous open sky with great white heaped clouds. Rows of wheat shocks, tied sheaves standing upright and leaning together, on short stubble. In the middle distance a flat harvest rack wagon loaded with sheaves and drawn by two horses. At the right two straight railroad rails with thin telegraph poles and one wooden boxcar standing far off. Far away one low wooden shed and a low line of trees. The horizon is perfectly flat. No hills.",
+ "ground": "Short wheat stubble",
+ "foreground": [
+  {
+   "pose": "sheaf_carrier",
+   "slot": "main",
+   "at": [
+    -6.4,
+    17.5
+   ],
+   "face": 1,
+   "text": "A bearded field hand in a straw hat, shirt with rolled sleeves and suspenders walks and carries one tied wheat sheaf in both arms"
+  },
+  {
+   "pose": "stooker",
+   "slot": "main2",
+   "at": [
+    -4.3,
+    17.9
+   ],
+   "face": 1,
+   "text": "A second field hand in a brimmed hat and vest bends to stand a wheat sheaf upright"
+  }
+ ],
+ "background": [
+  [
+   "rack",
+   -4.2,
+   34
+  ]
+ ],
+ "far_text": "In the distance one farmer walks beside the two horses of the rack wagon.",
+ "ink_text": "Exactly two people in front, both with hats, between upright wheat shocks. One tiny farmer far away beside the horses. The big clouds stay white."
+}

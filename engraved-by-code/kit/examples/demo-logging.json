@@ -1,0 +1,31 @@
+{
+ "id": "demo-logging",
+ "name": "logging",
+ "scene": "logging",
+ "foreground": [
+  {
+   "pose": "sawyers",
+   "slot": "main",
+   "at": [
+    -4.9,
+    17.5
+   ]
+  },
+  {
+   "pose": "axe",
+   "slot": "side"
+  }
+ ],
+ "background": [
+  [
+   "open_wagon",
+   0.5,
+   44
+  ],
+  [
+   "walk",
+   3.5,
+   60
+  ]
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "id": "yankton",
+ "name": "Yankton",
+ "scene": "levee",
+ "seed": 337,
+ "mirror": true,
+ "options": {
+  "boat": {
+   "X": 16.0,
+   "Z": 46,
+   "yaw": -102,
+   "L": 32,
+   "B": 8.4,
+   "stack_h": 9.6,
+   "stack_at": 0.8,
+   "pilot": [
+    0.56,
+    0.68
+   ],
+   "smoke": 0.8
+  },
+  "plank": [
+   [
+    7.6,
+    0.06,
+    21.8
+   ],
+   [
+    11.4,
+    -0.55,
+    27.6
+   ]
+  ],
+  "left_at": [
+   12.6,
+   27
+  ],
+  "left": [
+   "livery",
+   "gable"
+  ],
+  "bars": [
+   [
+    [
+     760,
+     262
+    ],
+    [
+     900,
+     256
+    ],
+    [
+     1010,
+     259
+    ],
+    [
+     1120,
+     266
+    ],
+    [
+     980,
+     271
+    ],
+    [
+     840,
+     269
+    ]
+   ]
+  ],
+  "sacks": [
+   [
+    -3.6,
+    23.5,
+    4,
+    3
+   ]
+  ],
+  "barrels": [
+   [
+    3.2,
+    25.4,
+    0.9
+   ],
+   [
+    4.3,
+    26.4,
+    0.9
+   ]
+  ],
+  "crates": [
+   [
+    -7.4,
+    27
+   ]
+  ]
+ },
+ "text": "The earth levee on the wide Missouri River at Yankton, Dakota Territory, summer 1876. At the left one white wooden river steamboat seen from the front, her bow run up against the bank, two tall black smokestacks side by side, a small pilot house, and one plank from her bow to the levee. The wide pale river with a low sand bar and low open bare grassy bluffs far behind. At the right two plain wooden freight sheds. Flour sacks, barrels and crates on the bare earth. No bridge, no trees, no railroad.",
+ "ground": "A bare trampled earth levee",
+ "foreground": [
+  {
+   "pose": "flour_porter",
+   "slot": "main",
+   "at": [
+    1.6,
+    17.8
+   ],
+   "face": 1,
+   "text": "A wharf porter in a brimmed hat, light shirt and suspenders walks bent under one full flour sack on his shoulders"
+  },
+  {
+   "pose": "ledger",
+   "slot": "main2",
+   "at": [
+    -1.2,
+    18.2
+   ],
+   "face": 1,
+   "text": "A freight clerk in a dark coat and round hat stands and reads a paper list"
+  },
+  {
+   "pose": "plank_steadier",
+   "slot": "side",
+   "at": [
+    6.7,
+    21.2
+   ],
+   "face": 1,
+   "text": "A boat hand in a soft cap crouches and steadies the end of the plank with both hands"
+  }
+ ],
+ "background": [
+  [
+   "walk",
+   -9.6,
+   44
+  ]
+ ],
+ "far_text": "Far away one tiny man walks beside the freight sheds.",
+ "ink_text": "Exactly three people: a man bent under one flour sack on his shoulders, a man in a dark coat reading a paper, and a man in a cap crouching at the end of a plank. Nobody else in front."
+}

@@ -1,0 +1,173 @@
+{
+ "id": "elko",
+ "name": "Elko",
+ "scene": "freight_road",
+ "seed": 257,
+ "mirror": false,
+ "options": {
+  "ridge": [
+   [
+    -40,
+    58
+   ],
+   [
+    90,
+    92
+   ],
+   [
+    200,
+    76
+   ],
+   [
+    330,
+    104
+   ],
+   [
+    470,
+    84
+   ],
+   [
+    600,
+    110
+   ],
+   [
+    740,
+    82
+   ],
+   [
+    880,
+    96
+   ],
+   [
+    1020,
+    70
+   ],
+   [
+    1180,
+    90
+   ],
+   [
+    1330,
+    62
+   ],
+   [
+    1570,
+    78
+   ]
+  ],
+  "depot": [
+   -4,
+   62,
+   24,
+   8,
+   4.2
+  ],
+  "cars": [
+   -46,
+   96,
+   [
+    "box",
+    "box"
+   ]
+  ],
+  "right": [
+   "hotel",
+   "store",
+   "gable"
+  ],
+  "right_x": 8.0,
+  "right_from": 23,
+  "wagons": [
+   {
+    "X": -7.2,
+    "Z": 20.2,
+    "k": -1,
+    "L": 4.2,
+    "h": 1.35,
+    "cover": 0,
+    "load": "sacks",
+    "wheels": [
+     0.72,
+     0.98
+    ],
+    "tongue": 2.4,
+    "seed": 1,
+    "team": [
+     [
+      2.0,
+      0.16,
+      "ox"
+     ],
+     [
+      1.7,
+      0.6,
+      "ox",
+      1.0
+     ]
+    ]
+   },
+   {
+    "X": -19.5,
+    "Z": 30,
+    "k": 1,
+    "L": 4.4,
+    "h": 1.4,
+    "cover": 2.0,
+    "wheels": [
+     0.72,
+     0.98
+    ],
+    "tongue": 2.6,
+    "seed": 6
+   }
+  ]
+ },
+ "text": "A dusty wagon road at the railroad station of Elko, Nevada, autumn 1876, in a wide dry sagebrush valley. At the left one huge heavy freight wagon with very high wooden wheels, loaded high with sacks tied down with rope, two yoked oxen in front of it. Behind it a second big freight wagon with a white canvas cover. In the middle distance a long low wooden railroad depot with a plank platform and two standing freight cars. At the right a plain two-storey wooden hotel with a porch and a small store. Bare treeless mountains behind. No trees.",
+ "ground": "A dry dusty road with wagon tracks and low sagebrush",
+ "foreground": [
+  {
+   "pose": "lasher",
+   "slot": "main",
+   "at": [
+    -9.0,
+    18.3
+   ],
+   "face": 1,
+   "text": "A bearded freighter in a slouch hat, wool shirt and suspenders pulls down hard on a rope that ties the load of the high wagon"
+  },
+  {
+   "pose": "goad_man",
+   "slot": "main2",
+   "at": [
+    -1.35,
+    18.2
+   ],
+   "face": -1,
+   "text": "An ox driver in a plain jacket and broad light hat walks beside the oxen with a long thin pole over his shoulder"
+  },
+  {
+   "pose": "ledger",
+   "slot": "side",
+   "at": [
+    2.2,
+    18.6
+   ],
+   "face": -1,
+   "text": "A depot clerk in a dark coat and hat holds a small paper receipt in his hand"
+  }
+ ],
+ "background": [
+  [
+   "walk",
+   1.5,
+   52
+  ],
+  [
+   "stand",
+   -9,
+   56
+  ]
+ ],
+ "far_text": "Far away two tiny men stand near the depot.",
+ "ink_text": "Exactly three people: a bearded man pulling a rope at a high wagon wheel, a man in a light broad hat with a long thin pole beside two oxen, and a man in a dark coat holding a paper. Nobody else in front."
+}

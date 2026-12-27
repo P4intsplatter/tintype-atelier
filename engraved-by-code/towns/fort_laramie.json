@@ -1,0 +1,44 @@
+{
+ "id": "fort_laramie",
+ "name": "Fort Laramie",
+ "scene": "fort",
+ "options": {
+  "laramie": true
+ },
+ "text": "The open parade ground of an army post, Fort Laramie, Wyoming Territory, 1876, on dry flat plains. At the left a two-storey white wooden officers quarters with a long double veranda, one gallery above the other, with posts and railings. In the middle a wide bare dirt parade ground and one tall slender flagstaff. At the right a long plain two-storey masonry barracks with a gabled shingle roof, rows of plain windows and no porch. Beyond it a long low adobe building. Behind everything a strip of round leafy cottonwood trees along a river.",
+ "ground": "Bare dirt parade ground",
+ "foreground": [
+  {
+   "pose": "corporal",
+   "slot": "main",
+   "at": [
+    -6.0,
+    17.5
+   ],
+   "text": "A Union infantry corporal in a dark wool sack coat, forage cap and light trousers stands at ease with his arms relaxed"
+  },
+  {
+   "pose": "box_soldier",
+   "slot": "main2",
+   "at": [
+    -3.9,
+    17.9
+   ],
+   "text": "A second soldier in a dark coat and forage cap walks and carries a small wooden box in both hands",
+   "face": -1
+  }
+ ],
+ "background": [
+  [
+   "soldier",
+   1.6,
+   50
+  ],
+  [
+   "walk",
+   -4.5,
+   66
+  ]
+ ],
+ "far_text": "Far away two single tiny soldiers walk on the parade ground."
+}

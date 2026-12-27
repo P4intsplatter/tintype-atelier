@@ -1,0 +1,100 @@
+{
+ "id": "olympia",
+ "name": "Olympia",
+ "scene": "tideflat",
+ "seed": 189,
+ "mirror": false,
+ "options": {
+  "houses": [
+   [
+    14.8,
+    92,
+    20,
+    "gable"
+   ],
+   [
+    43,
+    96,
+    35,
+    "cabin"
+   ],
+   [
+    20.5,
+    150,
+    10,
+    "store"
+   ]
+  ],
+  "stumps": [
+   [
+    22,
+    66,
+    0.7,
+    0.8
+   ],
+   [
+    27,
+    72,
+    0.8,
+    0.7
+   ],
+   [
+    31,
+    84,
+    0.7,
+    0.8
+   ],
+   [
+    37,
+    92,
+    0.8,
+    0.8
+   ]
+  ],
+  "firs": 110,
+  "clear": [
+   [
+    1175,
+    1440,
+    114
+   ],
+   [
+    1150,
+    1330,
+    88
+   ]
+  ],
+  "capitol": [
+   33,
+   108
+  ],
+  "pools": -0.86
+ },
+ "text": "A wide tidal mudflat at low tide on Budd Inlet, Olympia, Washington Territory, late summer 1876. At the left shallow pools of still water on wet mud with small scattered oyster shells. In the middle distance one long narrow timber pier on tall thin piles runs out from the shore, with one small plain wooden shed on it. At the right a wooded hill with tall dark fir trees and stumps, a few small board houses at its foot, and in a clearing on the hill one plain white two-storey wooden hall with a pillared porch and a small square cupola. No boats, no ships.",
+ "ground": "Wet tidal mud with shallow pools and small oyster shells",
+ "foreground": [
+  {
+   "pose": "oyster_picker",
+   "slot": "main",
+   "at": [
+    -6.6,
+    17.5
+   ],
+   "face": 1,
+   "text": "A Coast Salish woman in a long skirt, dark shawl and headscarf bends down and picks small oysters from the mud, one round woven basket in front of her"
+  },
+  {
+   "pose": "burden_woman",
+   "slot": "main2",
+   "at": [
+    -3.6,
+    18.0
+   ],
+   "face": 1,
+   "text": "A second Coast Salish woman in a long dark skirt and light blouse walks with a large woven burden basket on her back, held by a band across her forehead, a plain digging stick in her hand"
+  }
+ ],
+ "background": [],
+ "far_text": "Nobody else.",
+ "ink_text": "Exactly two people, both women in long skirts: one bends over a woven basket, one walks with a woven basket on her back. Nobody else. No boats."
+}

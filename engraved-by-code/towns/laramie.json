@@ -1,0 +1,165 @@
+{
+ "id": "laramie",
+ "name": "Laramie",
+ "scene": "range",
+ "seed": 112,
+ "mirror": false,
+ "options": {
+  "ridge": [
+   [
+    -40,
+    34
+   ],
+   [
+    140,
+    52
+   ],
+   [
+    300,
+    44
+   ],
+   [
+    460,
+    70
+   ],
+   [
+    600,
+    58
+   ],
+   [
+    760,
+    82
+   ],
+   [
+    900,
+    66
+   ],
+   [
+    1060,
+    78
+   ],
+   [
+    1240,
+    50
+   ],
+   [
+    1400,
+    40
+   ],
+   [
+    1580,
+    26
+   ]
+  ],
+  "flock": [
+   [
+    -10.4,
+    19.4,
+    1
+   ],
+   [
+    -8.7,
+    21.0,
+    -1
+   ],
+   [
+    -11.6,
+    23.2,
+    1
+   ],
+   [
+    -9.4,
+    25.4,
+    1
+   ],
+   [
+    -3.0,
+    21.6,
+    -1
+   ],
+   [
+    -1.2,
+    24.0,
+    1
+   ],
+   [
+    -3.9,
+    28,
+    1
+   ],
+   [
+    -14.0,
+    29,
+    -1
+   ],
+   [
+    -12.0,
+    32,
+    1
+   ],
+   [
+    1.6,
+    28,
+    -1
+   ],
+   [
+    -6.4,
+    34,
+    -1
+   ],
+   [
+    -1.4,
+    35,
+    1
+   ],
+   [
+    -17,
+    38,
+    1
+   ],
+   [
+    -12,
+    41,
+    -1
+   ],
+   [
+    3.6,
+    38,
+    1
+   ],
+   [
+    -4.4,
+    44,
+    1
+   ],
+   [
+    -9,
+    50,
+    -1
+   ],
+   [
+    0.6,
+    52,
+    1
+   ]
+  ],
+  "dog": [
+   -4.2,
+   18.0,
+   1
+  ]
+ },
+ "text": "Wide open high plains of short grass at the edge of Laramie, Wyoming Territory, autumn 1876. At the left a scattered flock of small white woolly sheep grazing. Far away in the middle a long low curved stone railroad roundhouse, an arc of tall plain wooden doors under a low roof. At the far right one very long low stone rolling mill building with one tall plain chimney and a little smoke. On the horizon a low line of distant mountains.",
+ "ground": "Short dry prairie grass",
+ "foreground": [
+  {
+   "pose": "herder",
+   "slot": "main",
+   "face": -1,
+   "text": "A sheep herder in a long wool coat and battered broad hat stands in profile with a tall staff in his hands and watches the flock, a shepherd dog lies on the grass beside him"
+  }
+ ],
+ "background": [],
+ "far_text": "Far away nobody else, only sheep and open grass.",
+ "ink_text": "Exactly one person, the sheep herder, stands in front with exactly one dark shepherd dog, nothing else beside the dog. White woolly sheep stay white. Dark patches of low windblown prairie grass lie on the open ground."
+}

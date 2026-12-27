@@ -1,0 +1,106 @@
+{
+ "id": "eureka",
+ "name": "Eureka",
+ "scene": "redwood_wharf",
+ "seed": 241,
+ "mirror": false,
+ "options": {
+  "mill": [
+   -13.2,
+   23,
+   25,
+   5.0
+  ],
+  "stack": [
+   -15.0,
+   41,
+   11.0
+  ],
+  "stacks": [
+   [
+    3.5,
+    22.8,
+    2.5,
+    4.2,
+    6
+   ],
+   [
+    3.9,
+    30,
+    2.4,
+    4.4,
+    8
+   ],
+   [
+    3.6,
+    38,
+    2.6,
+    4.2,
+    5
+   ]
+  ],
+  "ships": [
+   {
+    "X": 17.6,
+    "Z": 40,
+    "yaw": 70,
+    "L": 30,
+    "B": 7.8,
+    "free": 2.3,
+    "masts": [
+     [
+      0.34,
+      19.5
+     ],
+     [
+      0.7,
+      18.5
+     ]
+    ],
+    "rig": "schooner",
+    "cargo": true,
+    "seed": 4
+   }
+  ],
+  "barrels": [
+   [
+    7.0,
+    23.4
+   ]
+  ],
+  "left": [
+   "store",
+   "gable"
+  ],
+  "left_from": 58
+ },
+ "text": "A redwood lumber wharf on quiet Humboldt Bay at Eureka, California, autumn 1876, in pale fog. At the left a long low plank sawmill building with wide doorways and one thin iron smokestack. In the middle a wide wharf of wooden planks. On the wharf edge stand square stacks of long sawn redwood boards. At the right one two-masted wooden lumber schooner is moored, seen from behind, her stern toward us, sails furled, sawn lumber on her deck. Behind the calm bay low steep hills with evergreen forest fade into fog. No waves.",
+ "ground": "A wharf of level wooden planks",
+ "foreground": [
+  {
+   "pose": "plank_pair",
+   "slot": "main",
+   "at": [
+    -0.3,
+    17.2
+   ],
+   "face": 1,
+   "text": "Two mill hands walk in step and carry one very long sawn plank on their shoulders: the one in front in a soft cap and dark work jacket, the one behind bearded in a light felt hat, work shirt and suspenders"
+  }
+ ],
+ "background": [
+  [
+   "walk",
+   6.4,
+   46
+  ],
+  [
+   "stand",
+   -9.5,
+   40
+  ]
+ ],
+ "far_text": "Far away two tiny workers stand on the wharf.",
+ "ink_text": "Exactly two people in the whole picture: two slim workmen of the same height walking one behind the other, the left one in a pale cap and dark jacket, the right one in a dark round hat, white shirt and suspenders. They carry one single long pole between them on their shoulders. Behind them only the empty wharf. The ground is a wharf floor of long straight wooden planks drawn in level lines. The stern board of the boat is plain blank wood without writing. Nobody else.",
+ "ink_seed": 51
+}

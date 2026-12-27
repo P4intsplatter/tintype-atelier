@@ -1,0 +1,45 @@
+{
+ "swell": 0.5,
+ "focus": [
+  499,
+  401
+ ],
+ "group": [
+  469,
+  339,
+  529,
+  464
+ ],
+ "figures": {
+  "shepherd boy": [
+   469,
+   339,
+   60,
+   125
+  ],
+  "chile woman (side)": [
+   1282,
+   347,
+   97,
+   112
+  ]
+ },
+ "vanish": [
+  930,
+  235
+ ],
+ "leads": {
+  "left edge of the ditch": [
+   908,
+   526,
+   922,
+   337
+  ],
+  "foot of the farmhouse": [
+   568,
+   329,
+   632,
+   312
+  ]
+ }
+}
