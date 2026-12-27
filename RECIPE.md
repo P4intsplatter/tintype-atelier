@@ -17,7 +17,7 @@ Time per town on an RTX 2060 Super (8 GB) with 32 GB RAM: about 7 minutes for th
 | Z-Image Turbo | `leejet/Z-Image-Turbo-GGUF` : `z_image_turbo-Q6_K.gguf`; VAE `Comfy-Org/z_image_turbo` : `ae.safetensors` |
 | FLUX.2 klein 4B | `leejet/FLUX.2-klein-4B-GGUF` : `flux-2-klein-4b-Q8_0.gguf`; VAE `Comfy-Org/flux2-klein-4B` : `flux2-vae.safetensors` |
 | Text encoder for both | `unsloth/Qwen3-4B-GGUF` : `Qwen3-4B-Q6_K.gguf` (it only reads the prompts; it is not the LLM that runs this recipe) |
-| Python for the kit | 3.11 with numpy, scipy, Pillow |
+| Python for the kit | 3.11 (up to 3.14 should work) with numpy, scipy, Pillow |
 | Python for the photo step | any recent one with Pillow |
 
 `fetch.py` downloads all of it (about 13.5 GB) and checks it. The graphics card holds one job at a time: `kit/gpu.lock`.

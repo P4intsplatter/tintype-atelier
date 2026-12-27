@@ -37,4 +37,13 @@ A 19th-century engraving of a single seated man, tried both ways:
 - Put clothing details in `scene` instead of in pieces, and try several seeds. Most details came through (braid, buckled shoes), but not all: the coat kept its lapels.
 - A grey ring round a piece that lies against the sky comes from matching its tones to the base. `"match": 0` on that entry of `join` takes most of it away.
 
+## Learned from bold, flat artwork
+A tarot card with thick outlines and flat colour, in one pass:
+- Sparse shading strokes are taken for texture: on cloth they become knitting, on stone they become holes. Naming the material in `scene` helps ("smooth woven cloth"), but too many words like that make the picture look scrubbed.
+- Count the fingers on every try, at full size. Naming all four fingers did not settle it; more seeds did.
+- Name every small thing that matters, and leave out what is not there. A cross and an emblem that `scene` did not mention were lost. "No belt" can bring a belt.
+- Lettering inside the picture usually vanishes, but look for ghosts of it in the sky.
+
+**Not for photographs of real people.** The model redraws every face, so a damaged old photograph would come back with strangers in it.
+
 **Say that it is computer-made when you share one.** There are no photographs from 1525, but a good result can still fool people, and later centuries are easier to mistake.

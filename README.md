@@ -11,12 +11,22 @@ Makes aged 1870s "photographs" of frontier towns, on an ordinary gaming computer
 
 The left picture is a real engraving: Lucas van Leyden's *The Poet Virgil in a Basket*, from 1525. The right one was made from it here, piece by piece. One child was given a longer gown, and the seated woman's face, which the engraving hides, is invented. [How it is done](old-prints/README.md).
 
+## Two stress tests
+![An engraving of Isaac Newton under an apple tree and a tarot card of the Emperor, each beside the computer-made sepia photograph](docs/stress-tests.jpg)
+
+Both photographs came from a single pass over the whole picture, with no pieces joined in.
+
+- **Isaac Newton, a 19th-century engraving.** Joined from six pieces, he looked like an illustration; one pass gave even light, grain and glow. The price is in the details: the coat has lapels that the engraving does not.
+- **The Emperor, a tarot card.** Bold outlines, flat colour, lettering, and a scan only 333 pixels wide. The pose, throne and face held up, and the numeral at the top vanished cleanly. But the shading strokes on the cloak became knitwear, a belt appeared from nowhere, and the hand on the staff lost a finger. A second round with more exact wording fixed most of that, but looked too clean, so the rougher first one stayed.
+
+**Do not use this to restore photographs of real people.** The models redraw every pixel, so the faces would come back invented.
+
 ## Why not just prompt a model?
 Prompts alone gave crowds, giant people, broken perspective and a different style each time. Here a small drawing kit places every building, wagon and person in metres in one 3D space, so scale and perspective are right before any model runs. The models only change the surface.
 
 ## What you need
 - Windows and an NVIDIA card with 8 GB (made on an RTX 2060 Super with 32 GB of RAM). The scripts use a few Windows-only commands.
-- Python 3.11 or newer, and about 14 GB of disk space for the models.
+- Python 3.11 to 3.14 (the pinned packages have no ready-made Windows builds for 3.15), and about 14 GB of disk space for the models.
 
 ## Setting it up
 Run these in this folder:
@@ -50,7 +60,7 @@ If you take every suggestion without looking, expect faults: our own test run ca
 [Z-Image Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo), [FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) and [Qwen3 4B](https://huggingface.co/Qwen/Qwen3-4B) (all Apache 2.0), run by [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) (MIT). None of them is included here; `fetch.py` downloads them.
 
 ## License
-The code, settings, briefs and documents are under the [MIT License](LICENSE). The finished pictures are not: the town engravings and photographs in `engraved-by-code`, `antique-photo` and `docs` belong to the game Dust to Dollars, all rights reserved. Pictures you make with the tool are not covered by this. The 1525 engraving used as an example is in the public domain.
+Everything here is under the [MIT License](LICENSE): the code, settings, briefs and documents, and the finished pictures too, including the town pictures made for Dust to Dollars. Use them freely, and please say that they are computer-made. Pictures you make with the tool are not covered by this. The old pictures used as examples (the 1525 engraving, the Newton engraving and the 1909 Emperor drawing) are in the public domain.
 
 ## All forty-five
 ![All forty-five town pictures](docs/all-towns.jpg)
