@@ -1,0 +1,102 @@
+{
+ "title": "Lucas van Leyden, The Poet Virgil in a Basket, 1525",
+ "picture": "original.webp",
+ "crop": [24, 26, 906, 1160],
+ "scene": "The place is a walled Flemish town about 1525 and everybody wears the clothes of that time, exactly as drawn. In front of a stone arcade stands an old man with a white beard, a broad soft felt hat, a wide cloak and sandals. Beside him men in soft flat caps and puffed sleeves, a bent old woman in a cloth hood leaning on a stick, and a seated young woman in a full gown and head cloth with a small child on her lap. At the lower left small children in plain smocks. Far behind, at a brick castle with a round tower, a man sits in a wicker basket that hangs by a rope below a high window.",
+ "seeds": [1, 2],
+ "pieces": {
+  "tower": {
+   "box": [0, 0, 405, 521],
+   "text": "A brick castle with a round tower. From an open window high in the wall hangs a thin rope with a small wicker basket, and a man sits in it, small and far away. Below stands a wooden stall with a little roof. A few small people stand far off in the wide sandy yard."
+  },
+  "yard": {
+   "box": [0, 440, 460, 1031],
+   "text": "Two men stand talking on a low stone terrace, seen in full length, in the clothes of about 1525. One has his back to us, wears a wide cloak and a broad hat and points to the left with his arm. The other faces him. Behind them lies a wide sandy yard with a few small people far off."
+  },
+  "kids": {
+   "box": [0, 800, 420, 1340],
+   "text": "Three small children in plain smocks, bare feet. The first stands with the back to us, the head tipped back, looks up and away and points up with one raised arm. The second sits behind, only the back of the round head is seen. The third, with curly hair and a ragged collar, sits on the ground and looks up over the shoulder."
+  },
+  "men": {
+   "box": [400, 0, 1120, 926],
+   "text": "Four men and one young woman stand close together at a stone arcade with a round arch, in the clothes of about 1525. At the left, in front of a tall stone column, an old man with a white beard, a broad soft felt hat and a wide cloak holds one open hand out to the left. Beside him a man with a long beard, seen from the side. At the right two men in soft flat caps and heavy cloaks with their backs half turned to us. In the shade behind them the young woman looks out."
+  },
+  "group": {
+   "box": [590, 620, 1120, 1301],
+   "text": "Three people close together, in the clothes of about 1525. A bent old woman with a wrinkled face in a loose cloth hood leans on a short stick. Between them a small child, fully dressed in a long thick wool gown that hangs in folds below the feet, reaches out one hand to the cheek of the young woman. They sit in front of a dark stone wall and dark heavy cloaks. The young woman sits on a stone step, seen from the side, with a cloth wound round her hair, a laced bodice and a full heavy gown, one foot stretched out and one empty slipper on the ground.",
+   "drawing": "retouched.png"
+  },
+  "stone": {
+   "box": [0, 1200, 420, 1440],
+   "text": "Flat broken rocks lie on bare sandy ground. The biggest one has the letter L and below it the year 1525 cut into its top."
+  }
+ },
+ "base": "whole_s2",
+ "join": [
+  {
+   "use": "tower_s2",
+   "area": [
+    [[-20, -20], [384, -20], [384, 505], [-20, 505]]
+   ],
+   "soft": 8
+  },
+  {
+   "use": "yard_s2",
+   "area": [
+    [[188, 504], [204, 503], [225, 540], [246, 524], [262, 506], [318, 506], [330, 502], [388, 498], [388, 850], [322, 874], [246, 882], [236, 800], [205, 745], [194, 640], [194, 560]]
+   ],
+   "soft": 5
+  },
+  {
+   "use": "kids_s1",
+   "area": [
+    [[-20, 836], [245, 836], [262, 890], [400, 890], [400, 1290], [-20, 1290]]
+   ],
+   "soft": 10
+  },
+  {
+   "use": "men_s1",
+   "area": [
+    [[432, 92], [1130, 92], [1130, 905], [560, 875], [560, 800], [442, 790], [442, 640], [490, 626], [490, 524], [432, 518]]
+   ],
+   "soft": 10
+  },
+  {
+   "use": "men_s1",
+   "area": [
+    [[404, 490], [530, 490], [530, 655], [404, 655]]
+   ],
+   "soft": 4
+  },
+  {
+   "use": "group_s1",
+   "area": [
+    [[616, 890], [1062, 890], [1100, 962], [1120, 1010], [1130, 1280], [600, 1280], [604, 1200], [636, 1100], [646, 1030], [612, 960]]
+   ],
+   "soft": 14
+  },
+  {
+   "use": "group_s1",
+   "area": [
+    [[815, 905], [812, 800], [846, 776], [880, 770], [893, 752], [930, 740], [968, 752], [994, 778], [1008, 812], [1020, 876], [1060, 893], [1070, 920], [960, 915]]
+   ],
+   "soft": 4,
+   "grow": [1.13, 917, 890]
+  },
+  {
+   "use": "group_s1",
+   "area": [
+    [[620, 905], [622, 860], [652, 780], [700, 745], [708, 690], [736, 650], [766, 641], [792, 650], [812, 674], [826, 698], [858, 706], [886, 732], [888, 752], [850, 775], [826, 800], [826, 905], [740, 915]]
+   ],
+   "soft": 4,
+   "grow": [1.13, 702, 890]
+  },
+  {
+   "use": "stone_s1",
+   "area": [
+    [[-20, 1262], [262, 1262], [262, 1460], [-20, 1460]]
+   ],
+   "soft": 8
+  }
+ ]
+}

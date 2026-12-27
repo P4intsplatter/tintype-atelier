@@ -6,6 +6,11 @@ Makes aged 1870s "photographs" of frontier towns, on an ordinary gaming computer
 
 **These are not historical photographs.** Every picture is computer-made. The briefs draw on period sources, but the people are invented and the views are composed, not surveyed. Please say so if you use them.
 
+## It works on real old prints too
+![An engraving of 1525 by Lucas van Leyden, and the same scene as a computer-made sepia photograph](docs/old-print.jpg)
+
+The left picture is a real engraving: Lucas van Leyden's *The Poet Virgil in a Basket*, from 1525. The right one was made from it here, piece by piece. One child was given a longer gown, and the seated woman's face, which the engraving hides, is invented. [How it is done](old-prints/README.md).
+
 ## Why not just prompt a model?
 Prompts alone gave crowds, giant people, broken perspective and a different style each time. Here a small drawing kit places every building, wagon and person in metres in one 3D space, so scale and perspective are right before any model runs. The models only change the surface.
 
@@ -39,12 +44,13 @@ If you take every suggestion without looking, expect faults: our own test run ca
 | `engraved-by-code/tools` | small helpers for comparing versions |
 | `engraved-by-code/deadwood-v2`, `galveston-v2` | the first two towns, drawn by their own scripts |
 | `antique-photo` | engraving to photograph: `toned` is full size (2048 x 768), `game` is 800 x 300 |
+| `old-prints` | photographs from real old prints, with the 1525 example |
 
 ## Models used
 [Z-Image Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo), [FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) and [Qwen3 4B](https://huggingface.co/Qwen/Qwen3-4B) (all Apache 2.0), run by [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) (MIT). None of them is included here; `fetch.py` downloads them.
 
 ## License
-The code, settings, briefs and documents are under the [MIT License](LICENSE). The finished pictures are not: the town engravings and photographs in `engraved-by-code`, `antique-photo` and `docs` belong to the game Dust to Dollars, all rights reserved. Pictures you make with the tool are not covered by this.
+The code, settings, briefs and documents are under the [MIT License](LICENSE). The finished pictures are not: the town engravings and photographs in `engraved-by-code`, `antique-photo` and `docs` belong to the game Dust to Dollars, all rights reserved. Pictures you make with the tool are not covered by this. The 1525 engraving used as an example is in the public domain.
 
 ## All forty-five
 ![All forty-five town pictures](docs/all-towns.jpg)

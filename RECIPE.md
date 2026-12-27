@@ -65,6 +65,8 @@ If the photo misreads something, add one or two sentences for that town with `wo
 - *Removing* something works from words alone.
 - *Adding* something with working parts does not (a wagon came out with six wheels). Draw it with the kit, lay it on cleared ground, let FLUX finish it.
 
+**Starting from a real old print instead of a layout:** see `old-prints/README.md`.
+
 ## 4. Rules for the picture
 - At most 3 people in front, in true scale, faces kept soft. Main group on a thirds or golden point. 5 to 15% empty paper in the engraving.
 - No signs or lettering. No railroad engines. No perfect circles. Nothing repeated so exactly that it looks stamped. No boat in full flat side view, and no two towns with the same boat.

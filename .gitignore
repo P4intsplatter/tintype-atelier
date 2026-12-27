@@ -49,6 +49,14 @@
 !/engraved-by-code/galveston-v2/plan.json
 !/engraved-by-code/galveston-v2/galveston.*
 
+# real old prints: the tool and its worked example
+!/old-prints/*.py
+!/old-prints/*.md
+!/old-prints/examples/*/job.json
+!/old-prints/examples/*/original.*
+!/old-prints/examples/*/retouched.png
+!/old-prints/examples/*/photo.jpg
+
 # photographs: code, wording, picks, spot fixes, full-size and game pictures
 !/antique-photo/*.py
 !/antique-photo/*.json
