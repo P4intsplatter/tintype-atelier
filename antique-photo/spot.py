@@ -3,7 +3,7 @@
   spot.py place JOB.json SEED              pastes that try back through the job's area with a soft edge; writes the job's "out"
 Job: {"name": "yankton_stacks", "from": "...png", "out": "...png", "box": [x0, y0, x1, y1], "seeds": [1, 2], "text": "what to change", "area": [[[x, y], ...], ...], "keep": [[[x, y], ...]], "refs": []}
 File names are counted from the top folder. Everything is in 2048 x 768 pixels. "area": what may change; "keep": holes in it (a person). "refs": more pictures for the model to look at, already 2048 x 768. "onto": the picture to paste into, when it is not "from"."""
-import json, os, subprocess, sys
+import json, os, sys
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import setup_python; setup_python.enter()      # into the project's own Python (.venv), before numpy and Pillow load
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 import photo as A
@@ -12,13 +12,13 @@ tried = lambda s: os.path.join(S, f'{n}_s{s}.png')
 
 
 def attempt():
-    c = os.path.join(S, n + '_crop.png'); w = os.path.join(S, n + '.txt'); src.crop(box).resize((2048, 768), Image.LANCZOS).save(c); open(w, 'w', encoding='utf-8').write(j['text'])
+    c = os.path.join(S, n + '_crop.png'); src.crop(box).resize((2048, 768), Image.LANCZOS).save(c)
     for s in j['seeds']:
         if os.path.exists(tried(s)): continue
         A.take()
-        try: r = subprocess.run([sys.executable, os.path.join(A.E, 'galveston-v2', 'reink.py'), os.path.join(S, n), '2048x768', str(s), '1', w, c, *map(at, j.get('refs', []))], capture_output=True, text=True)
+        try: r = A.reink.draw(os.path.join(S, n), 2048, 768, s, 1, j['text'], [c, *map(at, j.get('refs', []))])[1]
         finally: A.drop(os.getpid())
-        print(n, s, r.stdout.strip()[-300:], r.stderr.strip()[-300:], flush=True)
+        print(n, s, r, flush=True)
     have = [None] + [s for s in j['seeds'] if os.path.exists(tried(s))]; w_ = 1000; h = 375; f = ImageFont.truetype('arial.ttf', 22); T = Image.new('L', (w_ * 2 + 10, (h + 30) * -(-len(have) // 2)), 255); d = ImageDraw.Draw(T)
     for i, s in enumerate(have): x, y = i % 2 * (w_ + 10), i // 2 * (h + 30); d.text((x + 5, y + 2), f'seed {s}' if s else 'before', fill=0, font=f); T.paste(Image.open(tried(s) if s else c).convert('L').resize((w_, h), Image.LANCZOS), (x, y + 28))
     T.save(os.path.join(H, 'review', n + '_tries.png'))

@@ -20,8 +20,21 @@ About 5 minutes on an 8 GB card. `before_and_after.png` in that folder shows the
 2. Write `scene`: the place, the year, and the people by what they wear and do. Run `python prints.py whole jobs/my-print` and look at the tries.
 3. Choose 3 to 6 pieces on `grid.png`, each round one group of people or one building, and give each its own `text`. Run `python prints.py pieces jobs/my-print`, then `python prints.py look jobs/my-print`, and choose by eye in `look.png`.
 4. Put the best whole picture in `base` and the best tries in `join`. Each `area` is an outline of what to take from that try, in the coordinates of `grid.png`. Run `python prints.py join jobs/my-print`, look closely at the edges, and adjust.
+5. If you want it to look like a badly kept plate, run `python prints.py age jobs/my-print` (see below).
 
 The top of `prints.py` explains every field.
+
+## Joining without edges
+New jobs have `"low": 50` in `job.json`: each patch takes its broad light from the picture under it, so no edge or ring shows. If a patch still looks too light or too dark, give that entry of `join` a smaller `low` of its own, about 30 for a face. If the rim of a dark thing fades into the sky, the patch does not cover the same shape in the picture under it: give that entry `"low": 0`. Entries with `grow` do this by themselves. Jobs without `low`, such as the example, are joined the older way, with one change of light for the whole try.
+
+## Aging
+`python prints.py age jobs/my-print` turns the joined photograph into `aged.png`, with water stains, scratches, splashes, fog, grain and a flaking edge. It takes less than a minute, needs no graphics card, and works without any settings. To steer it, fill in `age` in `job.json`, with places as on `grid.png`:
+```
+"age": {"faces": [[728, 114], [300, 225, 50]], "hands": [[640, 200]], "stains": 2, "scratches": [[530, 40, 86, 720, 0.9, 3]]}
+```
+- Name the `faces`. The damage thins out there and the eyes keep their contrast. `aged_faces.png` shows each face before and after; look at it every time, because aging can wash out a gaze.
+- `stains` and `scratches` are either a number or a list of places. `"stains": 0` leaves them out.
+- Every stain and scratch has its own chance, so adding one at the end of a list leaves the rest of the picture as it was. For other damage everywhere, change `seed`.
 
 ## Learned from the example
 - Count the people after every step. The whole-picture tries lost the child on the lap and turned a child round to face us.
@@ -35,7 +48,7 @@ The top of `prints.py` explains every field.
 A 19th-century engraving of a single seated man, tried both ways:
 - Joined from pieces, he looked like an illustration. Each piece brings its own light, and an enlarged piece is sharper than the picture round it (his was made at 2.4 times the scale of the base). One pass gave even light, grain and glow.
 - Put clothing details in `scene` instead of in pieces, and try several seeds. Most details came through (braid, buckled shoes), but not all: the coat kept its lapels.
-- A grey ring round a piece that lies against the sky comes from matching its tones to the base. `"match": 0` on that entry of `join` takes most of it away.
+- A grey ring round a piece that lies against the sky comes from matching its tones to the base. `low` (see above) avoids it; in a job without `low`, `"match": 0` on that entry of `join` takes most of it away.
 
 ## Learned from bold, flat artwork
 A tarot card with thick outlines and flat colour, in one pass:
@@ -46,4 +59,4 @@ A tarot card with thick outlines and flat colour, in one pass:
 
 **Not for photographs of real people.** The model redraws every face, so a damaged old photograph would come back with strangers in it.
 
-**Say that it is computer-made when you share one.** There are no photographs from 1525, but a good result can still fool people, and later centuries are easier to mistake.
+**Say that it is computer-made when you share one.** There are no photographs from 1525, but a good result can still fool people, and later centuries are easier to mistake. An aged one fools people more easily still.

@@ -6,7 +6,7 @@ picks.json says which raw picture is used for each town."""
 import hashlib, io, json, os, subprocess, sys, time
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import setup_python; setup_python.enter()      # into the project's own Python (.venv), before numpy and Pillow load
 from PIL import Image, ImageDraw, ImageFont, ImageOps
-H = os.path.dirname(os.path.abspath(__file__)); E = os.path.join(os.path.dirname(H), 'engraved-by-code'); P = os.path.join(H, 'picks.json')
+H = os.path.dirname(os.path.abspath(__file__)); E = os.path.join(os.path.dirname(H), 'engraved-by-code'); P = os.path.join(H, 'picks.json'); sys.path.insert(0, os.path.join(E, 'kit')); import reink
 TOWNS = ['albuquerque', 'boise', 'carson_city', 'cheyenne', 'deadwood', 'denver', 'dodge_city', 'el_paso', 'fargo', 'fort_benton', 'fort_laramie', 'fort_worth', 'galveston', 'helena',
          'kettle_falls', 'laramie', 'olympia', 'prescott', 'redding', 'sacramento', 'salt_lake_city', 'san_antonio', 'san_francisco', 'santa_fe', 'silver_city', 'tucson', 'virginia_city_mt',
          # added 27 Dec 2026; new towns go at the end, because a town's place in the list sets its seed
@@ -57,9 +57,9 @@ def render(towns, seed):
         words = os.path.join(H, 'wording.txt'); x = json.load(open(os.path.join(H, 'extras.json'))).get(t) if os.path.exists(os.path.join(H, 'extras.json')) else None
         if x: b = open(words, encoding='utf-8').read().replace('Real photographic surfaces', x + ' Real photographic surfaces'); words = os.path.join(H, 'raw', t + '_wording.txt'); open(words, 'w', encoding='utf-8').write(b)
         take()
-        try: r = subprocess.run([sys.executable, os.path.join(E, 'galveston-v2', 'reink.py'), os.path.join(H, 'raw', t), '2048x768', s, '1', words, source(t)], capture_output=True, text=True)
+        try: r = reink.draw(os.path.join(H, 'raw', t), 2048, 768, int(s), 1, open(words, encoding='utf-8-sig').read(), [source(t)])[1]
         finally: drop(os.getpid())
-        ok = os.path.exists(os.path.join(H, 'raw', f'{t}_s{s}.png')); print(t, s, 'ok' if ok else 'FAILED', r.stdout.strip(), r.stderr[-400:], flush=True)
+        ok = os.path.exists(os.path.join(H, 'raw', f'{t}_s{s}.png')); print(t, s, 'ok' if ok else 'FAILED', r, flush=True)
         if ok: k = picks(); k[t] = f'{t}_s{s}.png'; json.dump(k, open(P, 'w'), indent=1, sort_keys=True)
 
 

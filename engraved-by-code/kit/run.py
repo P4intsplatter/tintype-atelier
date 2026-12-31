@@ -24,7 +24,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from scipy import ndimage as ndi
 KIT = os.path.dirname(os.path.abspath(__file__)); HOME = os.path.dirname(KIT); ROOT = os.path.dirname(HOME); M = os.path.join(ROOT, 'models'); BIN = os.path.join(ROOT, 'bin'); sys.path.insert(0, KIT)
-import check, tone, water
+import check, reink, tone, water
 PORT = '8371'; URL = 'http://127.0.0.1:' + PORT; W, H = 1536, 576; LOCK = os.path.join(KIT, 'gpu.lock')
 VERSIONS = [('v11', .42, 11), ('v12', .42, 12), ('v13', .46, 13), ('v14', .46, 14), ('v15', .50, 15)]; CLOSE = dict(main=[('m21', .45, 21), ('m22', .55, 22), ('m23', .55, 23)], side=[('s31', .45, 31), ('s32', .55, 32)])
 DARK = {'wharf': 26, 'fish_wharf': 26, 'street': 24}                                                                              # darkness of the base; FLUX lightens ruled water and planks by about 5 points, hatched ground hardly at all
@@ -234,12 +234,9 @@ def inkseed(t): return t.T.get('ink_seed', 43)                                  
 
 
 def ink(t, count=2):
-    seed = inkseed(t); t0 = time.time(); os.makedirs(t.p('inked'), exist_ok=True); [os.remove(p) for p in glob.glob(t.p('inked', 'raw*.png'))]; text = ' '.join((open(inkfile(t), encoding='utf-8-sig').read() + ' ' + t.T.get('ink_text', '')).split())
-    a = [os.path.join(BIN, 'sd-cli.exe'), '--llm', os.path.join(M, 'Qwen3-4B-Q6_K.gguf'), '--offload-to-cpu', '--vae-tiling', '--cfg-scale', '1.0', '--sampling-method', 'euler', '--steps', '4', '-W', '2048', '-H', '768', '-s', str(seed), '-b', str(count), '-o', t.p('inked', 'raw.png'), '-p', text,
-         '--vae', os.path.join(M, 'flux2-vae.safetensors'), '--diffusion-model', os.path.join(M, 'flux-2-klein-4b-Q8_0.gguf'), '-r', t.p('base.png')]
-    r = subprocess.run(a, capture_output=True, text=True, errors='replace', timeout=600); f = sorted(glob.glob(t.p('inked', 'raw*.png')), key=lambda p: (len(p), p))
-    if len(f) < count: raise RuntimeError(f'{t.id}: FLUX made {len(f)} of {count} pictures: ' + (r.stdout + r.stderr)[-600:])
-    for i, p in enumerate(f): os.replace(p, t.p('inked', f'i{seed + i}.png'))
+    seed = inkseed(t); t0 = time.time(); os.makedirs(t.p('inked'), exist_ok=True); text = ' '.join((open(inkfile(t), encoding='utf-8-sig').read() + ' ' + t.T.get('ink_text', '')).split())
+    f, note = reink.draw(t.p('inked', 'i'), 2048, 768, seed, count, text, [t.p('base.png')], mark='')
+    if len(f) < count: raise RuntimeError(f'{t.id}: FLUX: {note}')
     t.took('re-ink', t0)
 
 

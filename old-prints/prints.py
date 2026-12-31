@@ -4,6 +4,7 @@
   python prints.py pieces FOLDER [NAME ...] each piece enlarged to a full-size photograph, once per seed: NAME_s1.png ...
   python prints.py look FOLDER              look.png: every try beside the drawing it came from
   python prints.py join FOLDER              fits the chosen tries onto the print and joins them at double size: photo.png and before_and_after.png
+  python prints.py age FOLDER               the joined photograph as a badly kept old plate: aged.png, and aged_faces.png with every face before and after
 "whole" and "pieces" skip what is already there; --redo makes it again, --used makes only the tries that "join" names.
 
 job.json:
@@ -13,8 +14,18 @@ job.json:
   "pieces" {name: {"box", "text"}}     box: [x0, y0, x1, y1] as on grid.png. "seeds" is optional. "drawing": another picture to cut from, such as a retouched print, the size of plate.png
   "base"                               the whole-picture try that everything else is laid on, such as "whole_s2"
   "join" [{"use": "tower_s2"}, ...]    laid on in this order. "area": outlines [[[x, y], ...], ...] of what to take, as on grid.png (without it: the whole piece). "soft": width of the edge, 10 if not given.
-                                       "grow" [1.1, x, y]: that part 1.1 times larger, measured from the point x, y"""
-import json, math, os, subprocess, sys
+                                       "grow" [1.1, x, y]: that part 1.1 times larger, measured from the point x, y
+                                       "low": the light of this part follows the picture under it, so that no edge shows; 50 suits most, smaller follows more closely (30 for a face).
+                                       "match": how much of the light is taken over, 0 to 1 (1 if not given with "low", otherwise .6)
+  "low"                                the same for every entry of "join" that has none of its own and no "grow" (an enlarged part no longer covers what lies under it, and its rim would fade); 0 turns it off; new jobs start with 50. Without any "low", one change of light is made for the whole try
+  "trim" [left, top, right, bottom]    cut off the joined photograph, in its own (double-size) pixels; [8, 8, 8, 16] if not given
+  "age" {...}                          for the command age; everything in it can be left out. Places and sizes as on grid.png:
+      "faces", "hands" [[x, y], ...]   where the damage thins out; a third number is the radius (68 and 50 if not given). The faces also get more contrast: "clear", .5 if not given, 0 for none
+      "stains"                         how many water stains (0 for none, 4 if not given), or [[x, y, radius, strength 0 to 1], ...]
+      "scratches"                      how many long scratches (5 if not given), or [[x, y, direction in degrees (0 right, 90 down), length, strength 0 to 1, width in pixels], ...]
+      "darken" [[x, y, w, h], ...]     round thin pale things, such as a rope against the sky, that would drown
+      "seed", "from"                   other damage; another picture than joined.png, such as one you retouched (its top left corner must be the same)"""
+import hashlib, json, math, os, sys
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import setup_python; setup_python.enter()      # into the project's own Python (.venv), before numpy and Pillow load
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
@@ -73,9 +84,9 @@ def render(J, names, redo, used):
         im = J.drawing(n); im.save(J.p(f'{n}_drawing.png')); open(J.p(f'{n}_words.txt'), 'w', encoding='utf-8').write(J.words(n))
         while todo:
             c = next((k for k in range(1, len(todo)) if todo[k] != todo[0] + k), len(todo)); A.take()      # seeds that follow each other share one start of the model
-            try: r = subprocess.run([sys.executable, os.path.join(A.E, 'galveston-v2', 'reink.py'), J.p(n), f'{im.width}x{im.height}', str(todo[0]), str(c), J.p(f'{n}_words.txt'), J.p(f'{n}_drawing.png')], capture_output=True, text=True)
+            try: r = A.reink.draw(J.p(n), *im.size, todo[0], c, J.words(n), [J.p(f'{n}_drawing.png')])[1]
             finally: A.drop(os.getpid())
-            print(n, 'seed', *todo[:c], r.stdout.strip(), r.stderr.strip()[-400:], flush=True)
+            print(n, 'seed', *todo[:c], r, flush=True)
             if not all(os.path.exists(J.p(f'{n}_s{s}.png')) for s in todo[:c]): sys.exit(f'{n}: the picture was not made')
             todo = todo[c:]
 
@@ -114,6 +125,17 @@ def fit(ref, im):
     return M.T, int(keep.sum()), float(np.median(e[keep])) * 2
 
 
+def fits(J, ims):
+    """fit() for every try, remembered in fits.json until the drawing or the try changes"""
+    f = J.p('fits.json'); old = json.load(open(f)) if os.path.exists(f) else {}
+    def one(t):
+        d = J.drawing(split(t)[0]); k = hashlib.sha256(repr((d.size, ims[t].size)).encode() + d.tobytes() + ims[t].tobytes()).hexdigest()
+        if old.get(t, {}).get('of') == k: return old[t]
+        M, n, e = fit(d, ims[t]); return dict(of=k, M=M.tolist(), spots=n, left=e)
+    with ThreadPoolExecutor(4) as ex: new = dict(zip(ims, ex.map(one, ims)))
+    json.dump({**old, **new}, open(f, 'w'), indent=1); return {t: (np.array(q['M']), q['spots'], q['left']) for t, q in new.items()}
+
+
 def onto(im, M, box, size, grow=(1, 0, 0)):
     """the photograph laid on a sheet twice the size of the plate"""
     z, cx, cy = grow; kx, ky = im.width / 2 / (box[2] - box[0]), im.height / 2 / (box[3] - box[1]); ox, oy = cx * (1 - 1 / z) - box[0], cy * (1 - 1 / z) - box[1]
@@ -124,6 +146,14 @@ def outline(size, area, soft):
     m = Image.new('L', (2 * size[0], 2 * size[1])); d = ImageDraw.Draw(m)
     for q in area: d.polygon([(2 * x, 2 * y) for x, y in q], fill=255)
     return np.asarray(m.filter(ImageFilter.GaussianBlur(soft)), float) / 255
+
+
+def near(out, a, m, box, size, s, k, grow=(1, 0, 0)):
+    """a laid on out through m, with the broad light (wider than about s) of what lies under it"""
+    W, H = size; z, cx, cy = grow; x0, x1 = (2 * (cx + (v - cx) * z) for v in box[::2]); y0, y1 = (2 * (cy + (v - cy) * z) for v in box[1::2]); Y, X = np.mgrid[0:2 * H, 0:2 * W]
+    def G(x): x = Image.fromarray(x.astype('float32')).resize((W // 2, H // 2), Image.BOX); return np.asarray(Image.fromarray(ndi.gaussian_filter(np.asarray(x), s / 4)).resize((2 * W, 2 * H), Image.BICUBIC), float)
+    known = ((X > x0 + 16) & (X < x1 - 16) & (Y > y0 + 16) & (Y < y1 - 16)).astype(float); d = (G(out * known) - G(a * known)) / (G(known) + 1e-3)      # the light is measured only where the piece has a picture
+    m = m * (((X > x0 + 16) | (box[0] <= 0)) & ((X < x1 - 16) | (box[2] >= W)) & ((Y > y0 + 16) | (box[1] <= 0)) & ((Y < y1 - 16) | (box[3] >= H))); return out * (1 - m) + np.clip(a + d * k, 0, 255) * m
 
 
 def join(J):
@@ -137,18 +167,37 @@ def join(J):
         b, s = J.box(split(q['use'])[0]), 2 * q.get('soft', 10); x0, y0, x1, y1 = (b[0] + s if b[0] else -s), (b[1] + s if b[1] else -s), (b[2] - s if b[2] < W else W + s), (b[3] - s if b[3] < H else H + s)
         return q.get('area') or [[[x0, y0], [x1, y0], [x1, y1], [x0, y1]]]
     ims = {t: Image.open(J.p(t + '.png')).convert('L') for t in tries}
-    with ThreadPoolExecutor(4) as ex: at = dict(zip(tries, ex.map(lambda t: fit(J.drawing(split(t)[0]), ims[t]), tries)))
+    at = fits(J, ims)
     for t in tries: print(f'{t}: fitted on {at[t][1]} spots, {at[t][2]:.1f} px left over')
     lay = lambda q: np.asarray(onto(ims[q['use']], at[q['use']][0], J.box(split(q['use'])[0]), J.size, q.get('grow', (1, 0, 0))), float)
-    out = lay(todo[0]); base = out; light = {}; qs = np.linspace(2, 98, 25)
-    for t in tries[1:]:      # one change of light for each try, however many outlines are taken from it
-        a = np.concatenate([lay(q)[outline(J.size, area(q), 0) > .5] for q in todo[1:] if q['use'] == t]); b = np.concatenate([base[outline(J.size, area(q), 0) > .5] for q in todo[1:] if q['use'] == t]); light[t] = np.percentile(a, qs), np.percentile(b, qs)
-    for q in todo[1:]: a = lay(q); k = q.get('match', .6); m = outline(J.size, area(q), q.get('soft', 10)); out = out * (1 - m) + (a * (1 - k) + np.interp(a, *light[q['use']]) * k) * m
-    im = Image.fromarray(np.clip(out, 0, 255).astype('uint8')).crop((8, 8, 2 * W - 8, 2 * H - 16)); im = ImageOps.colorize(ImageOps.autocontrast(im, cutoff=.3), (32, 20, 12), (236, 220, 192), (150, 121, 92)); im.save(J.p('photo.png'))
+    out = lay(todo[0]); base = out; light = {}; qs = np.linspace(2, 98, 25); low = lambda q: q.get('low', None if 'grow' in q else J.j.get('low'))
+    for t in dict.fromkeys(q['use'] for q in todo[1:] if not low(q)):      # one change of light for each try, however many outlines are taken from it
+        a = np.concatenate([lay(q)[outline(J.size, area(q), 0) > .5] for q in todo[1:] if q['use'] == t and not low(q)]); b = np.concatenate([base[outline(J.size, area(q), 0) > .5] for q in todo[1:] if q['use'] == t and not low(q)]); light[t] = np.percentile(a, qs), np.percentile(b, qs)
+    for q in todo[1:]:
+        a = lay(q); m = outline(J.size, area(q), q.get('soft', 10))
+        if low(q): out = near(out, a, m, J.box(split(q['use'])[0]), J.size, low(q), q.get('match', 1), q.get('grow', (1, 0, 0))); continue
+        k = q.get('match', .6); out = out * (1 - m) + (a * (1 - k) + np.interp(a, *light[q['use']]) * k) * m
+    c = trim(J); im = Image.fromarray(np.clip(out, 0, 255).astype('uint8')).crop((c[0], c[1], 2 * W - c[2], 2 * H - c[3])); im.save(J.p('joined.png')); im = ImageOps.colorize(ImageOps.autocontrast(im, cutoff=.3), (32, 20, 12), (236, 220, 192), (150, 121, 92)); im.save(J.p('photo.png'))
     h = 1300; pair = [(J.j.get('title', 'The print'), J.plate.convert('RGB')), ('The same scene as a photograph, made by computer', im)]; pair = [(t, x.resize((round(x.width * h / x.height), h), Image.LANCZOS)) for t, x in pair]
     S = Image.new('RGB', (sum(x.width for _, x in pair) + 12, h + 44), 'white'); d = ImageDraw.Draw(S); x0 = 0
     for t, x in pair: S.paste(x, (x0, 44)); d.text((x0 + 6, 8), t, fill='black', font=font(26)); x0 += x.width + 12
     S.save(J.p('before_and_after.png')); print(J.p('photo.png'), im.size)
+
+
+def trim(J): return J.j.get('trim', [8, 8, 8, 16])
+
+
+def age(J):
+    import aging
+    C = J.j.get('age', {}); n = C.get('from', 'joined.png'); c = trim(J); at = lambda x, y: (2 * x - c[0], 2 * y - c[1])
+    if not os.path.exists(J.p(n)): sys.exit(f'{n} is not there yet; run join')
+    im = Image.open(J.p(n)).convert('L'); out = aging.age(im, C, at); out.save(J.p('aged.png')); print(J.p('aged.png'), out.size)
+    if not C.get('faces'): print('no "faces" in "age": the damage may fall on them'); return
+    S = Image.new('RGB', (min(len(C['faces']), 3) * 808, -(-len(C['faces']) // 3) * 408), 'white')      # aging can wash out a face, so each one is shown before and after
+    for i, (x, y, *r) in enumerate(C['faces']):
+        x, y = at(x, y); r = 2.2 * (r[0] if r else 68); b = [round(v) for v in (x - r, y - r, x + r, y + r)]
+        for k, p in enumerate((im.convert('RGB'), out)): S.paste(p.crop(b).resize((398, 398), Image.LANCZOS), (i % 3 * 808 + k * 400, i // 3 * 408))
+    S.save(J.p('aged_faces.png')); print(J.p('aged_faces.png'))
 
 
 def grid(J):
@@ -164,14 +213,14 @@ def new(folder, picture):
     if os.path.exists(f): sys.exit(f'{f} is already there')
     os.makedirs(folder, exist_ok=True); n = 'original' + os.path.splitext(picture)[1].lower(); im = Image.open(picture); im.load()
     with open(picture, 'rb') as a, open(os.path.join(folder, n), 'wb') as b: b.write(a.read())
-    json.dump(dict(title='Title, artist, year', picture=n, crop=[0, 0, *im.size], scene='The place is ... about 1600 and everybody wears the clothes of that time, exactly as drawn. ...', seeds=[1, 2], pieces={}, base='whole_s1', join=[]), open(f, 'w', encoding='utf-8'), indent=1); grid(Job(folder))
+    json.dump(dict(title='Title, artist, year', picture=n, crop=[0, 0, *im.size], scene='The place is ... about 1600 and everybody wears the clothes of that time, exactly as drawn. ...', seeds=[1, 2], pieces={}, base='whole_s1', low=50, join=[], age={}), open(f, 'w', encoding='utf-8'), indent=1); grid(Job(folder))
 
 
 if __name__ == '__main__':
     a = [x for x in sys.argv[1:] if not x.startswith('--')]; redo, used = '--redo' in sys.argv, '--used' in sys.argv
-    if len(a) < 2 or a[0] not in ('new', 'whole', 'pieces', 'look', 'join', 'grid') or (a[0] == 'new' and len(a) != 3): sys.exit(__doc__)
+    if len(a) < 2 or a[0] not in ('new', 'whole', 'pieces', 'look', 'join', 'age', 'grid') or (a[0] == 'new' and len(a) != 3): sys.exit(__doc__)
     if a[0] == 'new': new(a[1], a[2]); sys.exit()
     J = Job(a[1])
     if a[0] == 'whole': render(J, ['whole'], redo, used)
     elif a[0] == 'pieces': render(J, a[2:] or list(J.pieces), redo, used)
-    else: dict(look=look, join=join, grid=grid)[a[0]](J)
+    else: dict(look=look, join=join, age=age, grid=grid)[a[0]](J)
