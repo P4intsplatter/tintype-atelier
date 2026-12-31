@@ -24,8 +24,19 @@ About 5 minutes on an 8 GB card. `before_and_after.png` in that folder shows the
 
 The top of `prints.py` explains every field.
 
+## Objects without people
+The usual wording asks for human faces and a pale sky. For a still life, such as a book on a table, add this line to `job.json`:
+```
+"subject": "still-life"
+```
+Name the objects and their materials in `scene`, and what they lie on: the wording itself names no object, because anything named in it may be added to the picture. Without this line nothing changes.
+
+One object needs no pieces: choose the best whole picture, put it in `base`, leave `pieces` and `join` empty, and run `join` to give it its brown tone.
+
 ## Joining without edges
 New jobs have `"low": 50` in `job.json`: each patch takes its broad light from the picture under it, so no edge or ring shows. If a patch still looks too light or too dark, give that entry of `join` a smaller `low` of its own, about 30 for a face. If the rim of a dark thing fades into the sky, the patch does not cover the same shape in the picture under it: give that entry `"low": 0`. Entries with `grow` do this by themselves. Jobs without `low`, such as the example, are joined the older way, with one change of light for the whole try.
+
+New jobs also have `"fit": "pieces"`: the pictures are moved and stretched to match the drawing only when `join` has entries. A whole picture on its own is used exactly as it came, so it may sit a few pixels away from the drawing. Jobs without this line are always fitted, which can skew a single picture or leave a thin dark strip at its edge; add the line to an older one-pass job to avoid that. With pieces, look at the number of spots that `join` prints: an hourglass fitted on only 4 came out leaning.
 
 ## Aging
 `python prints.py age jobs/my-print` turns the joined photograph into `aged.png`, with water stains, scratches, splashes, fog, grain and a flaking edge. It takes less than a minute, needs no graphics card, and works without any settings. To steer it, fill in `age` in `job.json`, with places as on `grid.png`:
@@ -56,6 +67,14 @@ A tarot card with thick outlines and flat colour, in one pass:
 - Count the fingers on every try, at full size. Naming all four fingers did not settle it; more seeds did.
 - Name every small thing that matters, and leave out what is not there. A cross and an emblem that `scene` did not mention were lost. "No belt" can bring a belt.
 - Lettering inside the picture usually vanishes, but look for ghosts of it in the sky.
+
+## Learned from still lifes
+Four line drawings with `"subject": "still-life"`, each in one pass: an open book, a brass samovar, an hourglass and a black teapot.
+- Brass, clear glass, glazed pottery, paper and leather all came out believable, and nobody and no sky was added.
+- Bold black drawings work. The teapot is almost solid black, and its white flower pattern came through nearly line for line.
+- Details drawn only as thin lines are the first to go: the samovar's flat panels became smooth and round although `scene` named them. Compare the tries; one of two kept the notched collar that the other lost.
+- An object that fills the drawing may come out smaller in the picture, as the hourglass did in both tries.
+- A pale object on a pale table loses its outline once it is toned. Name a darker table in `scene`; this is untested.
 
 **Not for photographs of real people.** The model redraws every face, so a damaged old photograph would come back with strangers in it.
 

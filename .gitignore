@@ -70,6 +70,7 @@
 # real old prints: the tool and its worked example
 !/old-prints/*.py
 !/old-prints/*.md
+!/old-prints/wording_*.txt
 !/old-prints/examples/*/job.json
 !/old-prints/examples/*/original.*
 !/old-prints/examples/*/retouched.png

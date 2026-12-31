@@ -11,6 +11,7 @@ job.json:
   "picture", "crop" [x0, y0, x1, y1]   the scan, and the part of it to use, without the paper margin (in the scan's own pixels)
   "title"                              written above the print in before_and_after.png
   "scene", "seeds"                     what the whole picture shows, in words; which tries to make
+  "subject"                            "still-life" for objects without people or sky; its wording is in wording_still-life.txt. Without it: the usual wording, for people and places
   "pieces" {name: {"box", "text"}}     box: [x0, y0, x1, y1] as on grid.png. "seeds" is optional. "drawing": another picture to cut from, such as a retouched print, the size of plate.png
   "base"                               the whole-picture try that everything else is laid on, such as "whole_s2"
   "join" [{"use": "tower_s2"}, ...]    laid on in this order. "area": outlines [[[x, y], ...], ...] of what to take, as on grid.png (without it: the whole piece). "soft": width of the edge, 10 if not given.
@@ -18,6 +19,7 @@ job.json:
                                        "low": the light of this part follows the picture under it, so that no edge shows; 50 suits most, smaller follows more closely (30 for a face).
                                        "match": how much of the light is taken over, 0 to 1 (1 if not given with "low", otherwise .6)
   "low"                                the same for every entry of "join" that has none of its own and no "grow" (an enlarged part no longer covers what lies under it, and its rim would fade); 0 turns it off; new jobs start with 50. Without any "low", one change of light is made for the whole try
+  "fit"                                "pieces": the pictures are moved and stretched to match the drawing only when "join" has entries; a base on its own is used exactly as it came. New jobs start with this. Without it: always
   "trim" [left, top, right, bottom]    cut off the joined photograph, in its own (double-size) pixels; [8, 8, 8, 16] if not given
   "age" {...}                          for the command age; everything in it can be left out. Places and sizes as on grid.png:
       "faces", "hands" [[x, y], ...]   where the damage thins out; a third number is the radius (68 and 50 if not given). The faces also get more contrast: "clear", .5 if not given, 0 for none
@@ -35,6 +37,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE);
 SIZE = 1120 * 1440      # pixels in one model picture; more does not fit on an 8 GB card
 SMALL = 'Faces are small, soft and slightly blurred by the long exposure.'      # right for the towns, wrong for the big faces of a print
 FACES = dict(whole='Real human faces with natural proportions, slightly softened by the long exposure.', piece='Real human faces with natural proportions, natural skin with small wrinkles, slightly softened by the long exposure. Clothes of matte rough wool and linen.')
+SUBJECTS = {'still-life': os.path.join(HERE, 'wording_still-life.txt')}      # a job without "subject" keeps the wording of the towns, so older jobs give the same pictures as before
 font = lambda s: ImageFont.truetype('arial.ttf', s)
 
 
@@ -48,6 +51,8 @@ class Job:
         s.dir = os.path.abspath(folder); f = s.p('job.json')
         if not os.path.exists(f): sys.exit(f'no job.json in {s.dir}; start with: prints.py new FOLDER PICTURE')
         s.j = json.load(open(f, encoding='utf-8-sig')); s.pieces = s.j.get('pieces', {})
+        if 'subject' in s.j and s.j['subject'] not in SUBJECTS: sys.exit(f'job.json: unknown "subject" {s.j["subject"]!r}; there is: ' + ', '.join(SUBJECTS) + ' (leave the line out for people and places)')
+        if s.j.get('fit', 'pieces') != 'pieces': sys.exit(f'job.json: unknown "fit" {s.j["fit"]!r}; it can only be "pieces", or left out')
         im = Image.open(s.p(s.j['picture'])).convert('L').crop(s.j['crop']); s.size = fitting(*im.size); s.plate = im.resize(s.size, Image.LANCZOS)
         for n, q in s.pieces.items():
             b = q['box']
@@ -64,6 +69,9 @@ class Job:
         b = s.box(n); return im.crop(b).resize(fitting(b[2] - b[0], b[3] - b[1]), Image.LANCZOS) if n != 'whole' else im
 
     def words(s, n):
+        if 'subject' in s.j:
+            t = open(SUBJECTS[s.j['subject']], encoding='utf-8').read(); x = s.pieces[n].get('text', '') if n != 'whole' else s.j.get('scene', ''); assert 'Real photographic surfaces' in t
+            return ' '.join(t.replace('Real photographic surfaces', x + ' Real photographic surfaces').split())
         t = open(os.path.join(ROOT, 'antique-photo', 'wording.txt'), encoding='utf-8').read(); x = s.pieces[n].get('text', '') if n != 'whole' else s.j.get('scene', ''); assert SMALL in t and 'Real photographic surfaces' in t
         return ' '.join(t.replace(SMALL, FACES['whole' if n == 'whole' else 'piece']).replace('Real photographic surfaces', x + ' Real photographic surfaces').split())
 
@@ -167,8 +175,9 @@ def join(J):
         b, s = J.box(split(q['use'])[0]), 2 * q.get('soft', 10); x0, y0, x1, y1 = (b[0] + s if b[0] else -s), (b[1] + s if b[1] else -s), (b[2] - s if b[2] < W else W + s), (b[3] - s if b[3] < H else H + s)
         return q.get('area') or [[[x0, y0], [x1, y0], [x1, y1], [x0, y1]]]
     ims = {t: Image.open(J.p(t + '.png')).convert('L') for t in tries}
-    at = fits(J, ims)
-    for t in tries: print(f'{t}: fitted on {at[t][1]} spots, {at[t][2]:.1f} px left over')
+    alone = J.j.get('fit') == 'pieces' and not J.j.get('join')      # nothing has to line up with it, and a poor match would only skew it or leave a dark edge
+    at = {t: (np.array([[1., 0, 0], [0, 1, 0]]), 0, 0.) for t in tries} if alone else fits(J, ims)
+    for t in tries: print(f'{t}: used as it came, not fitted' if alone else f'{t}: fitted on {at[t][1]} spots, {at[t][2]:.1f} px left over')
     lay = lambda q: np.asarray(onto(ims[q['use']], at[q['use']][0], J.box(split(q['use'])[0]), J.size, q.get('grow', (1, 0, 0))), float)
     out = lay(todo[0]); base = out; light = {}; qs = np.linspace(2, 98, 25); low = lambda q: q.get('low', None if 'grow' in q else J.j.get('low'))
     for t in dict.fromkeys(q['use'] for q in todo[1:] if not low(q)):      # one change of light for each try, however many outlines are taken from it
@@ -213,7 +222,7 @@ def new(folder, picture):
     if os.path.exists(f): sys.exit(f'{f} is already there')
     os.makedirs(folder, exist_ok=True); n = 'original' + os.path.splitext(picture)[1].lower(); im = Image.open(picture); im.load()
     with open(picture, 'rb') as a, open(os.path.join(folder, n), 'wb') as b: b.write(a.read())
-    json.dump(dict(title='Title, artist, year', picture=n, crop=[0, 0, *im.size], scene='The place is ... about 1600 and everybody wears the clothes of that time, exactly as drawn. ...', seeds=[1, 2], pieces={}, base='whole_s1', low=50, join=[], age={}), open(f, 'w', encoding='utf-8'), indent=1); grid(Job(folder))
+    json.dump(dict(title='Title, artist, year', picture=n, crop=[0, 0, *im.size], scene='The place is ... about 1600 and everybody wears the clothes of that time, exactly as drawn. ...', seeds=[1, 2], pieces={}, base='whole_s1', low=50, fit='pieces', join=[], age={}), open(f, 'w', encoding='utf-8'), indent=1); grid(Job(folder))
 
 
 if __name__ == '__main__':
