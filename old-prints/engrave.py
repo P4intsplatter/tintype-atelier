@@ -1,7 +1,7 @@
 """engrave.py: the other way round: turns a photograph, such as one made with prints.py, into a finely cut line engraving.
   python engrave.py new FOLDER PICTURE KIND   starts a job: copies the picture and writes engrave.json. KIND is portrait (a person with bare skin to be seen) or still-life
   python engrave.py draw FOLDER               the engraving, once per seed: engraved_s1.png ..., and engraved_look.png with every try beside the photograph
-  python engrave.py clay FOLDER               optional: the photograph as a smooth, untextured clay model, once per seed: clay_s1.png ..., and clay_look.png
+  python engrave.py clay FOLDER               recommended: the photograph as a smooth, untextured clay model, once per seed: clay_s1.png ..., and clay_look.png
   python engrave.py draw FOLDER --clay        the engraving from the clay instead: engraved_clay_s1.png ..., and engraved_clay_look.png. Fewer, thicker locks of hair, broader folds, no reflections
   python engrave.py merge FOLDER              optional: one engraving with parts from others, such as the man from the clay and everything else from the photograph: engraved_merged.png, and merged_look.png
   python engrave.py wear FOLDER [TRY ...]     the engraving as if cut and printed by hand, at double size: worn_s1.png ..., and worn_look.png with each one before and after. TRY is a seed, clay_s1 or merged; without one: every try from the photograph. Needs no graphics card
@@ -18,7 +18,7 @@ engrave.json, every text in whole sentences unless it says otherwise:
       "ink"                      uneven ink, and tiny unprinted specks in the darks
       "paper"                    the warm, slightly uneven paper; 0 for plain white
       "seed"                     a whole number: other flaws, equally strong
-  "clay" {...}                   for clay and draw --clay; everything in it can be left out:
+  "clay" {...}                   for clay and draw --clay; new jobs start with wording that suits their kind, and everything in it can be left out:
       "shapes"                   how things are sculpted, such as "The hair is a few large, thick, smooth locks."
       "shading"                  put before "subject" for draw --clay. Clay is grey all over, so say here what is dark and what is light
       "seeds", "use"             which clay tries to make, [1] if not given; the one to engrave, 1 if not given
@@ -42,6 +42,8 @@ LARGER = 1.5      # drawn this much larger than usual, for thinner lines: the mo
 SKIN = dict(full='{1} whole face and both hands are engraved with fine, thin, pale parallel curved lines, wrapping round the forehead, cheeks, nose, jaw and fingers. White paper shows between all the lines, and only the brightest spots of the forehead, nose and cheek are left bare.',
             skin='{1} face and hands are modelled with fine, thin, widely spaced curved lines that follow the round of the cheek, brow, nose, chin and fingers: open white paper on the lit side, closer lines on the shaded side, under the brow and under the cheekbone.')
 CLAY = 'Turn this photograph into a plain 3D clay render: an untextured sculpted model of the same scene, everything made of the same smooth matte light grey clay, seen from the same place. {} Every surface is smooth and simplified, without grain, pattern, colour, print, gloss or reflections. Soft light from the upper left, soft shadows, plain light grey background.'
+SHAPES = {'portrait': ('The hair is sculpted as a few large, thick, smooth locks. The clothes are smooth cloth with a few broad folds. The face and hands are softly and simply modelled.', 'The hair is in a few thick smooth locks, each shaded with long lines that run along the lock.'),
+          'still-life': ('Every thing is sculpted in simple, clear, smooth shapes, with the same parts as in the picture.', '')}      # what "clay" starts with in a new job: shapes, shading
 PART = 'Keep this grey picture exactly as it is, and paint {} in flat bright pure green{}. Everything else stays grey, with no green at all.'
 GREEN = 'Keep this grey photograph exactly as it is, and paint only the bare skin in flat bright pure green: the whole face with the forehead, cheeks, nose, chin and throat, and both hands with the wrists. The hair, collar, shirt, cuffs, all clothes, everything that is held or worn and everything else stay grey, with no green at all.'
 
@@ -184,7 +186,7 @@ def new(folder, picture, kind):
     with open(os.path.join(folder, n), 'wb') as a: a.write(b)
     j = dict(kind=kind, picture=n, seeds=[1, 2], subject='The ... is dark, closely hatched, with the folds in white lines. ...', background=['The whole wall behind', 'from the left edge of the picture to the right edge, and from the top edge down to the ...'], ground='')
     if kind == 'portrait': j.update(person=['The man', 'His'], skin='... skin')
-    json.dump(j, open(f, 'w', encoding='utf-8'), indent=1, ensure_ascii=False); print(f'now fill in {f}')
+    j['clay'] = dict(zip(('shapes', 'shading'), SHAPES[kind])); json.dump(j, open(f, 'w', encoding='utf-8'), indent=1, ensure_ascii=False); print(f'now fill in {f}')
 
 
 if __name__ == '__main__':

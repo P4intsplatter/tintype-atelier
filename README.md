@@ -16,6 +16,9 @@ It works on real old art too!
 
 The left picture is Lucas van Leyden's *The Poet Virgil in a Basket*, an engraving from 1525. The right one was made from it using the pipeline. One child was given a longer gown, and the seated woman's face, which the engraving hides, is invented. Even the woman's foot inside the slipper was replicated. It kind of looks like a photo of a 1920's Shakespeare production. [How this works](old-prints/README.md).
 
+## The other way round: a photograph as an engraving
+The same folder also goes backwards, from a photograph to a black-and-white line engraving. The trick is a step in between: the image model first repaints the photograph as a smooth **clay sculpture**, and the engraving is made from that. Without it, the result looks like a traced photograph, with every curl and reflection. With it, hair becomes a few thick locks and cloth gets broad folds, closer to what an engraver would have drawn. The clay is a picture, not a 3D model. The best parts of several engravings can then be merged, and the lines and ink roughened as if printed by hand. [How this works](old-prints/README.md#the-other-way-round-a-photograph-as-an-engraving).
+
 ## Two fun stress tests I ran
 ![An engraving of Isaac Newton under an apple tree and a tarot card of the Emperor, each beside the computer-made sepia photograph](docs/stress-tests.jpg)
 
@@ -61,7 +64,7 @@ If you take every suggestion without looking, expect faults: our own test run ca
 | `engraved-by-code/tools` | small helpers for comparing versions |
 | `engraved-by-code/deadwood-v2`, `galveston-v2` | the first two towns, drawn by their own scripts |
 | `antique-photo` | engraving to photograph: `game` has all forty-five at 800 x 300, `toned` has the five examples at full size (2048 x 768) |
-| `old-prints` | photographs from real old prints, with the 1525 example |
+| `old-prints` | photographs from real old prints, with the 1525 example; and engravings from photographs, by way of clay |
 
 ## Models used
 [Z-Image Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo), [FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) and [Qwen3 4B](https://huggingface.co/Qwen/Qwen3-4B) (all Apache 2.0), run by [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) (MIT). None of them is included here; `fetch.py` downloads them.

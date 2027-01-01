@@ -48,21 +48,21 @@ New jobs also have `"fit": "pieces"`: the pictures are moved and stretched to ma
 - Every stain and scratch has its own chance, so adding one at the end of a list leaves the rest of the picture as it was. For other damage everywhere, change `seed`.
 
 ## The other way round: a photograph as an engraving
-`engrave.py` turns a photograph made with this tool into a finely cut line engraving, pure black on white:
+`engrave.py` turns a photograph made with this tool into a finely cut line engraving, pure black on white.
+
+**Use the clay step for portraits and single objects.** Engraved directly, a photograph keeps every curl, crease and reflection, and the result looks like a traced photograph. So the image model first repaints it as a smooth, untextured clay sculpture, and the engraving is made from that. Hair becomes a few thick locks, cloth gets broad folds, and metal loses its reflections, closer to what an engraver would have drawn. It is called clay because it looks like clay: it is a picture made by the image model, not a 3D model.
+
 1. `python engrave.py new jobs/my-engraving jobs/my-print/photo.png portrait`, or `still-life` for objects without people.
 2. Fill in `jobs/my-engraving/engrave.json`. In `subject`, say how each thing is shaded: light or dark, which way its lines run, what stays bare paper. In `background`, say which part gets even ruled lines, and from where to where.
-3. `python engrave.py draw jobs/my-engraving`, then choose by eye in `engraved_look.png`.
-4. If the lines look too clean, `python engrave.py wear jobs/my-engraving 2` makes try 2 look cut and printed by hand: `worn_s2.png`, at double size. Without a number it does every try. It takes about half a minute each and needs no graphics card.
+3. `python engrave.py clay jobs/my-engraving` makes the clay picture. Look at `clay_look.png`: the same things should be in the same places.
+4. `python engrave.py draw jobs/my-engraving --clay` engraves the clay. Choose by eye in `engraved_clay_look.png`.
+5. `python engrave.py draw jobs/my-engraving` engraves the photograph itself, for comparison and as a source of parts: see `engraved_look.png`.
+6. If some things are better in one and some in the other, `python engrave.py merge jobs/my-engraving` puts them together (see below).
+7. `python engrave.py wear jobs/my-engraving merged` makes it look cut and printed by hand: `worn_merged.png`, at double size. Instead of `merged` you can name a try, such as `clay_s1` or `2`. It takes about half a minute each and needs no graphics card.
 
-On an 8 GB card a still life takes about a minute and a half per try, a portrait twice that and once more for its mask. The top of `engrave.py` explains every field.
+On an 8 GB card a still life takes about a minute and a half per try, a portrait twice that and once more for its mask. Each picture of clay, and each outline that `merge` has to find, takes about 40 seconds. The top of `engrave.py` explains every field.
 
-Optional, for a less photographic look (each picture of clay or mask takes about 40 seconds):
-```
-python engrave.py clay jobs/my-engraving
-python engrave.py draw jobs/my-engraving --clay
-python engrave.py merge jobs/my-engraving
-```
-`merge` needs to know what comes from where, in `engrave.json`:
+New jobs already have `clay` settings that suit their kind. Older jobs do without, or can get them by hand. `merge` needs to know what comes from where:
 ```json
 "clay": {"shapes": "The hair is a few large, thick, smooth locks.", "shading": "His hair and coat are dark."},
 "merge": {"base": "s1", "parts": [
@@ -73,7 +73,7 @@ python engrave.py merge jobs/my-engraving
 - **Skin:** lines that suit cloth and stone make a face look old. A portrait is therefore drawn twice, and the skin is taken from the drawing with fewer lines. The model finds the skin by itself; look at `flesh_mask.png`, and paint it right if it missed something. Say in `skin` what the skin is like in the photograph. Only one man with fair skin has been tried.
 - **Background:** without the sentence about ruled lines, bright parts of the backdrop come out as blank paper.
 - **Wear:** the lines wander, swell and break, the ink is a little uneven, and the paper is slightly warm. There are no stains or tears, because published engravings are usually cleaned up and only their lines stay rough. Each part has its own strength, 1 if not given: `"wear": {"lines": 1.5, "ink": 1, "paper": 0}` in `engrave.json` gives rougher lines on plain white.
-- **Too photographic?** An engraving from a photograph keeps every curl, crease and reflection. `clay` first turns the photograph into a smooth clay model, and `draw --clay` engraves that: hair becomes a few thick locks, cloth gets broad folds, metal loses its reflections. Clay has no light and dark materials, so say in `"clay": {"shading": "..."}` what is dark. In the tests the tree still came out pale, and a house appeared that was not there.
+- **Clay:** it has no light and dark materials, so say in `subject`, or in `"clay": {"shading": "..."}`, what is dark and what is light. Otherwise it is a guess: in one test dark hair came out pale and a stone ball black. In the tests the tree still came out pale, and a house appeared that was not there.
 - **Best of both:** `merge` takes things from one engraving and puts them into another, such as the man from the clay into the scene from the photograph. It cuts along the outline, which the model finds, and draws the thin strip round it again in the style of the background. Look at the `..._mask_...` pictures; white is what gets cut out, and you can paint them right by hand. Things that touch tend to be cut out together, as his hat was: name them in `without`, and they stay as they are in the base. Tried on one man and one samovar; grass and leaves will be harder. Put `wear` last, so that the ink and the lines match everywhere: `python engrave.py wear jobs/my-engraving merged`.
 - Make at least two tries. Small things can go wrong in one and not in the next, such as a third end on a tied rope.
 - Spots and scratches in the photograph are copied as ink, so start from `photo.png`, not `aged.png`.
