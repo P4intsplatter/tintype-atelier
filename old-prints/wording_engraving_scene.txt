@@ -1,0 +1,9 @@
+Redraw this exact picture as a finely cut 19th-century wood engraving from an illustrated book. Change only the drawing technique. Every person, building and object stays exactly where it is and at the same size, and nothing is added{empty}.
+Pure black ink on white paper, no grey wash, no colour. Hand-cut lines that vary slightly in thickness and are slightly uneven. All the lines are very thin hairlines, much finer than usual and set very close together, so that the tones look smooth from a distance. Curves and round outlines are a little uneven too, never a perfect circle.
+Every part stays as light or as dark as in the picture: what is grey in the picture is covered with lines, and only the brightest places are bare paper. {skin}
+{subject}
+{buildings} Walls in shade are an even middle-grey tint of fine, level ruled lines, packed close together over the whole wall, with the joints of the stones and bricks showing through.
+{ground}
+The people in front have the finest detail and the strongest darks. Everything farther away is drawn with thinner, paler lines.
+Shading is built from separate parallel lines that follow the surface, with thin white paper showing between the lines, hardly any crossed lines. Solid black only in the deepest shadows.
+The only marks are the ones in the picture, no signature. The drawing fills the picture to every edge.

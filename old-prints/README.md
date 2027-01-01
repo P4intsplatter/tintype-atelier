@@ -50,10 +50,10 @@ New jobs also have `"fit": "pieces"`: the pictures are moved and stretched to ma
 ## The other way round: a photograph as an engraving
 `engrave.py` turns a photograph made with this tool into a finely cut line engraving, pure black on white.
 
-**Use the clay step for portraits and single objects.** Engraved directly, a photograph keeps every curl, crease and reflection, and the result looks like a traced photograph. So the image model first repaints it as a smooth, untextured clay sculpture, and the engraving is made from that. Hair becomes a few thick locks, cloth gets broad folds, and metal loses its reflections, closer to what an engraver would have drawn. It is called clay because it looks like clay: it is a picture made by the image model, not a 3D model.
+**Use the clay step for portraits and single objects.** Engraved directly, a photograph keeps every curl, crease and reflection, and the result looks like a traced photograph. So the image model first repaints it as a smooth, untextured clay sculpture, and the engraving is made from that. Hair becomes a few thick locks, cloth gets broad folds, and metal loses its reflections, closer to what an engraver would have drawn. It is called clay because it looks like clay: it is a picture made by the image model, not a 3D model. For a busy `scene`, engrave the photograph as well and compare: in the test the clay gave calmer walls and cloth, but lost small things. A child's face half hidden behind a cloth disappeared, a dark beard became a pale lock of hair, and a carved date was gone.
 
-1. `python engrave.py new jobs/my-engraving jobs/my-print/photo.png portrait`, or `still-life` for objects without people.
-2. Fill in `jobs/my-engraving/engrave.json`. In `subject`, say how each thing is shaded: light or dark, which way its lines run, what stays bare paper. In `background`, say which part gets even ruled lines, and from where to where.
+1. `python engrave.py new jobs/my-engraving jobs/my-print/photo.png portrait`, `still-life` for objects without people, or `scene` for several people among buildings.
+2. Fill in `jobs/my-engraving/engrave.json`. In `subject`, say how each thing is shaded: light or dark, which way its lines run, what stays bare paper. In `background`, say which part gets even ruled lines, and from where to where; a scene has `buildings` instead.
 3. `python engrave.py clay jobs/my-engraving` makes the clay picture. Look at `clay_look.png`: the same things should be in the same places.
 4. `python engrave.py draw jobs/my-engraving --clay` engraves the clay. Choose by eye in `engraved_clay_look.png`.
 5. `python engrave.py draw jobs/my-engraving` engraves the photograph itself, for comparison and as a source of parts: see `engraved_look.png`.
@@ -61,6 +61,19 @@ New jobs also have `"fit": "pieces"`: the pictures are moved and stretched to ma
 7. `python engrave.py wear jobs/my-engraving merged` makes it look cut and printed by hand: `worn_merged.png`, at double size. Instead of `merged` you can name a try, such as `clay_s1` or `2`. It takes about half a minute each and needs no graphics card.
 
 On an 8 GB card a still life takes about a minute and a half per try, a portrait twice that and once more for its mask. Each picture of clay, and each outline that `merge` has to find, takes about 40 seconds. The top of `engrave.py` explains every field.
+
+A `scene` takes these fields:
+```json
+"subject": "The cloaks of the standing men are dark, closely hatched along the folds.",
+"buildings": "The stone wall behind the men is middle grey. The brick house is light grey.",
+"ground": "The sky is open white paper.",
+"walls": ["every stone wall and brick wall of the buildings", 1],
+"skin": "light skin"
+```
+- **`walls`:** the model leaves pale walls as blank paper, whatever the wording says and however dark the photograph is made. So it only marks where the walls are, and `walls.py` rules fine level lines there, following the light and dark of the photograph. The number is the strength, from 0 to 2. Leave `walls` out for none.
+- **`skin`:** small faces count too, and children. Look at `flesh_mask.png` every time: in the test it also took in parts of two caps and a sleeve. Paint such places black, delete the `engraved_s...` pictures and run `draw` again; that needs no graphics card.
+- Only walls get their tone back. Grey cloth can still come out too pale, such as caps and a gown in the test.
+- Small faces can still go wrong, such as a child's eyes. Compare the tries. Tried on one street scene of about twenty people.
 
 New jobs already have `clay` settings that suit their kind. Older jobs do without, or can get them by hand. `merge` needs to know what comes from where:
 ```json

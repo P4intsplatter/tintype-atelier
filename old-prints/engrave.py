@@ -1,5 +1,5 @@
 """engrave.py: the other way round: turns a photograph, such as one made with prints.py, into a finely cut line engraving.
-  python engrave.py new FOLDER PICTURE KIND   starts a job: copies the picture and writes engrave.json. KIND is portrait (a person with bare skin to be seen) or still-life
+  python engrave.py new FOLDER PICTURE KIND   starts a job: copies the picture and writes engrave.json. KIND is portrait (a person with bare skin to be seen), still-life, or scene (several people, buildings, a street)
   python engrave.py draw FOLDER               the engraving, once per seed: engraved_s1.png ..., and engraved_look.png with every try beside the photograph
   python engrave.py clay FOLDER               recommended: the photograph as a smooth, untextured clay model, once per seed: clay_s1.png ..., and clay_look.png
   python engrave.py draw FOLDER --clay        the engraving from the clay instead: engraved_clay_s1.png ..., and engraved_clay_look.png. Fewer, thicker locks of hair, broader folds, no reflections
@@ -8,9 +8,10 @@
 "clay", "draw" and the masks of "merge" skip what is already there; --redo makes it again (after a change in engrave.json, for instance; after new clay also for what follows from it). "wear" and the joining in "merge" are always made again.
 
 engrave.json, every text in whole sentences unless it says otherwise:
-  "kind", "picture", "seeds"     portrait or still-life; the photograph; which tries to make
+  "kind", "picture", "seeds"     portrait, still-life or scene; the photograph; which tries to make
   "subject"                      how each thing in front is shaded: light or dark, which way its lines run, what stays bare paper
   "background" [what, reach]     two halves of a sentence about the part that gets even ruled lines: ["The whole wall behind", "from the left edge of the picture to the right edge, and from the top edge down to the table"]
+                                 not used for a scene, which has "buildings" instead
   "ground"                       what the subject stands on, and anything else; may be empty
   "empty"                        what must stay empty, as half a sentence, such as "the empty sky stays empty, without clouds"; may be left out
   "wear" {...}                   for the command wear; everything in it can be left out. Strengths, 1 if not given, 0 for none, 2 for twice as much:
@@ -28,6 +29,10 @@ engrave.json, every text in whole sentences unless it says otherwise:
   for portraits also:
   "person" [who, whose]          ["The man", "His"]
   "skin"                         "fair, light skin", or whatever it is in the photograph
+  for a scene instead of "background" and "person":
+  "buildings"                    walls, columns, towers and what is behind the people: light or dark, which way the lines run
+  "walls" [what, strength]       may be left out: ["every stone and brick wall, the column and the arch", 1]. The model leaves pale walls blank whatever it is told, so level lines are ruled over them afterwards, as dark as in the photograph; 0.5 for half of that. walls_mask_s1.png shows where (white); paint it right by hand if needed and delete engraved_s1.png
+  "skin"                         as above, for everybody; leave it out if no face is big enough to matter, and the picture is drawn only once
 
 Portraits: lines that suit cloth and stone look like wrinkles on a face. So the picture is drawn twice, full_s1.png with lines everywhere and skin_s1.png with few on the skin, and only the skin is taken from the second.
 Where the skin is comes from flesh_mask.png, which the model makes from the photograph. If it is wrong, paint it right by hand (white is skin) and delete the engraved_s... pictures: "draw" then makes only those again. --redo keeps the mask too; delete it for a new one.
@@ -37,28 +42,37 @@ import prints as P      # first: it moves into the project's own Python
 import numpy as np
 from PIL import Image, ImageDraw, ImageOps
 from scipy import ndimage as ndi
-KINDS = {k: os.path.join(P.HERE, f'wording_engraving_{k}.txt') for k in ('portrait', 'still-life')}
+KINDS = {k: os.path.join(P.HERE, f'wording_engraving_{k}.txt') for k in ('portrait', 'still-life', 'scene')}
 LARGER = 1.5      # drawn this much larger than usual, for thinner lines: the most that was tried on an 8 GB card
 SKIN = dict(full='{1} whole face and both hands are engraved with fine, thin, pale parallel curved lines, wrapping round the forehead, cheeks, nose, jaw and fingers. White paper shows between all the lines, and only the brightest spots of the forehead, nose and cheek are left bare.',
             skin='{1} face and hands are modelled with fine, thin, widely spaced curved lines that follow the round of the cheek, brow, nose, chin and fingers: open white paper on the lit side, closer lines on the shaded side, under the brow and under the cheekbone.')
+CROWD = dict(full='The people have {0}. Every face and hand is engraved with fine, thin, pale parallel curved lines that wrap round the forehead, cheeks, nose, jaw and fingers. White paper shows between all the lines, and only the brightest spots are left bare.',
+             skin='The people have {0}. Every face and hand, of grown-ups and children alike, is modelled with fine, thin, widely spaced curved lines that follow its round: open white paper on the lit side, closer lines on the shaded side, under the brow and under the cheekbone. Both eyes of every face are clear and look the same way as in the picture. The cheeks of children are smooth.')      # SKIN for a scene
 CLAY = 'Turn this photograph into a plain 3D clay render: an untextured sculpted model of the same scene, everything made of the same smooth matte light grey clay, seen from the same place. {} Every surface is smooth and simplified, without grain, pattern, colour, print, gloss or reflections. Soft light from the upper left, soft shadows, plain light grey background.'
 SHAPES = {'portrait': ('The hair is sculpted as a few large, thick, smooth locks. The clothes are smooth cloth with a few broad folds. The face and hands are softly and simply modelled.', 'The hair is in a few thick smooth locks, each shaded with long lines that run along the lock.'),
-          'still-life': ('Every thing is sculpted in simple, clear, smooth shapes, with the same parts as in the picture.', '')}      # what "clay" starts with in a new job: shapes, shading
+          'still-life': ('Every thing is sculpted in simple, clear, smooth shapes, with the same parts as in the picture.', ''),
+          'scene': ('The clothes are smooth cloth with a few broad folds. The hair is sculpted as a few thick, smooth locks. The faces and hands are softly and simply modelled.', '')}      # what "clay" starts with in a new job: shapes, shading
 PART = 'Keep this grey picture exactly as it is, and paint {} in flat bright pure green{}. Everything else stays grey, with no green at all.'
 GREEN = 'Keep this grey photograph exactly as it is, and paint only the bare skin in flat bright pure green: the whole face with the forehead, cheeks, nose, chin and throat, and both hands with the wrists. The hair, collar, shirt, cuffs, all clothes, everything that is held or worn and everything else stay grey, with no green at all.'
+
+GREENS = 'Keep this grey photograph exactly as it is, and paint only the bare skin of every person in flat bright pure green, the people in front and the people behind, grown-ups and children alike: every face with its ears and neck, every hand. Hair, beards, hats, hoods, all clothes, sleeves, skirts, legs, feet, walls, stones, everything that is held or worn and everything else stay grey, with no green at all.'      # GREEN for a scene
 
 
 class Job:
     def __init__(s, folder):
         s.dir = os.path.abspath(folder); f = s.p('engrave.json')
         if not os.path.exists(f): sys.exit(f'no engrave.json in {s.dir}; start with: engrave.py new FOLDER PICTURE KIND')
-        s.j = json.load(open(f, encoding='utf-8-sig')); need = ['kind', 'picture', 'seeds', 'subject', 'background'] + ['person', 'skin'] * (s.j.get('kind') == 'portrait')
+        s.j = json.load(open(f, encoding='utf-8-sig')); scene = s.j.get('kind') == 'scene'; need = ['kind', 'picture', 'seeds', 'subject', 'buildings' if scene else 'background'] + ['person', 'skin'] * (s.j.get('kind') == 'portrait')
         if s.j.get('kind') not in KINDS: sys.exit(f'engrave.json: unknown "kind" {s.j.get("kind")!r}; there is: ' + ', '.join(KINDS))
         for k in need:
             if not s.j.get(k): sys.exit(f'engrave.json: "{k}" is missing or empty')
             if '...' in json.dumps(s.j[k]): sys.exit(f'engrave.json: fill in "{k}" first')
+        if '...' in str(s.j.get('skin', '')): sys.exit('engrave.json: fill in "skin" first, or take it out')
+        s.skin = s.j['kind'] == 'portrait' or scene and bool(s.j.get('skin'))      # drawn a second time for the skin
         for k in ('background', 'person'):
             if k in need and not (isinstance(s.j[k], list) and len(s.j[k]) == 2): sys.exit(f'engrave.json: "{k}" must be a list of two texts')
+        w = s.j.get('walls')
+        if scene and w and not (isinstance(w, list) and len(w) == 2 and isinstance(w[0], str) and w[0] and type(w[1]) in (int, float) and 0 <= w[1] <= 2): sys.exit('engrave.json: "walls" must be a text and a strength from 0 to 2')
         w = s.j.get('wear', {})
         if not isinstance(w, dict) or set(w) - {'lines', 'ink', 'paper', 'seed'}: sys.exit('engrave.json: "wear" can only hold "lines", "ink", "paper" and "seed"')
         if not all(type(v) in (int, float) and 0 <= v <= 3 for k, v in w.items() if k != 'seed'): sys.exit('engrave.json: the strengths in "wear" are numbers from 0 to 3')
@@ -78,8 +92,8 @@ class Job:
         return Image.open(f).convert('L') if clay else s.photo
 
     def words(s, way, clay=False):
-        j = s.j; skin = f'{j["person"][0]} has {j["skin"].rstrip(".")}. ' + SKIN[way].format(*j['person']) if j['kind'] == 'portrait' else ''
-        t = open(KINDS[j['kind']], encoding='utf-8').read().format(empty=': ' + j['empty'].rstrip('.') if j.get('empty') else '', skin=skin, subject=(s.clay['shading'] + ' ' if clay else '') + j['subject'], what=j['background'][0], reach=j['background'][1].rstrip('.'), ground=j.get('ground', ''))
+        j = s.j; skin = f'{j["person"][0]} has {j["skin"].rstrip(".")}. ' + SKIN[way].format(*j['person']) if j['kind'] == 'portrait' else CROWD[way].format(j['skin'].rstrip('.')) if s.skin else ''
+        t = open(KINDS[j['kind']], encoding='utf-8').read().format(empty=': ' + j['empty'].rstrip('.') if j.get('empty') else '', skin=skin, subject=(s.clay['shading'] + ' ' if clay else '') + j['subject'], what=j.get('background', [''])[0], reach=j.get('background', [''])[-1].rstrip('.'), buildings=j.get('buildings', ''), ground=j.get('ground', ''))
         return ' '.join(t.split())
 
 
@@ -98,8 +112,8 @@ def model(J, name, size, seeds, text, picture=None):
 def flesh(J):
     """flesh_mask.png: the model paints the skin green in a grey picture, where nothing else can be green"""
     if os.path.exists(J.p('flesh_mask.png')): return
-    model(J, 'flesh', J.small, [1], GREEN); a = np.asarray(Image.open(J.p('flesh_s1.png')).convert('RGB'), float); m = (a[..., 1] - a[..., 0] > 120) & (a[..., 1] > 190)      # the second test leaves out hair, which takes on a little green
-    at, n = ndi.label(ndi.binary_opening(m)); v = ndi.sum(at > 0, at, range(1, n + 1)); big = [i + 1 for i in range(n) if v[i] > max(600, .1 * max(v))]      # without crumbs; a shine on the hair that touches the forehead stays, and does no harm that shows
+    scene = J.j['kind'] == 'scene'; model(J, 'flesh', J.small, [1], GREENS if scene else GREEN); a = np.asarray(Image.open(J.p('flesh_s1.png')).convert('RGB'), float); m = (a[..., 1] - a[..., 0] > 120) & (a[..., 1] > 190)      # the second test leaves out hair, which takes on a little green
+    at, n = ndi.label(ndi.binary_opening(m)); v = ndi.sum(at > 0, at, range(1, n + 1)); big = [i + 1 for i in range(n) if v[i] > (250 if scene else max(600, .1 * max(v)))]      # without crumbs; a shine on the hair that touches the forehead stays, and does no harm that shows. In a scene small faces count too
     m = ndi.binary_fill_holes(ndi.binary_closing(np.isin(at, big), iterations=5))
     if not big: sys.exit('no skin was found in the photograph. Paint flesh_mask.png yourself (white is skin), or use the kind still-life')
     Image.fromarray((m * 255).astype('uint8')).save(J.p('flesh_mask.png')); print(f'flesh_mask.png: {len(big)} parts, {m.mean():.1%} of the picture; look at it', flush=True)
@@ -111,6 +125,17 @@ def clean(a):
     a = np.clip((a / np.maximum(paper, 165) - .05) / .92, 0, 1) ** 1.25 * 255; return Image.fromarray(a[9:-21, 9:-9].astype('uint8'))
 
 
+def walls(J, im, t, redo):
+    """the cleaned engraving with level lines on the walls. The model finds them in this very engraving, because outlines move a little whenever it draws"""
+    import cutmerge, walls as R; what, strength = J.j['walls']; f = J.p(f'walls_mask{t}.png')
+    if redo or not os.path.exists(f):
+        n = f'walls{t}_green'; model(J, n, J.small, [1], PART.format(what.strip().rstrip('.'), ''), im); g = Image.open(J.p(n + '_s1.png')); m, k = cutmerge.solid(g)
+        if not k: sys.exit(f'{os.path.basename(f)}: no walls were found. Say it more plainly in "walls", or paint it yourself (white is wall)')
+        Image.fromarray((cutmerge.settle(m, g, im) * 255).astype('uint8')).save(f); print(f'{os.path.basename(f)}: look at it', flush=True)
+    m = np.asarray(Image.open(f).convert('L').resize(im.size, Image.LANCZOS)) > 127; W, H = J.size
+    return R.rule(im, J.photo.resize(J.size, Image.LANCZOS).crop((9, 9, W - 9, H - 21)), m, strength)      # the same rim as in clean
+
+
 def sculpt(J, redo):
     todo = [s for s in sorted(set(J.clay['seeds'])) if redo or not os.path.exists(J.p(f'clay_s{s}.png'))]
     if todo: model(J, 'clay', J.small, todo, ' '.join(CLAY.format(J.clay['shapes']).split()))
@@ -119,7 +144,7 @@ def sculpt(J, redo):
 
 
 def draw(J, redo, clay=False):
-    c = '_clay' * clay; source = J.source(clay); there = lambda n, s: os.path.exists(J.p(f'{n}{c}_s{s}.png')); ways = ['full', 'skin'] if J.j['kind'] == 'portrait' else ['full']; fresh = set()
+    c = '_clay' * clay; source = J.source(clay); there = lambda n, s: os.path.exists(J.p(f'{n}{c}_s{s}.png')); ways = ['full', 'skin'] if J.skin else ['full']; fresh = set()
     if 'skin' in ways: flesh(J)
     for n in ways:
         todo = [s for s in sorted(set(J.j['seeds'])) if redo or not there(n, s)]; fresh |= set(todo)
@@ -130,7 +155,9 @@ def draw(J, redo, clay=False):
         if 'skin' in ways:
             m = Image.open(J.p('flesh_mask.png')).convert('L').resize(a.shape[::-1], Image.LANCZOS); m = np.clip(ndi.gaussian_filter(np.asarray(m, float) / 255, 2), 0, 1)
             a = np.asarray(Image.open(J.p(f'skin{c}_s{s}.png')).convert('L'), float) * m + a * (1 - m)
-        clean(a).save(J.p(f'engraved{c}_s{s}.png')); print(J.p(f'engraved{c}_s{s}.png'))
+        im = clean(a)
+        if J.j['kind'] == 'scene' and J.j.get('walls'): im.save(J.p(f'unruled{c}_s{s}.png')); im = walls(J, im, f'{c}_s{s}', s in fresh)
+        im.save(J.p(f'engraved{c}_s{s}.png')); print(J.p(f'engraved{c}_s{s}.png'))
     look(J, f'engraved{c}_look.png', [('the photograph', J.photo)] + [('the clay', source)] * clay + [(f'engraved{c}_s{s}', Image.open(J.p(f'engraved{c}_s{s}.png'))) for s in J.j['seeds']])
 
 
@@ -186,6 +213,7 @@ def new(folder, picture, kind):
     with open(os.path.join(folder, n), 'wb') as a: a.write(b)
     j = dict(kind=kind, picture=n, seeds=[1, 2], subject='The ... is dark, closely hatched, with the folds in white lines. ...', background=['The whole wall behind', 'from the left edge of the picture to the right edge, and from the top edge down to the ...'], ground='')
     if kind == 'portrait': j.update(person=['The man', 'His'], skin='... skin')
+    if kind == 'scene': del j['background']; j.update(subject='The people in front ... The people far away ...', buildings='The wall behind ...', skin='... skin')
     j['clay'] = dict(zip(('shapes', 'shading'), SHAPES[kind])); json.dump(j, open(f, 'w', encoding='utf-8'), indent=1, ensure_ascii=False); print(f'now fill in {f}')
 
 
