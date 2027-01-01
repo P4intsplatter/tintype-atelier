@@ -47,6 +47,23 @@ New jobs also have `"fit": "pieces"`: the pictures are moved and stretched to ma
 - `stains` and `scratches` are either a number or a list of places. `"stains": 0` leaves them out.
 - Every stain and scratch has its own chance, so adding one at the end of a list leaves the rest of the picture as it was. For other damage everywhere, change `seed`.
 
+## The other way round: a photograph as an engraving
+`engrave.py` turns a photograph made with this tool into a finely cut line engraving, pure black on white:
+1. `python engrave.py new jobs/my-engraving jobs/my-print/photo.png portrait`, or `still-life` for objects without people.
+2. Fill in `jobs/my-engraving/engrave.json`. In `subject`, say how each thing is shaded: light or dark, which way its lines run, what stays bare paper. In `background`, say which part gets even ruled lines, and from where to where.
+3. `python engrave.py draw jobs/my-engraving`, then choose by eye in `engraved_look.png`.
+4. If the lines look too clean, `python engrave.py wear jobs/my-engraving 2` makes try 2 look cut and printed by hand: `worn_s2.png`, at double size. Without a number it does every try. It takes about half a minute each and needs no graphics card.
+
+On an 8 GB card a still life takes about a minute and a half per try, a portrait twice that and once more for its mask. The top of `engrave.py` explains every field.
+
+- **Skin:** lines that suit cloth and stone make a face look old. A portrait is therefore drawn twice, and the skin is taken from the drawing with fewer lines. The model finds the skin by itself; look at `flesh_mask.png`, and paint it right if it missed something. Say in `skin` what the skin is like in the photograph. Only one man with fair skin has been tried.
+- **Background:** without the sentence about ruled lines, bright parts of the backdrop come out as blank paper.
+- **Wear:** the lines wander, swell and break, the ink is a little uneven, and the paper is slightly warm. There are no stains or tears, because published engravings are usually cleaned up and only their lines stay rough. Each part has its own strength, 1 if not given: `"wear": {"lines": 1.5, "ink": 1, "paper": 0}` in `engrave.json` gives rougher lines on plain white.
+- Make at least two tries. Small things can go wrong in one and not in the next, such as a third end on a tied rope.
+- Spots and scratches in the photograph are copied as ink, so start from `photo.png`, not `aged.png`.
+- It draws what the photograph shows, not the print the photograph came from. Details lost on the way there stay lost.
+- Name only what is in the picture, as with photographs: anything else you name may be added.
+
 ## Learned from the example
 - Count the people after every step. The whole-picture tries lost the child on the lap and turned a child round to face us.
 - A small thing named in `scene` grows: the basket came out several times too big. Leave it out there, and give it a piece of its own.

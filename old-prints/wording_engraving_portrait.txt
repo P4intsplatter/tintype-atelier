@@ -1,0 +1,7 @@
+Redraw this exact picture as a finely cut 19th-century wood engraving from an illustrated book. Change only the drawing technique. Every shape stays exactly where it is and nothing is added{empty}.
+Pure black ink on white paper, no grey wash, no colour. Hand-cut lines that vary slightly in thickness and are slightly uneven. All the lines are very thin hairlines, much finer than usual and set very close together, so that the tones look smooth from a distance. Curves and round outlines are a little uneven too, never a perfect circle.
+The background is one flat ruled grey. Everything in front of it stays as light or as dark as in the picture. {skin}
+{subject}
+{what} is a flat middle-grey tint of dense, fine, straight, level ruled lines, packed close together at the same small spacing everywhere {reach}. The tint is equally dark all over, like a sheet of machine-ruled paper behind the subject. {ground}
+Shading is built from separate parallel lines that follow the surface, with thin white paper showing between the lines, hardly any crossed lines. Solid black only in the deepest shadows.
+Nothing is written anywhere, no signature. The drawing fills the picture to every edge.
