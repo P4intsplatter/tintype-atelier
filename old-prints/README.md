@@ -73,7 +73,25 @@ A `scene` takes these fields:
 - **`walls`:** the model leaves pale walls as blank paper, whatever the wording says and however dark the photograph is made. So it only marks where the walls are, and `walls.py` rules fine level lines there, following the light and dark of the photograph. The number is the strength, from 0 to 2. Leave `walls` out for none.
 - **`skin`:** small faces count too, and children. Look at `flesh_mask.png` every time: in the test it also took in parts of two caps and a sleeve. Paint such places black, delete the `engraved_s...` pictures and run `draw` again; that needs no graphics card.
 - Only walls get their tone back. Grey cloth can still come out too pale, such as caps and a gown in the test.
-- Small faces can still go wrong, such as a child's eyes. Compare the tries. Tried on one street scene of about twenty people.
+- Small faces can still go wrong, such as a child's eyes. Compare the tries, then redraw the bad ones with `faces` (see below). Tried on one street scene of about twenty people.
+
+### Small faces
+In a whole scene a small face gets only some fifty pixels, too few for eyes and a mouth made of lines. `faces` cuts each one out of the photograph, engraves it several times larger, and sets only the head back:
+1. `python engrave.py faces jobs/my-engraving` draws `faces_grid.png`, the photograph with coordinates.
+2. List the bad faces in `engrave.json`. `at` is the middle of the head and its height, hair or hat included:
+```json
+"faces": [
+  {"name": "child", "at": [213, 711, 68], "who": "a young child with curly hair", "looks": "The child looks up to the right."}
+]
+```
+3. `python engrave.py faces jobs/my-engraving merged`, or a try such as `s1`, gives `engraved_merged_faces.png`. Look at `faces_look.png`: the photograph, the new drawings, the engraving before and after. `"use": 2` takes the second drawing.
+4. `python engrave.py wear jobs/my-engraving merged_faces`.
+
+- It takes about a minute for a small face and up to two for a large one. The drawings are kept, so choosing another or using them in another try is quicker.
+- A head is only set in if its outline matches the old one by at least 70%; otherwise the engraving stays as it was there. Look at the two `..._head...` pictures it names and paint the wrong one right (white is the head).
+- After changing `at`, `who`, `looks` or `part`, or after a new engraving, add `--redo`. It makes every listed face again and also replaces outlines painted by hand, so keep copies of those.
+- Two heads that touch have no outline between them. List them as one face, and name everything that belongs to both in `part`. In the test that still needed some painting by hand.
+- The smaller the face, the more of it is invented: a man's head 46 pixels high got features that the photograph only hints at.
 
 New jobs already have `clay` settings that suit their kind. Older jobs do without, or can get them by hand. `merge` needs to know what comes from where:
 ```json
