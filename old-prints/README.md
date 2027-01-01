@@ -56,9 +56,25 @@ New jobs also have `"fit": "pieces"`: the pictures are moved and stretched to ma
 
 On an 8 GB card a still life takes about a minute and a half per try, a portrait twice that and once more for its mask. The top of `engrave.py` explains every field.
 
+Optional, for a less photographic look (each picture of clay or mask takes about 40 seconds):
+```
+python engrave.py clay jobs/my-engraving
+python engrave.py draw jobs/my-engraving --clay
+python engrave.py merge jobs/my-engraving
+```
+`merge` needs to know what comes from where, in `engrave.json`:
+```json
+"clay": {"shapes": "The hair is a few large, thick, smooth locks.", "shading": "His hair and coat are dark."},
+"merge": {"base": "s1", "parts": [
+  {"name": "man", "from": "clay_s1", "what": "the whole seated man: his hair, face, hands, clothes and shoes", "without": "the hat beside him on the bench"}
+]}
+```
+
 - **Skin:** lines that suit cloth and stone make a face look old. A portrait is therefore drawn twice, and the skin is taken from the drawing with fewer lines. The model finds the skin by itself; look at `flesh_mask.png`, and paint it right if it missed something. Say in `skin` what the skin is like in the photograph. Only one man with fair skin has been tried.
 - **Background:** without the sentence about ruled lines, bright parts of the backdrop come out as blank paper.
 - **Wear:** the lines wander, swell and break, the ink is a little uneven, and the paper is slightly warm. There are no stains or tears, because published engravings are usually cleaned up and only their lines stay rough. Each part has its own strength, 1 if not given: `"wear": {"lines": 1.5, "ink": 1, "paper": 0}` in `engrave.json` gives rougher lines on plain white.
+- **Too photographic?** An engraving from a photograph keeps every curl, crease and reflection. `clay` first turns the photograph into a smooth clay model, and `draw --clay` engraves that: hair becomes a few thick locks, cloth gets broad folds, metal loses its reflections. Clay has no light and dark materials, so say in `"clay": {"shading": "..."}` what is dark. In the tests the tree still came out pale, and a house appeared that was not there.
+- **Best of both:** `merge` takes things from one engraving and puts them into another, such as the man from the clay into the scene from the photograph. It cuts along the outline, which the model finds, and draws the thin strip round it again in the style of the background. Look at the `..._mask_...` pictures; white is what gets cut out, and you can paint them right by hand. Things that touch tend to be cut out together, as his hat was: name them in `without`, and they stay as they are in the base. Tried on one man and one samovar; grass and leaves will be harder. Put `wear` last, so that the ink and the lines match everywhere: `python engrave.py wear jobs/my-engraving merged`.
 - Make at least two tries. Small things can go wrong in one and not in the next, such as a third end on a tied rope.
 - Spots and scratches in the photograph are copied as ink, so start from `photo.png`, not `aged.png`.
 - It draws what the photograph shows, not the print the photograph came from. Details lost on the way there stay lost.

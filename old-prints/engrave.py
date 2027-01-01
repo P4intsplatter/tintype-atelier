@@ -1,8 +1,11 @@
 """engrave.py: the other way round: turns a photograph, such as one made with prints.py, into a finely cut line engraving.
   python engrave.py new FOLDER PICTURE KIND   starts a job: copies the picture and writes engrave.json. KIND is portrait (a person with bare skin to be seen) or still-life
   python engrave.py draw FOLDER               the engraving, once per seed: engraved_s1.png ..., and engraved_look.png with every try beside the photograph
-  python engrave.py wear FOLDER [SEED ...]    the engraving as if cut and printed by hand, at double size: worn_s1.png ..., and worn_look.png with each one before and after. Without a SEED: every try. Needs no graphics card
-"draw" skips what is already there; --redo makes it again (after a change in engrave.json, for instance). "wear" always makes it again.
+  python engrave.py clay FOLDER               optional: the photograph as a smooth, untextured clay model, once per seed: clay_s1.png ..., and clay_look.png
+  python engrave.py draw FOLDER --clay        the engraving from the clay instead: engraved_clay_s1.png ..., and engraved_clay_look.png. Fewer, thicker locks of hair, broader folds, no reflections
+  python engrave.py merge FOLDER              optional: one engraving with parts from others, such as the man from the clay and everything else from the photograph: engraved_merged.png, and merged_look.png
+  python engrave.py wear FOLDER [TRY ...]     the engraving as if cut and printed by hand, at double size: worn_s1.png ..., and worn_look.png with each one before and after. TRY is a seed, clay_s1 or merged; without one: every try from the photograph. Needs no graphics card
+"clay", "draw" and the masks of "merge" skip what is already there; --redo makes it again (after a change in engrave.json, for instance; after new clay also for what follows from it). "wear" and the joining in "merge" are always made again.
 
 engrave.json, every text in whole sentences unless it says otherwise:
   "kind", "picture", "seeds"     portrait or still-life; the photograph; which tries to make
@@ -15,13 +18,21 @@ engrave.json, every text in whole sentences unless it says otherwise:
       "ink"                      uneven ink, and tiny unprinted specks in the darks
       "paper"                    the warm, slightly uneven paper; 0 for plain white
       "seed"                     a whole number: other flaws, equally strong
+  "clay" {...}                   for clay and draw --clay; everything in it can be left out:
+      "shapes"                   how things are sculpted, such as "The hair is a few large, thick, smooth locks."
+      "shading"                  put before "subject" for draw --clay. Clay is grey all over, so say here what is dark and what is light
+      "seeds", "use"             which clay tries to make, [1] if not given; the one to engrave, 1 if not given
+  "merge" {...}                  for merge:
+      "base"                     the try that gives everything else, such as "s1"
+      "parts" [{...}, ...]       put in one after another, each with "name" (one word), "from" (a try, such as "clay_s1") and "what": the thing, a colon, and all that belongs to it ("the whole seated man: his hair, face, hands, clothes and shoes"). "without" can name what touches it and must stay as it is in the base ("the hat beside him on the bench")
   for portraits also:
   "person" [who, whose]          ["The man", "His"]
   "skin"                         "fair, light skin", or whatever it is in the photograph
 
 Portraits: lines that suit cloth and stone look like wrinkles on a face. So the picture is drawn twice, full_s1.png with lines everywhere and skin_s1.png with few on the skin, and only the skin is taken from the second.
-Where the skin is comes from flesh_mask.png, which the model makes from the photograph. If it is wrong, paint it right by hand (white is skin) and delete the engraved_s... pictures: "draw" then makes only those again. --redo keeps the mask too; delete it for a new one."""
-import json, os, sys
+Where the skin is comes from flesh_mask.png, which the model makes from the photograph. If it is wrong, paint it right by hand (white is skin) and delete the engraved_s... pictures: "draw" then makes only those again. --redo keeps the mask too; delete it for a new one.
+The parts of "merge" are found the same way, in each engraving: NAME_mask_s1.png, NAME_mask_clay_s1.png, and NAME_without_mask_... for what stays out. They can be painted right by hand too; then run "merge" again, without --redo. After a change of "what" or "without", or new engravings, use --redo."""
+import json, os, re, sys
 import prints as P      # first: it moves into the project's own Python
 import numpy as np
 from PIL import Image, ImageDraw, ImageOps
@@ -30,6 +41,8 @@ KINDS = {k: os.path.join(P.HERE, f'wording_engraving_{k}.txt') for k in ('portra
 LARGER = 1.5      # drawn this much larger than usual, for thinner lines: the most that was tried on an 8 GB card
 SKIN = dict(full='{1} whole face and both hands are engraved with fine, thin, pale parallel curved lines, wrapping round the forehead, cheeks, nose, jaw and fingers. White paper shows between all the lines, and only the brightest spots of the forehead, nose and cheek are left bare.',
             skin='{1} face and hands are modelled with fine, thin, widely spaced curved lines that follow the round of the cheek, brow, nose, chin and fingers: open white paper on the lit side, closer lines on the shaded side, under the brow and under the cheekbone.')
+CLAY = 'Turn this photograph into a plain 3D clay render: an untextured sculpted model of the same scene, everything made of the same smooth matte light grey clay, seen from the same place. {} Every surface is smooth and simplified, without grain, pattern, colour, print, gloss or reflections. Soft light from the upper left, soft shadows, plain light grey background.'
+PART = 'Keep this grey picture exactly as it is, and paint {} in flat bright pure green{}. Everything else stays grey, with no green at all.'
 GREEN = 'Keep this grey photograph exactly as it is, and paint only the bare skin in flat bright pure green: the whole face with the forehead, cheeks, nose, chin and throat, and both hands with the wrists. The hair, collar, shirt, cuffs, all clothes, everything that is held or worn and everything else stay grey, with no green at all.'
 
 
@@ -48,19 +61,29 @@ class Job:
         if not isinstance(w, dict) or set(w) - {'lines', 'ink', 'paper', 'seed'}: sys.exit('engrave.json: "wear" can only hold "lines", "ink", "paper" and "seed"')
         if not all(type(v) in (int, float) and 0 <= v <= 3 for k, v in w.items() if k != 'seed'): sys.exit('engrave.json: the strengths in "wear" are numbers from 0 to 3')
         if type(w.get('seed', 0)) is not int or w.get('seed', 0) < 0: sys.exit('engrave.json: "seed" in "wear" must be a whole number, 0 or more')
+        c = s.j.get('clay', {}); whole = lambda v: type(v) is int and v >= 0
+        if not isinstance(c, dict) or set(c) - {'shapes', 'shading', 'seeds', 'use'}: sys.exit('engrave.json: "clay" can only hold "shapes", "shading", "seeds" and "use"')
+        s.clay = dict(dict(shapes='', shading='', seeds=[1], use=1), **c)
+        if not (isinstance(s.clay['seeds'], list) and s.clay['seeds'] and all(map(whole, s.clay['seeds'])) and whole(s.clay['use'])): sys.exit('engrave.json: "seeds" in "clay" must be a list of whole numbers, and "use" one of them')
         s.photo = ImageOps.exif_transpose(Image.open(s.p(s.j['picture']))).convert('L'); s.small = P.fitting(*s.photo.size); s.size = tuple(round(v * LARGER / 32) * 32 for v in s.small)
 
     def p(s, *n): return os.path.join(s.dir, *n)
 
-    def words(s, way):
+    def source(s, clay):
+        """the picture to engrave from"""
+        f = s.p(f'clay_s{s.clay["use"]}.png')
+        if clay and not os.path.exists(f): sys.exit(f'{os.path.basename(f)} is not there yet; run clay')
+        return Image.open(f).convert('L') if clay else s.photo
+
+    def words(s, way, clay=False):
         j = s.j; skin = f'{j["person"][0]} has {j["skin"].rstrip(".")}. ' + SKIN[way].format(*j['person']) if j['kind'] == 'portrait' else ''
-        t = open(KINDS[j['kind']], encoding='utf-8').read().format(empty=': ' + j['empty'].rstrip('.') if j.get('empty') else '', skin=skin, subject=j['subject'], what=j['background'][0], reach=j['background'][1].rstrip('.'), ground=j.get('ground', ''))
+        t = open(KINDS[j['kind']], encoding='utf-8').read().format(empty=': ' + j['empty'].rstrip('.') if j.get('empty') else '', skin=skin, subject=(s.clay['shading'] + ' ' if clay else '') + j['subject'], what=j['background'][0], reach=j['background'][1].rstrip('.'), ground=j.get('ground', ''))
         return ' '.join(t.split())
 
 
-def model(J, name, size, seeds, text):
-    """one picture for each seed, from the photograph in the same size"""
-    ref = J.p(f'photo_{size[0]}x{size[1]}.png'); J.photo.resize(size, Image.LANCZOS).save(ref); open(J.p(f'{name}_words.txt'), 'w', encoding='utf-8').write(text); todo = list(seeds)
+def model(J, name, size, seeds, text, picture=None):
+    """one picture for each seed, from the photograph, or another picture, in the same size"""
+    ref = J.p(f'photo_{size[0]}x{size[1]}.png'); (picture or J.photo).resize(size, Image.LANCZOS).save(ref); open(J.p(f'{name}_words.txt'), 'w', encoding='utf-8').write(text); todo = list(seeds)
     while todo:
         c = next((k for k in range(1, len(todo)) if todo[k] != todo[0] + k), len(todo)); P.A.take()      # seeds that follow each other share one start of the model
         try: r = P.A.reink.draw(J.p(name), *size, todo[0], c, text, [ref])[1]
@@ -86,20 +109,57 @@ def clean(a):
     a = np.clip((a / np.maximum(paper, 165) - .05) / .92, 0, 1) ** 1.25 * 255; return Image.fromarray(a[9:-21, 9:-9].astype('uint8'))
 
 
-def draw(J, redo):
-    there = lambda n, s: os.path.exists(J.p(f'{n}_s{s}.png')); ways = ['full', 'skin'] if J.j['kind'] == 'portrait' else ['full']; fresh = set()
+def sculpt(J, redo):
+    todo = [s for s in sorted(set(J.clay['seeds'])) if redo or not os.path.exists(J.p(f'clay_s{s}.png'))]
+    if todo: model(J, 'clay', J.small, todo, ' '.join(CLAY.format(J.clay['shapes']).split()))
+    else: print('clay: nothing to do')
+    look(J, 'clay_look.png', [('the photograph', J.photo)] + [(f'clay_s{s}', Image.open(J.p(f'clay_s{s}.png'))) for s in J.clay['seeds']])
+
+
+def draw(J, redo, clay=False):
+    c = '_clay' * clay; source = J.source(clay); there = lambda n, s: os.path.exists(J.p(f'{n}{c}_s{s}.png')); ways = ['full', 'skin'] if J.j['kind'] == 'portrait' else ['full']; fresh = set()
     if 'skin' in ways: flesh(J)
     for n in ways:
         todo = [s for s in sorted(set(J.j['seeds'])) if redo or not there(n, s)]; fresh |= set(todo)
-        if todo: model(J, n, J.size, todo, J.words(n))
+        if todo: model(J, n + c, J.size, todo, J.words(n, clay), source)
     for s in J.j['seeds']:
-        if there('engraved', s) and s not in fresh: print(f'engraved_s{s}.png nothing to do'); continue
-        a = np.asarray(Image.open(J.p(f'full_s{s}.png')).convert('L'), float)
+        if there('engraved', s) and s not in fresh: print(f'engraved{c}_s{s}.png nothing to do'); continue
+        a = np.asarray(Image.open(J.p(f'full{c}_s{s}.png')).convert('L'), float)
         if 'skin' in ways:
             m = Image.open(J.p('flesh_mask.png')).convert('L').resize(a.shape[::-1], Image.LANCZOS); m = np.clip(ndi.gaussian_filter(np.asarray(m, float) / 255, 2), 0, 1)
-            a = np.asarray(Image.open(J.p(f'skin_s{s}.png')).convert('L'), float) * m + a * (1 - m)
-        clean(a).save(J.p(f'engraved_s{s}.png')); print(J.p(f'engraved_s{s}.png'))
-    look(J, 'engraved_look.png', [('the photograph', J.photo)] + [(f'engraved_s{s}', Image.open(J.p(f'engraved_s{s}.png'))) for s in J.j['seeds']])
+            a = np.asarray(Image.open(J.p(f'skin{c}_s{s}.png')).convert('L'), float) * m + a * (1 - m)
+        clean(a).save(J.p(f'engraved{c}_s{s}.png')); print(J.p(f'engraved{c}_s{s}.png'))
+    look(J, f'engraved{c}_look.png', [('the photograph', J.photo)] + [('the clay', source)] * clay + [(f'engraved{c}_s{s}', Image.open(J.p(f'engraved{c}_s{s}.png'))) for s in J.j['seeds']])
+
+
+def drawing(J, t):
+    f = f'engraved_{t}.png'
+    if not os.path.exists(J.p(f)): sys.exit(f'{f} is not there yet; run ' + ('merge' if t == 'merged' else 'draw --clay' if 'clay' in t else 'draw'))
+    return Image.open(J.p(f)).convert('L')
+
+
+def merge(J, redo):
+    import cutmerge; M = J.j.get('merge'); ok = lambda t: isinstance(t, str) and re.fullmatch(r'(clay_)?s\d+', t)
+    if not (isinstance(M, dict) and not set(M) - {'base', 'parts'} and ok(M.get('base')) and isinstance(M.get('parts'), list) and M['parts']): sys.exit('engrave.json: "merge" needs "base", such as "s1", and a list of "parts"')
+    for q in M['parts']:
+        if not (isinstance(q, dict) and not set(q) - {'name', 'what', 'without', 'from'} and ok(q.get('from')) and all(isinstance(q.get(k, ''), str) for k in ('name', 'what', 'without')) and re.fullmatch(r'\w+', q.get('name', '')) and q.get('what')): sys.exit('engrave.json: every part needs "name" (one word), "what" and "from", such as "clay_s1"; "without" is optional')
+    if len({q['name'] for q in M['parts']}) < len(M['parts']): sys.exit('engrave.json: two parts have the same name')
+    tries = list(dict.fromkeys([M['base']] + [q['from'] for q in M['parts']])); pics = {t: drawing(J, t) for t in tries}; a = np.asarray(pics[M['base']], float)
+    if len({x.size for x in pics.values()}) > 1: sys.exit('the tries differ in size; draw them again with --redo')
+
+    def mask(n, what, t):
+        """where something is in one of the tries: the model paints it green in the engraving itself, because outlines move a little whenever it draws"""
+        n = f'{n}_mask_{t}'; f = J.p(n + '.png')
+        if redo or not os.path.exists(f):
+            head, _, rest = what.strip().rstrip('.').partition(':'); model(J, n + '_green', J.small, [1], PART.format(head, ':' + rest if rest else ''), pics[t]); m, k = cutmerge.solid(Image.open(J.p(n + '_green_s1.png')))
+            if not k: sys.exit(f'{n}: nothing was found. Say it more plainly in engrave.json, or paint {n}.png yourself (white is the part)')
+            m = cutmerge.settle(m, Image.open(J.p(n + '_green_s1.png')), pics[t]); Image.fromarray((m * 255).astype('uint8')).save(f); print(f'{n}.png: {m.mean():.1%} of the picture; look at it', flush=True)
+        return np.asarray(Image.open(f).convert('L').resize(a.shape[::-1], Image.LANCZOS)) > 127
+    for q in M['parts']:
+        two = (M['base'], q['from']); m = [mask(q['name'], q['what'], t) for t in two]; out = [mask(q['name'] + '_without', q['without'], t) for t in two] if q.get('without') else []
+        if out: m = [cutmerge.less(x, y) for x, y in zip(m, out)]
+        a, gap = cutmerge.merge(a, np.asarray(pics[q['from']], float), *m, *out[:1]); print(f'{q["name"]} from {q["from"]}; background drawn again: {gap.mean():.1%} of the picture', flush=True)
+    Image.fromarray(a.clip(0, 255).astype('uint8')).save(J.p('engraved_merged.png')); print(J.p('engraved_merged.png')); look(J, 'merged_look.png', [(f'engraved_{t}', pics[t]) for t in tries] + [('engraved_merged', Image.open(J.p('engraved_merged.png')))])
 
 
 def look(J, name, q, h=1100):
@@ -109,11 +169,9 @@ def look(J, name, q, h=1100):
     S.save(J.p(name)); print(J.p(name))
 
 
-def wear(J, seeds):
-    import printwear; q = []
-    for s in seeds:
-        if not os.path.exists(J.p(f'engraved_s{s}.png')): sys.exit(f'engraved_s{s}.png is not there yet; run draw')
-    for s in seeds: a = Image.open(J.p(f'engraved_s{s}.png')); b = printwear.wear(a, J.j.get('wear', {})); b.save(J.p(f'worn_s{s}.png')); print(J.p(f'worn_s{s}.png'), b.size, flush=True); q += [(f'engraved_s{s}', a), (f'worn_s{s}', b)]
+def wear(J, tries):
+    import printwear; q = []; pics = [(t, drawing(J, t)) for t in tries]
+    for t, a in pics: b = printwear.wear(a, J.j.get('wear', {})); b.save(J.p(f'worn_{t}.png')); print(J.p(f'worn_{t}.png'), b.size, flush=True); q += [(f'engraved_{t}', a), (f'worn_{t}', b)]
     look(J, 'worn_look.png', q)
 
 
@@ -132,6 +190,8 @@ def new(folder, picture, kind):
 if __name__ == '__main__':
     a = [x for x in sys.argv[1:] if not x.startswith('--')]
     if len(a) == 4 and a[0] == 'new': new(*a[1:])
-    elif len(a) == 2 and a[0] == 'draw': draw(Job(a[1]), '--redo' in sys.argv)
-    elif len(a) >= 2 and a[0] == 'wear' and all(x.isdigit() for x in a[2:]): J = Job(a[1]); wear(J, list(dict.fromkeys(map(int, a[2:]))) or J.j['seeds'])
+    elif len(a) == 2 and a[0] == 'draw': draw(Job(a[1]), '--redo' in sys.argv, '--clay' in sys.argv)
+    elif len(a) == 2 and a[0] == 'clay': sculpt(Job(a[1]), '--redo' in sys.argv)
+    elif len(a) == 2 and a[0] == 'merge': merge(Job(a[1]), '--redo' in sys.argv)
+    elif len(a) >= 2 and a[0] == 'wear' and all(re.fullmatch(r'\d+|(clay_)?s\d+|merged', x) for x in a[2:]): J = Job(a[1]); wear(J, list(dict.fromkeys(f's{int(x)}' if x.isdigit() else x for x in a[2:])) or [f's{s}' for s in J.j['seeds']])
     else: sys.exit(__doc__)
