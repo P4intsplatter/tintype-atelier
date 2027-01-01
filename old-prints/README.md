@@ -93,6 +93,21 @@ In a whole scene a small face gets only some fifty pixels, too few for eyes and 
 - Two heads that touch have no outline between them. List them as one face, and name everything that belongs to both in `part`. In the test that still needed some painting by hand.
 - The smaller the face, the more of it is invented: a man's head 46 pixels high got features that the photograph only hints at.
 
+### Lettering
+Small marks, such as a date cut into a stone, nearly vanish in a whole scene. When the model draws them again, they easily turn into a typeface. So `marks` draws and reads nothing: it lifts the dark strokes from the photograph as they are, with their uneven width and gaps.
+1. List them in `engrave.json`. `in` is a box round the marks with a little room, as left, top, right, bottom in pixels of the photograph:
+```json
+"marks": [
+  {"name": "stone", "in": [77, 953, 138, 1002], "strength": 0.75}
+]
+```
+2. `python engrave.py marks jobs/my-engraving merged_faces`, or a try such as `s1`, gives `engraved_merged_faces_marks.png`. Look at `marks_look.png`: the photograph, the strokes that were found in red, the engraving before and after.
+3. `python engrave.py wear jobs/my-engraving merged_faces_marks`.
+
+- `strength` is how much of their ink the strokes keep, from 0.2 to 1. Shallow places go first. At 0.75 the date in the test was light and easy to read; at 0.55 it began to fall apart.
+- It needs dark marks on a fairly plain, paler surface, and has only been tried on one such stone. A stain or crack inside the box counts as a stroke, so look at the red picture and make the box smaller if needed. Whatever reaches out of the box is left out, so a letter must not touch its edge.
+- Run it after `faces`. It needs no graphics card.
+
 New jobs already have `clay` settings that suit their kind. Older jobs do without, or can get them by hand. `merge` needs to know what comes from where:
 ```json
 "clay": {"shapes": "The hair is a few large, thick, smooth locks.", "shading": "His hair and coat are dark."},

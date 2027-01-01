@@ -5,7 +5,8 @@
   python engrave.py draw FOLDER --clay        the engraving from the clay instead: engraved_clay_s1.png ..., and engraved_clay_look.png. Fewer, thicker locks of hair, broader folds, no reflections
   python engrave.py merge FOLDER              optional: one engraving with parts from others, such as the man from the clay and everything else from the photograph: engraved_merged.png, and merged_look.png
   python engrave.py faces FOLDER [TRY ...]    optional, for small faces: each one listed under "faces" is redrawn enlarged from the photograph and set back: engraved_s1_faces.png ..., and faces_look.png. Without "faces" it only draws faces_grid.png, the photograph with coordinates. TRY as for wear
-  python engrave.py wear FOLDER [TRY ...]     the engraving as if cut and printed by hand, at double size: worn_s1.png ..., and worn_look.png with each one before and after. TRY is a seed, clay_s1, merged, or one of these with its faces redrawn, such as s1_faces or merged_faces; without one: every try from the photograph. Needs no graphics card
+  python engrave.py marks FOLDER [TRY ...]    optional, for small lettering on a fairly plain surface, such as a date cut into a stone: the strokes listed under "marks" are lifted from the photograph as they are, never written anew: engraved_s1_marks.png ..., and marks_look.png. Run it after "faces". TRY as for wear. Needs no graphics card
+  python engrave.py wear FOLDER [TRY ...]     the engraving as if cut and printed by hand, at double size: worn_s1.png ..., and worn_look.png with each one before and after. TRY is a seed, clay_s1, merged, or one of these with its faces redrawn, such as s1_faces or merged_faces, each also with _marks at the end; without one: every try from the photograph. Needs no graphics card
 "clay", "draw" and the masks of "merge" skip what is already there; --redo makes it again (after a change in engrave.json, for instance; after new clay also for what follows from it). "wear" and the joining in "merge" are always made again.
 
 engrave.json, every text in whole sentences unless it says otherwise:
@@ -32,6 +33,9 @@ engrave.json, every text in whole sentences unless it says otherwise:
       "who", "looks"             "the bearded man in the hooded cap"; "He looks to the left." The second may be left out
       "seeds", "use"             which drawings of the face to make, [1, 2] if not given; the one to set in, 1 if not given
       "part"                     what to cut out, if it is not simply the head, such as "only the head of the baby and the small hand in front of it"
+  "marks" [{...}, ...]           for the command marks, one for each group of marks, each with
+      "name", "in"               one word; [left, top, right, bottom]: a box round the marks with a little room, in pixels of the photograph
+      "strength"                 how much of their ink they keep, from 0.2 to 1; 0.75 if not given. Less is fainter and more broken
   for portraits also:
   "person" [who, whose]          ["The man", "His"]
   "skin"                         "fair, light skin", or whatever it is in the photograph
@@ -91,7 +95,14 @@ class Job:
             ok = isinstance(q, dict) and not set(q) - {'name', 'at', 'who', 'looks', 'seeds', 'use', 'part'} and re.fullmatch(r'\w+', str(q.get('name', ''))) and q.get('who') and isinstance(q.get('at'), list) and len(q['at']) == 3 and all(type(v) in (int, float) and v > 0 for v in q['at'])
             if not (ok and whole(q.get('use', 1)) and isinstance(q.get('seeds', []), list) and all(map(whole, q.get('seeds', [])))): sys.exit('engrave.json: every face needs "name" (one word), "who" and "at" [x, y, height]; "looks", "part", "seeds" and "use" are optional')
         if len({q['name'] for q in s.j.get('faces', [])}) < len(s.j.get('faces', [])): sys.exit('engrave.json: two faces have the same name')
+        num = lambda v: type(v) in (int, float)
+        for q in s.j.get('marks', []):
+            if not (isinstance(q, dict) and not set(q) - {'name', 'in', 'strength'} and re.fullmatch(r'\w+', str(q.get('name', ''))) and isinstance(q.get('in'), list) and len(q['in']) == 4 and all(map(num, q['in'])) and num(q.get('strength', 1)) and .2 <= q.get('strength', 1) <= 1): sys.exit('engrave.json: everything in "marks" needs "name" (one word) and "in" [left, top, right, bottom]; "strength" (0.2 to 1) is optional')
+        if len({q['name'] for q in s.j.get('marks', [])}) < len(s.j.get('marks', [])): sys.exit('engrave.json: two things in "marks" have the same name')
         s.photo = ImageOps.exif_transpose(Image.open(s.p(s.j['picture']))).convert('L'); s.small = P.fitting(*s.photo.size); s.size = tuple(round(v * LARGER / 32) * 32 for v in s.small)
+        for q in s.j.get('marks', []):
+            b = q['in']
+            if not (0 <= b[0] < b[2] <= s.photo.width and 0 <= b[1] < b[3] <= s.photo.height and min(b[2] - b[0], b[3] - b[1]) >= 10): sys.exit(f'engrave.json: "in" of {q["name"]} must be [left, top, right, bottom] inside the photograph, which is {s.photo.width} x {s.photo.height}, and at least 10 wide and high')
 
     def p(s, *n): return os.path.join(s.dir, *n)
 
@@ -173,7 +184,7 @@ def draw(J, redo, clay=False):
 
 def drawing(J, t):
     f = f'engraved_{t}.png'
-    if not os.path.exists(J.p(f)): sys.exit(f'{f} is not there yet; run ' + ('faces' if t.endswith('_faces') else 'merge' if t == 'merged' else 'draw --clay' if 'clay' in t else 'draw'))
+    if not os.path.exists(J.p(f)): sys.exit(f'{f} is not there yet; run ' + ('marks' if t.endswith('_marks') else 'faces' if t.endswith('_faces') else 'merge' if t == 'merged' else 'draw --clay' if 'clay' in t else 'draw'))
     return Image.open(J.p(f)).convert('L')
 
 
@@ -215,6 +226,18 @@ def faces(J, tries, redo):
     S.save(J.p('faces_look.png')); print(J.p('faces_look.png') + ': the photograph, the new drawings, the engraving before and after')
 
 
+def marks(J, tries):
+    if not J.j.get('marks'): sys.exit('engrave.json: list the lettering under "marks" first')
+    import marks as K; rows = []
+    for t in tries: im, r = K.lift(J, drawing(J, t), J.j['marks']); im.save(J.p(f'engraved_{t}_marks.png')); print(J.p(f'engraved_{t}_marks.png')); rows += r
+    if not rows: return
+    c = 480; rows = [[x.resize([round(v * c / max(x.size)) for v in x.size], Image.LANCZOS) for x in r] for r in rows]; S = Image.new('RGB', (4 * (c + 8), sum(r[0].height + 8 for r in rows)), 'white'); y = 0
+    for r in rows:
+        for k, x in enumerate(r): S.paste(x, (k * (c + 8), y))
+        y += r[0].height + 8
+    S.save(J.p('marks_look.png')); print(J.p('marks_look.png') + ': the photograph, the strokes that were found (red), the engraving before and after')
+
+
 def look(J, name, q, h=1100):
     """pictures side by side, with their names"""
     q = [(t, x.convert('RGB').resize((round(x.width * h / x.height), h), Image.LANCZOS)) for t, x in q]; S = Image.new('RGB', (sum(x.width + 8 for _, x in q), h + 34), 'white'); d = ImageDraw.Draw(S); x0 = 0
@@ -247,8 +270,9 @@ if __name__ == '__main__':
     elif len(a) == 2 and a[0] == 'draw': draw(Job(a[1]), '--redo' in sys.argv, '--clay' in sys.argv)
     elif len(a) == 2 and a[0] == 'clay': sculpt(Job(a[1]), '--redo' in sys.argv)
     elif len(a) == 2 and a[0] == 'merge': merge(Job(a[1]), '--redo' in sys.argv)
-    elif len(a) >= 2 and a[0] in ('wear', 'faces') and all(re.fullmatch(r'\d+|((clay_)?s\d+|merged)' + '(_faces)?' * (a[0] == 'wear'), x) for x in a[2:]):
+    elif len(a) >= 2 and a[0] in ('wear', 'faces', 'marks') and all(re.fullmatch(r'\d+|((clay_)?s\d+|merged)' + '(_faces)?' * (a[0] != 'faces') + '(_marks)?' * (a[0] == 'wear'), x) for x in a[2:]):
         J = Job(a[1]); tries = list(dict.fromkeys(f's{int(x)}' if x.isdigit() else x for x in a[2:])) or [f's{s}' for s in J.j['seeds']]
         if a[0] == 'wear': wear(J, tries)
+        elif a[0] == 'marks': marks(J, tries)
         else: faces(J, tries, '--redo' in sys.argv)
     else: sys.exit(__doc__)
