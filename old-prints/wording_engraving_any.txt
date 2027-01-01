@@ -1,0 +1,3 @@
+Redraw this picture as a finely cut 19th-century wood engraving: pure black ink on white paper, no grey. Change only the technique.
+Every shape, face, expression and gaze stays exactly as it is, and every part stays as light or as dark as in the picture. {note}
+All shading is thin, slightly uneven hand-cut lines that follow the surface, with white paper between them, even in the darks. No signature.

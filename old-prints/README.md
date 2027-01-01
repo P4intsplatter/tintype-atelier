@@ -48,11 +48,56 @@ New jobs also have `"fit": "pieces"`: the pictures are moved and stretched to ma
 - Every stain and scratch has its own chance, so adding one at the end of a list leaves the rest of the picture as it was. For other damage everywhere, change `seed`.
 
 ## The other way round: a photograph as an engraving
-`engrave.py` turns a photograph made with this tool into a finely cut line engraving, pure black on white.
+`engrave.py` turns a photograph, made with this tool or any other, into a finely cut line engraving, pure black on white.
 
-**Use the clay step for portraits and single objects.** Engraved directly, a photograph keeps every curl, crease and reflection, and the result looks like a traced photograph. So the image model first repaints it as a smooth, untextured clay sculpture, and the engraving is made from that. Hair becomes a few thick locks, cloth gets broad folds, and metal loses its reflections, closer to what an engraver would have drawn. It is called clay because it looks like clay: it is a picture made by the image model, not a 3D model. For a busy `scene`, engrave the photograph as well and compare: in the test the clay gave calmer walls and cloth, but lost small things. A child's face half hidden behind a cloth disappeared, a dark beard became a pale lock of hair, and a carved date was gone.
+### The short way
+Nothing has to be described:
+1. `python engrave.py new jobs/my-engraving photo.png`
+2. `python engrave.py draw jobs/my-engraving` makes two tries. Choose by eye in `engraved_look.png`.
+3. `python engrave.py wear jobs/my-engraving 1` makes try 1 look cut and printed by hand: `worn_s1.png`.
 
-1. `python engrave.py new jobs/my-engraving jobs/my-print/photo.png portrait`, `still-life` for objects without people, or `scene` for several people among buildings.
+### The default prompt
+Without a type, this is everything the model is told. It is in `wording_engraving_any.txt`:
+
+> Redraw this picture as a finely cut 19th-century wood engraving: pure black ink on white paper, no grey. Change only the technique. Every shape, face, expression and gaze stays exactly as it is, and every part stays as light or as dark as in the picture. `{note}` All shading is thin, slightly uneven hand-cut lines that follow the surface, with white paper between them, even in the darks. No signature.
+
+What each part is for:
+- **Redraw, pure black ink, no grey:** the style, and no grey wash between the lines.
+- **Change only the technique, every shape stays:** nothing moves, appears or disappears. Faces, expression and gaze are named because they go wrong first.
+- **As light or as dark as in the picture:** the model takes light and dark from the photograph, so nobody has to list them.
+- **`{note}`:** empty at first. If something comes out wrong, say only that in `"note"` in `engrave.json`, in a sentence or two, and run `draw` again with `--redo`. "The walls of the room are light grey, covered with fine level lines." gave blank walls a light tint and left the rest much the same.
+- **Thin, slightly uneven hand-cut lines:** so that it does not look drawn by a machine. Large black areas can still come out solid.
+
+It is short on purpose. On the two photographs it was tried on, a street and a room, these 69 words kept light and dark at least as well as 460 to 490 words that described every thing in the picture, and smiles better. So before adding words to the file, try a note. A try takes about a minute and a half, because there is one drawing instead of two.
+
+`faces`, `marks` and `merge` (see below) work here too. Leave out the clay step: clay has no light and dark, and without a description the model has to guess them.
+
+### Types
+Start without a type. Name one, as the last word of `new`, if you want what it adds and are ready to describe the picture by hand. In `engrave.json` the type is called `kind`.
+
+| Type | For | What it adds | To fill in |
+|---|---|---|---|
+| none (`any`) | everything; the place to start | nothing | nothing; `note` if needed |
+| `portrait` | one person with bare skin to be seen | an even ruled background, and a second drawing with fewer lines for the skin | `subject`, `background`, `person`, `skin` |
+| `still-life` | objects without people | an even ruled background | `subject`, `background` |
+| `scene` | several people among buildings, out of doors | ruled walls, and the second drawing for the skin | `subject`, `buildings`; `ground`, `walls` and `skin` if they matter |
+
+- The default has not been tried on single portraits or objects yet. It does not ask for the even background, so use `portrait` or `still-life` if you want that.
+- `scene` speaks of stones and bricks. For a room use no type: in the test, `scene` with the clay step drew a stone wall in an office.
+
+A `portrait` takes these fields. `still-life` takes the same without `person` and `skin`; the fields of a `scene` are further down:
+```json
+"subject": "The coat is dark, closely hatched, with the folds in white lines. The collar stays bare paper.",
+"background": ["The whole wall behind", "from the left edge of the picture to the right edge, and from the top edge down to the table"],
+"ground": "The table is dark, with level lines.",
+"person": ["The man", "His"],
+"skin": "fair, light skin"
+```
+
+### Working with a type
+**With a type, use the clay step for portraits and single objects.** Engraved directly, a photograph keeps every curl, crease and reflection, and the result looks like a traced photograph. So the image model first repaints it as a smooth, untextured clay sculpture, and the engraving is made from that. Hair becomes a few thick locks, cloth gets broad folds, and metal loses its reflections, closer to what an engraver would have drawn. It is called clay because it looks like clay: it is a picture made by the image model, not a 3D model. For a busy `scene`, engrave the photograph as well and compare: in the test the clay gave calmer walls and cloth, but lost small things. A child's face half hidden behind a cloth disappeared, a dark beard became a pale lock of hair, and a carved date was gone.
+
+1. `python engrave.py new jobs/my-engraving jobs/my-print/photo.png portrait`, or `still-life` or `scene`.
 2. Fill in `jobs/my-engraving/engrave.json`. In `subject`, say how each thing is shaded: light or dark, which way its lines run, what stays bare paper. In `background`, say which part gets even ruled lines, and from where to where; a scene has `buildings` instead.
 3. `python engrave.py clay jobs/my-engraving` makes the clay picture. Look at `clay_look.png`: the same things should be in the same places.
 4. `python engrave.py draw jobs/my-engraving --clay` engraves the clay. Choose by eye in `engraved_clay_look.png`.
@@ -108,7 +153,7 @@ Small marks, such as a date cut into a stone, nearly vanish in a whole scene. Wh
 - It needs dark marks on a fairly plain, paler surface, and has only been tried on one such stone. A stain or crack inside the box counts as a stroke, so look at the red picture and make the box smaller if needed. Whatever reaches out of the box is left out, so a letter must not touch its edge.
 - Run it after `faces`. It needs no graphics card.
 
-New jobs already have `clay` settings that suit their kind. Older jobs do without, or can get them by hand. `merge` needs to know what comes from where:
+New jobs with a type already have `clay` settings that suit it. Older jobs do without, or can get them by hand. `merge` needs to know what comes from where:
 ```json
 "clay": {"shapes": "The hair is a few large, thick, smooth locks.", "shading": "His hair and coat are dark."},
 "merge": {"base": "s1", "parts": [

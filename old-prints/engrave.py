@@ -1,7 +1,8 @@
 """engrave.py: the other way round: turns a photograph, such as one made with prints.py, into a finely cut line engraving.
-  python engrave.py new FOLDER PICTURE KIND   starts a job: copies the picture and writes engrave.json. KIND is portrait (a person with bare skin to be seen), still-life, or scene (several people, buildings, a street)
+  python engrave.py new FOLDER PICTURE        starts a job: copies the picture and writes engrave.json. Nothing has to be filled in; go on with draw
+  python engrave.py new FOLDER PICTURE KIND   the same with longer wording, to be filled in by hand. KIND is portrait (a person with bare skin to be seen), still-life, or scene (several people, buildings, a street)
   python engrave.py draw FOLDER               the engraving, once per seed: engraved_s1.png ..., and engraved_look.png with every try beside the photograph
-  python engrave.py clay FOLDER               recommended: the photograph as a smooth, untextured clay model, once per seed: clay_s1.png ..., and clay_look.png
+  python engrave.py clay FOLDER               recommended for the three kinds, not for jobs without one: the photograph as a smooth, untextured clay model, once per seed: clay_s1.png ..., and clay_look.png
   python engrave.py draw FOLDER --clay        the engraving from the clay instead: engraved_clay_s1.png ..., and engraved_clay_look.png. Fewer, thicker locks of hair, broader folds, no reflections
   python engrave.py merge FOLDER              optional: one engraving with parts from others, such as the man from the clay and everything else from the photograph: engraved_merged.png, and merged_look.png
   python engrave.py faces FOLDER [TRY ...]    optional, for small faces: each one listed under "faces" is redrawn enlarged from the photograph and set back: engraved_s1_faces.png ..., and faces_look.png. Without "faces" it only draws faces_grid.png, the photograph with coordinates. TRY as for wear
@@ -10,7 +11,8 @@
 "clay", "draw" and the masks of "merge" skip what is already there; --redo makes it again (after a change in engrave.json, for instance; after new clay also for what follows from it). "wear" and the joining in "merge" are always made again.
 
 engrave.json, every text in whole sentences unless it says otherwise:
-  "kind", "picture", "seeds"     portrait, still-life or scene; the photograph; which tries to make
+  "kind", "picture", "seeds"     any, portrait, still-life or scene; the photograph; which tries to make
+  "note"                         only for the kind any, and may be left out: one or two sentences about what came out wrong, such as "The walls of the room are light grey, covered with fine level lines." The kind any uses none of the texts below, from "subject" to "empty"
   "subject"                      how each thing in front is shaded: light or dark, which way its lines run, what stays bare paper
   "background" [what, reach]     two halves of a sentence about the part that gets even ruled lines: ["The whole wall behind", "from the left edge of the picture to the right edge, and from the top edge down to the table"]
                                  not used for a scene, which has "buildings" instead
@@ -52,7 +54,7 @@ import prints as P      # first: it moves into the project's own Python
 import numpy as np
 from PIL import Image, ImageDraw, ImageOps
 from scipy import ndimage as ndi
-KINDS = {k: os.path.join(P.HERE, f'wording_engraving_{k}.txt') for k in ('portrait', 'still-life', 'scene')}
+KINDS = {k: os.path.join(P.HERE, f'wording_engraving_{k}.txt') for k in ('any', 'portrait', 'still-life', 'scene')}
 LARGER = 1.5      # drawn this much larger than usual, for thinner lines: the most that was tried on an 8 GB card
 SKIN = dict(full='{1} whole face and both hands are engraved with fine, thin, pale parallel curved lines, wrapping round the forehead, cheeks, nose, jaw and fingers. White paper shows between all the lines, and only the brightest spots of the forehead, nose and cheek are left bare.',
             skin='{1} face and hands are modelled with fine, thin, widely spaced curved lines that follow the round of the cheek, brow, nose, chin and fingers: open white paper on the lit side, closer lines on the shaded side, under the brow and under the cheekbone.')
@@ -72,11 +74,14 @@ class Job:
     def __init__(s, folder):
         s.dir = os.path.abspath(folder); f = s.p('engrave.json')
         if not os.path.exists(f): sys.exit(f'no engrave.json in {s.dir}; start with: engrave.py new FOLDER PICTURE KIND')
-        s.j = json.load(open(f, encoding='utf-8-sig')); scene = s.j.get('kind') == 'scene'; need = ['kind', 'picture', 'seeds', 'subject', 'buildings' if scene else 'background'] + ['person', 'skin'] * (s.j.get('kind') == 'portrait')
+        s.j = json.load(open(f, encoding='utf-8-sig')); scene = s.j.get('kind') == 'scene'; short = s.j.get('kind') == 'any'; need = ['kind', 'picture', 'seeds'] + ['subject', 'buildings' if scene else 'background'] * (not short) + ['person', 'skin'] * (s.j.get('kind') == 'portrait')
         if s.j.get('kind') not in KINDS: sys.exit(f'engrave.json: unknown "kind" {s.j.get("kind")!r}; there is: ' + ', '.join(KINDS))
         for k in need:
             if not s.j.get(k): sys.exit(f'engrave.json: "{k}" is missing or empty')
             if '...' in json.dumps(s.j[k]): sys.exit(f'engrave.json: fill in "{k}" first')
+        extra = [k for k in ('subject', 'background', 'buildings', 'ground', 'empty', 'walls', 'skin', 'person') if s.j.get(k)]
+        if short and extra: sys.exit(f'engrave.json: the kind any does not use "{extra[0]}"; say it in "note", or choose another kind')
+        if not isinstance(s.j.get('note', ''), str) or s.j.get('note') and not short: sys.exit('engrave.json: "note" is a text, and only for the kind any')
         if '...' in str(s.j.get('skin', '')): sys.exit('engrave.json: fill in "skin" first, or take it out')
         s.skin = s.j['kind'] == 'portrait' or scene and bool(s.j.get('skin'))      # drawn a second time for the skin
         for k in ('background', 'person'):
@@ -113,7 +118,9 @@ class Job:
         return Image.open(f).convert('L') if clay else s.photo
 
     def words(s, way, clay=False):
-        j = s.j; skin = f'{j["person"][0]} has {j["skin"].rstrip(".")}. ' + SKIN[way].format(*j['person']) if j['kind'] == 'portrait' else CROWD[way].format(j['skin'].rstrip('.')) if s.skin else ''
+        j = s.j
+        if j['kind'] == 'any': return ' '.join(open(KINDS['any'], encoding='utf-8').read().format(note=(s.clay['shading'] + ' ' if clay else '') + j.get('note', '')).split())
+        skin = f'{j["person"][0]} has {j["skin"].rstrip(".")}. ' + SKIN[way].format(*j['person']) if j['kind'] == 'portrait' else CROWD[way].format(j['skin'].rstrip('.')) if s.skin else ''
         t = open(KINDS[j['kind']], encoding='utf-8').read().format(empty=': ' + j['empty'].rstrip('.') if j.get('empty') else '', skin=skin, subject=(s.clay['shading'] + ' ' if clay else '') + j['subject'], what=j.get('background', [''])[0], reach=j.get('background', [''])[-1].rstrip('.'), buildings=j.get('buildings', ''), ground=j.get('ground', ''))
         return ' '.join(t.split())
 
@@ -251,13 +258,15 @@ def wear(J, tries):
     look(J, 'worn_look.png', q)
 
 
-def new(folder, picture, kind):
+def new(folder, picture, kind='any'):
     f = os.path.join(folder, 'engrave.json'); n = 'to_engrave' + os.path.splitext(picture)[1].lower()
     if kind not in KINDS: sys.exit(f'unknown kind {kind!r}; there is: ' + ', '.join(KINDS))
     if os.path.exists(f): sys.exit(f'{f} is already there')
     Image.open(picture).load(); os.makedirs(folder, exist_ok=True)
     with open(picture, 'rb') as a: b = a.read()
     with open(os.path.join(folder, n), 'wb') as a: a.write(b)
+    j = dict(kind=kind, picture=n, seeds=[1, 2], note='')
+    if kind == 'any': json.dump(j, open(f, 'w', encoding='utf-8'), indent=1, ensure_ascii=False); print(f'{f} is ready; go on with: engrave.py draw {folder}'); return
     j = dict(kind=kind, picture=n, seeds=[1, 2], subject='The ... is dark, closely hatched, with the folds in white lines. ...', background=['The whole wall behind', 'from the left edge of the picture to the right edge, and from the top edge down to the ...'], ground='')
     if kind == 'portrait': j.update(person=['The man', 'His'], skin='... skin')
     if kind == 'scene': del j['background']; j.update(subject='The people in front ... The people far away ...', buildings='The wall behind ...', skin='... skin')
@@ -266,7 +275,7 @@ def new(folder, picture, kind):
 
 if __name__ == '__main__':
     a = [x for x in sys.argv[1:] if not x.startswith('--')]
-    if len(a) == 4 and a[0] == 'new': new(*a[1:])
+    if len(a) in (3, 4) and a[0] == 'new': new(*a[1:])
     elif len(a) == 2 and a[0] == 'draw': draw(Job(a[1]), '--redo' in sys.argv, '--clay' in sys.argv)
     elif len(a) == 2 and a[0] == 'clay': sculpt(Job(a[1]), '--redo' in sys.argv)
     elif len(a) == 2 and a[0] == 'merge': merge(Job(a[1]), '--redo' in sys.argv)
